@@ -57,11 +57,6 @@ const skillsData: Record<string, { name: string; level: string; icon?: React.Rea
   ],
 };
 
-const softSkills = [
-  'Leadership', 'Problem Solving', 'Communication', 'Adaptability',
-  'Quick Learner', 'Critical Thinking', 'Creative', 'Detail-Oriented'
-];
-
 const levelOf = (l: string) =>
   ({ Native: 5, Fluent: 5, Expert: 5, Advanced: 4, Intermediate: 3, Conversational: 3, Practitioner: 3, Studying: 3, Student: 3, Enthusiast: 3, Learning: 2, Basic: 1 } as Record<string, number>)[l] ?? 3;
 
@@ -71,7 +66,6 @@ export default function Skills() {
   const stageRef = useRef<HTMLUListElement>(null);
   const paused = useRef(false);
   const visible = useRef(false);
-  const loop = [...softSkills, ...softSkills];
   const cat = categories[open];
   const items = skillsData[cat.id];
 
@@ -161,13 +155,6 @@ export default function Skills() {
         </div>
       </div>
 
-      <div className={styles.marquee} aria-label={softSkills.join(', ')}>
-        <div className={styles.marqueeTrack} aria-hidden="true">
-          {loop.map((t, i) => (
-            <span key={i}>{t}</span>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }

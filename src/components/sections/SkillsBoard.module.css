@@ -1,4 +1,4 @@
-.skills { position: relative; padding: 110px 0 0; overflow: hidden; }
+.skills { position: relative; padding: 110px 0 90px; overflow: hidden; }
 .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
 .title {
   font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.4rem, 5vw, 4.4rem); font-weight: 700;
