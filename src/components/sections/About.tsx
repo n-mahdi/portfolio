@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { FaCamera, FaCode, FaUsers, FaRocket, FaDownload } from 'react-icons/fa';
+import { LuCamera as FaCamera, LuCode as FaCode, LuUsers as FaUsers, LuRocket as FaRocket, LuDownload as FaDownload } from 'react-icons/lu';
 import ScrollReveal from '@/components/ScrollReveal';
 import { site } from '@/data/site';
 import styles from './About.module.css';

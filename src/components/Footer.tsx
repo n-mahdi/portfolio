@@ -1,6 +1,6 @@
 'use client';
 
-import { FaLinkedin, FaGithub, FaInstagram, FaEnvelope } from 'react-icons/fa';
+import { LuLinkedin as FaLinkedin, LuGithub as FaGithub, LuInstagram as FaInstagram, LuMail as FaEnvelope } from 'react-icons/lu';
 import { site, activeSocials } from '@/data/site';
 import styles from './Footer.module.css';
 

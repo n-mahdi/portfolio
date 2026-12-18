@@ -117,10 +117,7 @@
   font-family: 'Space Grotesk', sans-serif;
   font-size: 2.5rem;
   font-weight: 800;
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #f5c542;
 }
 
 .statLabel {
@@ -188,21 +185,14 @@
 }
 
 .highlightIcon {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
+  width: auto;
+  height: auto;
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: var(--gradient-primary);
-  margin-bottom: 20px;
-  font-size: 1.4rem;
-  color: white;
-  transition: transform 0.4s ease;
-}
-
-.highlightCard:hover .highlightIcon {
-  transform: scale(1.1) rotate(-5deg);
+  justify-content: flex-start;
+  margin-bottom: 12px;
+  font-size: 1.7rem;
+  color: #f5c542;
 }
 
 .highlightCard h3 {

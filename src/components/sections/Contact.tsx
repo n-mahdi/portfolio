@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, FormEvent, useEffect, useRef } from 'react';
-import { FaWhatsapp, FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin, FaGithub, FaInstagram, FaPaperPlane, FaArrowRight } from 'react-icons/fa';
+import { LuMessageCircle as FaWhatsapp, LuMail as FaEnvelope, LuPhone as FaPhone, LuMapPin as FaMapMarkerAlt, LuLinkedin as FaLinkedin, LuGithub as FaGithub, LuInstagram as FaInstagram, LuSend as FaPaperPlane, LuArrowRight as FaArrowRight } from 'react-icons/lu';
 import ScrollReveal from '@/components/ScrollReveal';
 import { site, activeSocials } from '@/data/site';
 import styles from './Contact.module.css';

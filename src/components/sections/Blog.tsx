@@ -1,11 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { FaArrowRight, FaClock, FaTag } from 'react-icons/fa';
-import { FaCode, FaBroadcastTower } from 'react-icons/fa';
-import { GiAtom } from 'react-icons/gi';
-import { MdSports } from 'react-icons/md';
-import { BsLightbulb } from 'react-icons/bs';
+import { LuArrowRight as FaArrowRight, LuClock as FaClock, LuTag as FaTag, LuCode as FaCode, LuRadioTower as FaBroadcastTower, LuAtom as GiAtom, LuVolleyball as MdSports, LuLightbulb as BsLightbulb } from 'react-icons/lu';
 import ScrollReveal from '@/components/ScrollReveal';
 import styles from './Blog.module.css';
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { FaQuoteLeft, FaQuoteRight } from 'react-icons/fa';
+import { LuQuote as FaQuoteLeft, LuQuote as FaQuoteRight } from 'react-icons/lu';
 import ScrollReveal from '@/components/ScrollReveal';
 import styles from './Quotes.module.css';
 

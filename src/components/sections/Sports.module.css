@@ -37,10 +37,8 @@
 .title {
   font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 800;
-  background: linear-gradient(135deg, #fff 0%, #6ee7b7 50%, #34d399 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   margin: 1rem 0 0.5rem;
+  color: #f5c542;
 }
 
 .subtitle {
@@ -210,11 +208,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(52, 211, 153, 0.1));
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  border-radius: 16px;
-  font-size: 1.5rem;
-  color: #34d399;
+  font-size: 1.9rem;
+  color: #f5c542;
 }
 
 .cardTitle h3 {
@@ -254,9 +249,7 @@
 .statValue {
   font-size: 2rem;
   font-weight: 800;
-  background: linear-gradient(135deg, #34d399, #10b981);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #f5c542;
 }
 
 .statLabel {

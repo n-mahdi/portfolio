@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { gsap } from 'gsap';
-import { FaArrowDown, FaLinkedin, FaGithub, FaInstagram, FaDownload, FaPaperPlane } from 'react-icons/fa';
+import { LuArrowDown as FaArrowDown, LuLinkedin as FaLinkedin, LuGithub as FaGithub, LuInstagram as FaInstagram, LuDownload as FaDownload, LuSend as FaPaperPlane } from 'react-icons/lu';
 import { site, proof, activeSocials } from '@/data/site';
 import styles from './HeroFusion.module.css';
 

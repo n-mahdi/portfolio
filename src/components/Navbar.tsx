@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { FaBars, FaDownload } from 'react-icons/fa';
+import { LuMenu as FaBars, LuDownload as FaDownload } from 'react-icons/lu';
 import { site, activeSocials } from '@/data/site';
 import styles from './Navbar.module.css';
 

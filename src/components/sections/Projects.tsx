@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { FaRoute, FaVolleyballBall, FaHandsHelping, FaExternalLinkAlt, FaGithub, FaPlay } from 'react-icons/fa';
+import { LuRoute as FaRoute, LuVolleyball as FaVolleyballBall, LuHeartHandshake as FaHandsHelping, LuExternalLink as FaExternalLinkAlt, LuGithub as FaGithub, LuPlay as FaPlay } from 'react-icons/lu';
 import ScrollReveal from '@/components/ScrollReveal';
 import styles from './Projects.module.css';
 

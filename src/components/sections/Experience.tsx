@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { FaBriefcase, FaBuilding, FaCalendar, FaMapMarkerAlt } from 'react-icons/fa';
+import { LuBriefcase as FaBriefcase, LuBuilding2 as FaBuilding, LuCalendar as FaCalendar, LuMapPin as FaMapMarkerAlt } from 'react-icons/lu';
 import ScrollReveal from '@/components/ScrollReveal';
 import styles from './Experience.module.css';
 

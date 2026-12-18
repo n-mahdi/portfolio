@@ -1,9 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { FaBriefcase, FaCode, FaLanguage, FaAtom, FaMicrochip } from 'react-icons/fa';
-import { SiClaude } from 'react-icons/si';
-import { GiArtificialIntelligence } from 'react-icons/gi';
+import { LuBriefcase as FaBriefcase, LuCode as FaCode, LuLanguages as FaLanguage, LuAtom as FaAtom, LuCpu as FaMicrochip, LuSparkles as SiClaude, LuBrain as GiArtificialIntelligence } from 'react-icons/lu';
 import ScrollReveal from '@/components/ScrollReveal';
 import styles from './Skills.module.css';
 

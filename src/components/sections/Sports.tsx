@@ -1,7 +1,6 @@
 'use client';
 
-import { FaFutbol, FaTableTennis, FaVolleyballBall, FaRunning, FaMedal, FaGolfBall, FaBowlingBall, FaBasketballBall, FaTrophy } from 'react-icons/fa';
-import { GiCricketBat, GiTennisBall } from 'react-icons/gi';
+import { LuVolleyball as FaFutbol, LuVolleyball as FaTableTennis, LuVolleyball as FaVolleyballBall, LuVolleyball as FaRunning, LuMedal as FaMedal, LuVolleyball as FaGolfBall, LuVolleyball as FaBowlingBall, LuVolleyball as FaBasketballBall, LuTrophy as FaTrophy, LuVolleyball as GiCricketBat, LuVolleyball as GiTennisBall } from 'react-icons/lu';
 import ScrollReveal from '@/components/ScrollReveal';
 import styles from './Sports.module.css';
 
