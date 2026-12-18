@@ -1,13 +1,13 @@
 'use client';
 
 import { FaLinkedin, FaGithub, FaInstagram, FaEnvelope } from 'react-icons/fa';
+import { site, activeSocials } from '@/data/site';
 import styles from './Footer.module.css';
 
+const icons = { linkedin: FaLinkedin, github: FaGithub, instagram: FaInstagram } as const;
 const socialLinks = [
-  { icon: FaLinkedin, href: '#', label: 'LinkedIn' },
-  { icon: FaGithub, href: '#', label: 'GitHub' },
-  { icon: FaInstagram, href: 'https://www.instagram.com/mstudio_png', label: 'Instagram' },
-  { icon: FaEnvelope, href: 'mailto:nuralmahdi2@gmail.com', label: 'Email' },
+  ...activeSocials().map((s) => ({ icon: icons[s.key], href: s.href, label: s.label })),
+  { icon: FaEnvelope, href: `mailto:${site.email}`, label: 'Email' },
 ];
 
 export default function Footer() {

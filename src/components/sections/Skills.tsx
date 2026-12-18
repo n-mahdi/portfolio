@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { FaBriefcase, FaCode, FaLanguage, FaAtom } from 'react-icons/fa';
-import { SiClaude, SiOpenai } from 'react-icons/si';
+import { SiClaude } from 'react-icons/si';
 import { GiArtificialIntelligence } from 'react-icons/gi';
 import ScrollReveal from '@/components/ScrollReveal';
 import styles from './Skills.module.css';
@@ -25,7 +25,7 @@ const skillsData: Record<string, { name: string; level: string; icon?: React.Rea
   ],
   technical: [
     { name: 'Claude AI', level: 'Expert', icon: <SiClaude /> },
-    { name: 'Kimi AI', level: 'Expert', icon: <SiOpenai /> },
+    { name: 'Kimi AI', level: 'Expert', icon: <GiArtificialIntelligence /> },
     { name: 'Figma', level: 'Advanced' },
     { name: 'AWS', level: 'Intermediate' },
     { name: 'Canva', level: 'Advanced' },

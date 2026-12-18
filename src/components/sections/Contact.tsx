@@ -3,6 +3,7 @@
 import { useState, FormEvent, useEffect, useRef } from 'react';
 import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin, FaGithub, FaInstagram, FaPaperPlane, FaArrowRight } from 'react-icons/fa';
 import ScrollReveal from '@/components/ScrollReveal';
+import { site, activeSocials } from '@/data/site';
 import styles from './Contact.module.css';
 
 export default function Contact() {
@@ -54,7 +55,7 @@ export default function Contact() {
       `Email: ${formData.email}\n\n` +
       `Message:\n${formData.message}`
     );
-    const mailtoLink = `mailto:nuralmahdi2@gmail.com?subject=${subject}&body=${body}`;
+    const mailtoLink = `mailto:${site.email}?subject=${subject}&body=${body}`;
     
     // Open email client
     window.location.href = mailtoLink;
@@ -84,13 +85,13 @@ export default function Contact() {
           </ScrollReveal>
           <ScrollReveal direction="up" delay={100}>
             <h2 className={styles.heading}>
-              LET&apos;S WORK
-              <span className="text-gradient"> TOGETHER</span>
+              LET&apos;S BUILD
+              <span className="text-gradient"> SOMETHING</span>
             </h2>
           </ScrollReveal>
           <ScrollReveal direction="up" delay={200}>
             <p className={styles.subtitle}>
-              Have a project in mind? Let&apos;s create something amazing together.
+              Hiring for a product, analyst or engineering role? I&rsquo;d love to hear about it. I reply within a day.
             </p>
           </ScrollReveal>
         </div>
@@ -102,28 +103,28 @@ export default function Contact() {
             <div className={styles.infoCard}>
               <h3 className={styles.infoTitle}>Get in Touch</h3>
               <p className={styles.infoText}>
-                I&apos;m always open to discussing new projects, creative ideas, 
-                or opportunities to be part of your vision.
+                I&apos;m looking for internships and graduate roles in product, business
+                analysis and engineering. Send me a note, or grab my resume below.
               </p>
 
               <div className={styles.contactList}>
-                <a href="mailto:nuralmahdi2@gmail.com" className={styles.contactItem}>
+                <a href={`mailto:${site.email}`} className={styles.contactItem}>
                   <div className={styles.contactIcon}>
                     <FaEnvelope />
                   </div>
                   <div className={styles.contactDetails}>
                     <span className={styles.contactLabel}>Email</span>
-                    <span className={styles.contactValue}>nuralmahdi2@gmail.com</span>
+                    <span className={styles.contactValue}>{site.email}</span>
                   </div>
                 </a>
 
-                <a href="tel:+601130652335" className={styles.contactItem}>
+                <a href={site.phoneHref} className={styles.contactItem}>
                   <div className={styles.contactIcon}>
                     <FaPhone />
                   </div>
                   <div className={styles.contactDetails}>
                     <span className={styles.contactLabel}>Phone</span>
-                    <span className={styles.contactValue}>+60 11-3065 2335</span>
+                    <span className={styles.contactValue}>{site.phone}</span>
                   </div>
                 </a>
 
@@ -133,7 +134,7 @@ export default function Contact() {
                   </div>
                   <div className={styles.contactDetails}>
                     <span className={styles.contactLabel}>Location</span>
-                    <span className={styles.contactValue}>Kuala Lumpur, Malaysia</span>
+                    <span className={styles.contactValue}>{site.location}</span>
                   </div>
                 </div>
               </div>
@@ -141,21 +142,14 @@ export default function Contact() {
               <div className={styles.socials}>
                 <span className={styles.socialsLabel}>Follow Me</span>
                 <div className={styles.socialLinks}>
-                  <a href="#" aria-label="LinkedIn" className={styles.socialLink}>
-                    <FaLinkedin />
-                  </a>
-                  <a href="#" aria-label="GitHub" className={styles.socialLink}>
-                    <FaGithub />
-                  </a>
-                  <a 
-                    href="https://www.instagram.com/mstudio_png" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    aria-label="Instagram Photography"
-                    className={styles.socialLink}
-                  >
-                    <FaInstagram />
-                  </a>
+                  {activeSocials().map((s) => {
+                    const Icon = { linkedin: FaLinkedin, github: FaGithub, instagram: FaInstagram }[s.key];
+                    return (
+                      <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className={styles.socialLink}>
+                        <Icon />
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -219,7 +213,7 @@ export default function Contact() {
 
         {/* Large CTA Text */}
         <div className={styles.ctaText}>
-          <span>AVAILABLE FOR FREELANCE</span>
+          <span>OPEN TO OPPORTUNITIES</span>
         </div>
       </div>
 

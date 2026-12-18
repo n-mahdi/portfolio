@@ -102,7 +102,7 @@ export default function Photography() {
                   fill
                   className={styles.image}
                   sizes="(max-width: 768px) 100vw, 350px"
-                  priority={index < 2}
+                  loading="lazy"
                 />
               </div>
 

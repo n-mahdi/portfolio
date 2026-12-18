@@ -2,20 +2,19 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { gsap } from 'gsap';
-import { FaArrowDown, FaLinkedin, FaGithub, FaInstagram } from 'react-icons/fa';
+import { FaArrowDown, FaLinkedin, FaGithub, FaInstagram, FaDownload, FaPaperPlane } from 'react-icons/fa';
+import { site, proof, activeSocials } from '@/data/site';
 import styles from './HeroFusion.module.css';
 
 const roles = [
   'Business Analyst', 
   'Product Engineer',
-  'Athlete'
+  'Athlete',
+  'Photographer'
 ];
 
-const socialLinks = [
-  { icon: FaLinkedin, href: '#', label: 'LinkedIn' },
-  { icon: FaGithub, href: '#', label: 'GitHub' },
-  { icon: FaInstagram, href: 'https://www.instagram.com/mstudio_png', label: 'Instagram' },
-];
+const socialIcons = { linkedin: FaLinkedin, github: FaGithub, instagram: FaInstagram } as const;
+const socialLinks = activeSocials().map((s) => ({ ...s, icon: socialIcons[s.key] }));
 
 // Custom hook for typing animation
 function useTypewriter(
@@ -133,10 +132,11 @@ export default function HeroFusion() {
           muted
           playsInline
           className={styles.backgroundVideo}
-          poster="/images/profile/avatar.jpg"
+          preload="metadata"
+          poster="/images/hero-poster.jpg"
         >
-          <source src="/photography/IMG_5155_cinematic.MOV" type="video/quicktime" />
-          <source src="/photography/IMG_5155.MOV" type="video/quicktime" />
+          <source src="/videos/hero-loop.webm" type="video/webm" />
+          <source src="/videos/hero-loop.mp4" type="video/mp4" />
         </video>
         {/* Dark overlay */}
         <div className={styles.videoOverlay} />
@@ -153,11 +153,10 @@ export default function HeroFusion() {
       {/* Main Content */}
       <div ref={contentRef} className={styles.content}>
         <div className={styles.textSection}>
-          {/* Greeting */}
-          <div className={`${styles.greeting} ${styles.animateItem}`}>
-            <span className={styles.greetingLine} />
-            <span>Hello, I&apos;m</span>
-            <span className={styles.greetingLine} />
+          {/* Availability badge */}
+          <div className={`${styles.status} ${styles.animateItem}`}>
+            <span className={styles.statusDot} />
+            <span>{site.status}</span>
           </div>
 
           {/* Name */}
@@ -184,12 +183,27 @@ export default function HeroFusion() {
 
           {/* Description */}
           <p className={`${styles.description} ${styles.animateItem}`}>
-            Final year Computer Engineering student passionate about quantum computing. 
-            Currently interning at YTL Communications Digital Product Team.
+            {site.tagline} Currently interning with the Digital Product Team at{' '}
+            <strong>YTL Communications</strong>.
           </p>
+
+          {/* Primary calls to action */}
+          <div className={`${styles.ctas} ${styles.animateItem}`}>
+            <a
+              href={site.resume}
+              download={site.resumeDownloadName}
+              className={styles.ctaPrimary}
+            >
+              <FaDownload /> Download Resume
+            </a>
+            <a href={`mailto:${site.email}`} className={styles.ctaSecondary}>
+              <FaPaperPlane /> Get in touch
+            </a>
+          </div>
         </div>
 
         {/* Vertical Social Links - Right Side */}
+        {socialLinks.length > 0 && (
         <div className={`${styles.socialsVertical} ${styles.animateItem}`}>
           <span className={styles.socialsLabel}>Follow Me</span>
           <div className={styles.socialsLine} />
@@ -208,11 +222,23 @@ export default function HeroFusion() {
             ))}
           </div>
         </div>
+        )}
       </div>
+
+      {/* Proof strip */}
+      <ul className={`${styles.proof} ${styles.animateItem}`} aria-label="Highlights">
+        {proof.map((p) => (
+          <li key={p.label}>
+            <strong>{p.value}</strong>
+            <span>{p.label}</span>
+          </li>
+        ))}
+      </ul>
 
       {/* Scroll Indicator */}
       <button 
         onClick={handleScroll} 
+        aria-label="Scroll to About"
         className={`${styles.scrollIndicator} ${styles.animateItem}`}
       >
         <span>Scroll</span>

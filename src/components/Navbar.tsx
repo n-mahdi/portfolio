@@ -2,14 +2,15 @@
 
 import { useState, useEffect } from 'react';
 import { FaBars, FaDownload } from 'react-icons/fa';
+import { site, activeSocials } from '@/data/site';
 import styles from './Navbar.module.css';
 
 const navLinks = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
-  { href: '#skills', label: 'Skills' },
   { href: '#projects', label: 'Projects' },
+  { href: '#skills', label: 'Skills' },
   { href: '#sports', label: 'Sports' },
   { href: '#blog', label: 'Blog' },
   { href: '#contact', label: 'Contact' },
@@ -98,9 +99,9 @@ export default function Navbar() {
 
           {/* Resume Download Button */}
           <a 
-            href="/resume.pdf" 
+            href={site.resume} 
             className={styles.resumeBtn}
-            download="Nur_Al_Mahdi_Resume.pdf"
+            download={site.resumeDownloadName}
             aria-label="Download Resume"
           >
             <FaDownload />
@@ -156,21 +157,24 @@ export default function Navbar() {
 
           <div className={styles.mobileFooter}>
             <a 
-              href="/resume.pdf" 
+              href={site.resume} 
               className={styles.mobileResume}
-              download="Nur_Al_Mahdi_Resume.pdf"
+              download={site.resumeDownloadName}
             >
               <FaDownload /> Download Resume
             </a>
-            <a href="mailto:nuralmahdi2@gmail.com" className={styles.mobileEmail}>
-              nuralmahdi2@gmail.com
+            <a href={`mailto:${site.email}`} className={styles.mobileEmail}>
+              {site.email}
             </a>
             <div className={styles.mobileSocials}>
-              <a href="#" aria-label="LinkedIn">LinkedIn</a>
-              <span>/</span>
-              <a href="#" aria-label="GitHub">GitHub</a>
-              <span>/</span>
-              <a href="https://www.instagram.com/mstudio_png" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+              {activeSocials().map((s, i) => (
+                <span key={s.key}>
+                  {i > 0 && <span>/</span>}
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+                    {s.key === 'instagram' ? 'IG' : s.label}
+                  </a>
+                </span>
+              ))}
             </div>
           </div>
         </div>

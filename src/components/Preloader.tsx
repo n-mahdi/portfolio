@@ -69,6 +69,25 @@ export default function Preloader({ onLoadComplete }: PreloaderProps) {
     }
   }, [nameComplete]);
 
+  // Returning visitors (same session) or reduced-motion users skip the intro entirely
+  useEffect(() => {
+    const seen = sessionStorage.getItem('nam-intro-seen') === '1';
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (seen || reduce) {
+      setIsLoading(false);
+      onLoadComplete?.();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Auto-enter shortly after the name finishes scrambling so nobody is stuck on a gate
+  useEffect(() => {
+    if (!isButtonVisible || isAnimating) return;
+    const timer = setTimeout(() => handleEnter(), 900);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isButtonVisible, isAnimating]);
+
   // Disable/enable scrolling based on loading state
   useEffect(() => {
     if (isLoading) {
@@ -93,11 +112,12 @@ export default function Preloader({ onLoadComplete }: PreloaderProps) {
 
   // Handle enter button click
   const handleEnter = () => {
+    if (isAnimating) return;
     setIsAnimating(true);
-    setTimeout(() => {
-      setIsLoading(false);
-      onLoadComplete?.();
-    }, 2200);
+    sessionStorage.setItem('nam-intro-seen', '1');
+    // Reveal the page while the intro is still fading out
+    setTimeout(() => onLoadComplete?.(), 1000);
+    setTimeout(() => setIsLoading(false), 2200);
   };
 
   if (!isLoading) return null;
@@ -113,7 +133,8 @@ export default function Preloader({ onLoadComplete }: PreloaderProps) {
         playsInline
         preload="auto"
       >
-        <source src="/videos/Contentloader.webm" type="video/webm" />
+        <source src="/videos/hero-loop.webm" type="video/webm" />
+        <source src="/videos/hero-loop.mp4" type="video/mp4" />
       </video>
 
       {/* Dark Overlay for text readability */}
@@ -169,7 +190,7 @@ export default function Preloader({ onLoadComplete }: PreloaderProps) {
 
         {/* Hint Text */}
         <p className={`${styles.hintText} ${isButtonVisible ? styles.visible : ''}`}>
-          Click to explore
+          Entering shortly &mdash; click to skip
         </p>
       </div>
 

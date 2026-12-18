@@ -34,12 +34,12 @@ export default function Home() {
         <HeroFusion />
         <About />
         <Experience />
-        <Skills />
         <Projects />
+        <Skills />
         <Sports />
-        <Quotes />
         <Photography />
         <Blog />
+        <Quotes />
         <Contact />
         <Footer />
       </main>
