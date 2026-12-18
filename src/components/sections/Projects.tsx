@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { LuRoute as FaRoute, LuVolleyball as FaVolleyballBall, LuHeartHandshake as FaHandsHelping, LuExternalLink as FaExternalLinkAlt, LuGithub as FaGithub, LuPlay as FaPlay } from 'react-icons/lu';
-import styles from './ProjectsPin.module.css';
+import styles from './ProjectsSwitch.module.css';
 
 const projects = [
   {
@@ -67,9 +67,11 @@ export default function Projects() {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
   const n = projects.length;
-  const STEP = 40; // vh of scrolling per project
+  const STEP = 50; // vh of scrolling per project
+  const cur = projects[active];
+  const pad = (k: number) => String(k).padStart(2, '0');
 
-  // while pinned, scrolling steps through the projects; the rail jumps to one
+  // while pinned, scrolling swaps the project; a thumbnail or the counter jumps to one
   useEffect(() => {
     let raf = 0;
     const calc = () => {
@@ -110,49 +112,45 @@ export default function Projects() {
   return (
     <section id="projects" ref={secRef} className={styles.projects} style={{ height: `calc(100vh + ${(n - 1) * STEP}vh)` }}>
       <div className={styles.pin}>
-        {projects.map((p, i) => (
-          <div key={p.id} className={`${styles.bgWrap} ${i === active ? styles.on : ''}`} aria-hidden="true">
-            <div className={styles.bg} style={{ backgroundImage: `url("${p.image}")`, backgroundPosition: p.id === 3 ? 'center 88%' : 'center' }} />
-          </div>
-        ))}
-        <div className={styles.shade} />
-
         <h2 className={styles.title}>Projects & Work</h2>
 
-        <ol className={styles.rail} aria-label="Projects">
+        <div className={styles.stage}>
+          {projects.map((p, i) => {
+            const slot = (i - active + n) % n;
+            return (
+              <button
+                key={p.id}
+                className={`${styles.card} ${styles['s' + Math.min(slot, 4)]}`}
+                onClick={() => jump(i)}
+                tabIndex={slot === 0 ? -1 : 0}
+                aria-label={slot === 0 ? p.title : `Show ${p.title}`}
+              >
+                <span className={styles.img} style={{ backgroundImage: `url("${p.image}")`, backgroundPosition: p.id === 3 ? 'center 88%' : 'center' }} />
+              </button>
+            );
+          })}
+        </div>
+
+        <div className={styles.info} key={cur.id}>
+          <p className={styles.counter}>N°{pad(active + 1)} / {pad(n)}</p>
+          <h3 className={styles.name}>{cur.title}</h3>
+          <p className={styles.chips}><span>{cur.category}</span><span>{cur.year}</span></p>
+          <p className={styles.desc}>{cur.description}</p>
+          <p className={styles.tech}>{cur.tech.join(' · ')}</p>
+          {cur.links.demo && (
+            <button className={styles.watch} onClick={openDemo}><FaPlay /> Watch the demo</button>
+          )}
+        </div>
+
+        <ol className={styles.dots} aria-label="Projects">
           {projects.map((p, i) => (
             <li key={p.id}>
-              <button className={`${styles.railBtn} ${i === active ? styles.railOn : ''}`} onClick={() => jump(i)}>
-                <span>{String(i + 1)}</span>{p.title}
-              </button>
+              <button className={`${styles.dot} ${i === active ? styles.dotOn : ''}`} onClick={() => jump(i)} aria-label={p.title} />
             </li>
           ))}
         </ol>
 
-        {projects.map((p, i) => (
-          <article key={p.id} className={`${styles.slide} ${i === active ? styles.slideOn : ''}`} aria-hidden={i !== active}>
-            <div className={styles.inner}>
-              <div className={styles.left}>
-                <p className={styles.meta}>{p.category} · {p.year}</p>
-                <h3 className={styles.name}>{p.title}</h3>
-              </div>
-              <div className={styles.right}>
-                <p className={styles.desc}>{p.description}</p>
-                <ul className={styles.points}>
-                  {p.highlights.map((h) => (<li key={h}>{h}</li>))}
-                </ul>
-                <p className={styles.tech}>{p.tech.join(' · ')}</p>
-                {p.links.demo && (
-                  <button className={styles.watch} onClick={openDemo}>
-                    <FaPlay /> Watch the demo
-                  </button>
-                )}
-              </div>
-            </div>
-          </article>
-        ))}
-
-        <div className={`${styles.stage} ${playing ? styles.stageOn : ''}`} aria-hidden={!playing}>
+        <div className={`${styles.player} ${playing ? styles.playerOn : ''}`} aria-hidden={!playing}>
           <button className={styles.close} onClick={closeDemo}>Close</button>
           <video ref={videoRef} controls muted playsInline preload="metadata" loop>
             <source src="/videos/CommuteSmart.mp4" type="video/mp4" />
