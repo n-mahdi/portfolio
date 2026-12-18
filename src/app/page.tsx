@@ -14,6 +14,7 @@ import Quotes from '@/components/sections/Quotes';
 import Photography from '@/components/sections/Photography';
 import Blog from '@/components/sections/Blog';
 import Contact from '@/components/sections/Contact';
+import PhotoBreak from '@/components/PhotoBreak';
 import Footer from '@/components/Footer';
 import MotionEffects from '@/components/MotionEffects';
 import styles from './page.module.css';
@@ -37,7 +38,22 @@ export default function Home() {
         <About />
         <Experience />
         <Projects />
+        <PhotoBreak
+          image="/images/signal-tower.jpg"
+          alt="A radio tower under a night sky full of stars"
+          kicker="Why communications"
+          quote="I picked my degree because of quantum computing, and I'm still curious about it."
+          focus="50% 60%"
+        />
         <Skills />
+        <PhotoBreak
+          image="/images/dodgeball.JPEG"
+          alt="A dodgeball player holding a ball in each hand"
+          kicker="On the court"
+          quote="You will get hit. Forget it fast, learn from it, and play the next point."
+          side="left"
+          focus="8% 30%"
+        />
         <Sports />
         <Photography />
         <Blog />

@@ -1,0 +1,66 @@
+.break {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 78vh;
+  padding: 0; /* global section padding would leave bands above and below the photo */
+  background: #08080d;
+  overflow: hidden;
+}
+.photoLeft .text { order: 2; }
+.photoLeft .frame { order: 1; }
+
+.text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  padding: 96px clamp(24px, 6vw, 96px);
+}
+.kicker {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: rgba(238, 240, 245, 0.6);
+}
+.quote {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+}
+.photo {
+  position: absolute;
+  inset: -12% 0;
+  background-size: cover;
+  transform: translate3d(0, var(--py, 0px), 0);
+  filter: brightness(1.2) contrast(1.05);
+  will-change: transform;
+}
+.frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #08080d 0%, transparent 28%);
+  pointer-events: none;
+}
+.photoLeft .frame::after {
+  background: linear-gradient(to left, #08080d 0%, transparent 28%);
+}
+
+@media (max-width: 900px) {
+  .break { grid-template-columns: 1fr; min-height: 0; }
+  .photoLeft .text, .photoLeft .frame { order: initial; }
+  .frame { height: 56vh; order: 2; }
+  .text { order: 1; padding: 64px 24px 32px; }
+  .quote { max-width: 22ch; }
+  .frame::after, .photoLeft .frame::after { background: linear-gradient(to bottom, #08080d 0%, transparent 30%); }
+}

@@ -117,6 +117,18 @@ export default function MotionEffects({ ready }: { ready: boolean }) {
         });
       }
 
+      // 3e. Photo breaks: the picture slides a little against the scroll
+      gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
+        const host = el.parentElement ?? el;
+        ScrollTrigger.create({
+          trigger: host,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+          onUpdate: (self) => el.style.setProperty('--py', `${((self.progress - 0.5) * -90).toFixed(1)}px`),
+        });
+      });
+
       // 3d. A thin line draws across the top of every section as you arrive
       gsap.utils.toArray<HTMLElement>('main section:not(#home)').forEach((sec) => {
         const line = document.createElement('div');
