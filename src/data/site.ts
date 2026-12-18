@@ -10,7 +10,7 @@ export const site = {
   shortName: 'NAM',
   headline: 'Business Analyst & Product Engineer',
   tagline:
-    'Computer Engineering student turning ideas into shipped digital products, with a national-level athlete’s discipline.',
+    'Computer Engineering student turning ideas into shipped digital products, with an athlete’s discipline.',
   status: 'Open to internships & graduate roles',
   email: 'nuralmahdi2@gmail.com',
   phone: '+60 11-3065 2335',
@@ -29,9 +29,9 @@ export const site = {
 
 export const proof = [
   { value: '6', label: 'Organisations worked with' },
-  { value: '30+', label: 'Teams in the tournament I helped run' },
-  { value: 'RM11k', label: 'Prize pool secured with sponsors' },
-  { value: 'National', label: 'Level athlete: dodgeball & badminton' },
+  { value: '30+', label: 'Teams in the Wyvern Dodgeball Championship' },
+  { value: 'RM11k', label: 'Prize pool, sponsored by 100 Plus' },
+  { value: 'State', label: 'Level dodgeball; ex-national badminton' },
 ];
 
 export type SocialKey = 'linkedin' | 'github' | 'instagram';
