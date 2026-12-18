@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import styles from './ExperienceLedger.module.css';
+import { LuArrowUpRight as ArrowUpRight } from 'react-icons/lu';
+import styles from './ExperienceArc.module.css';
 
 const experiences = [
   {
@@ -77,74 +78,96 @@ const photos: Record<string, string> = {
 
 export default function Experience() {
   const [active, setActive] = useState(0);
-  const [near, setNear] = useState(false);
-  const listRef = useRef<HTMLOListElement>(null);
-  const floatRef = useRef<HTMLDivElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const secRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const paused = useRef(false);
+  const visible = useRef(false);
+  const n = experiences.length;
   const year = (d: string) => (d.match(/\d{4}/g) || []).slice(-1)[0];
+  const cur = experiences[active];
 
-  // the photo for the row under the cursor trails the pointer, a little behind it
+  // it turns through the cards on its own while on screen, and holds still when you touch it
   useEffect(() => {
-    const el = floatRef.current;
-    const list = listRef.current;
-    if (!el || !list || !window.matchMedia('(pointer: fine)').matches) return;
-    let tx = 0, ty = 0, x = 0, y = 0, raf = 0, inside = false;
-    const loop = () => {
-      x += (tx - x) * 0.14; y += (ty - y) * 0.14;
-      el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${(tx - x) * 0.02}deg)`;
-      raf = inside || Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5 ? requestAnimationFrame(loop) : 0;
-    };
+    const el = secRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { visible.current = e.isIntersecting; }, { threshold: 0.4 });
+    io.observe(el);
+    const t = setInterval(() => {
+      if (visible.current && !paused.current) setActive((a) => (a + 1) % n);
+    }, 5200);
+    return () => { io.disconnect(); clearInterval(t); };
+  }, [n]);
+
+  // the whole arc leans a little toward the cursor
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || !window.matchMedia('(pointer: fine)').matches) return;
     const move = (e: PointerEvent) => {
-      tx = e.clientX + 32; ty = e.clientY - 150;
-      if (!inside) { inside = true; x = tx; y = ty; setNear(true); }
-      if (!raf) raf = requestAnimationFrame(loop);
+      const r = stage.getBoundingClientRect();
+      stage.style.setProperty('--px', String(((e.clientX - r.left) / r.width - 0.5) * 2));
+      stage.style.setProperty('--py', String(((e.clientY - r.top) / r.height - 0.5) * 2));
     };
-    const leave = () => { inside = false; setNear(false); };
-    list.addEventListener('pointermove', move);
-    list.addEventListener('pointerleave', leave);
-    return () => { cancelAnimationFrame(raf); list.removeEventListener('pointermove', move); list.removeEventListener('pointerleave', leave); };
+    const leave = () => { stage.style.setProperty('--px', '0'); stage.style.setProperty('--py', '0'); };
+    stage.addEventListener('pointermove', move);
+    stage.addEventListener('pointerleave', leave);
+    return () => { stage.removeEventListener('pointermove', move); stage.removeEventListener('pointerleave', leave); };
   }, []);
 
-  const pick = (i: number) => {
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setActive(i), 70);
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); setActive((a) => (a + 1) % n); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); setActive((a) => (a - 1 + n) % n); }
   };
 
   return (
-    <section id="experience" className={styles.experience}>
-      <div className={styles.wrap}>
-        <h2 className={styles.title}>Experience & Work</h2>
+    <section
+      id="experience"
+      ref={secRef}
+      className={styles.experience}
+      onPointerEnter={() => { paused.current = true; }}
+      onPointerLeave={() => { paused.current = false; }}
+    >
+      <h2 className={styles.title}>Experience & Work</h2>
 
-        <ol className={styles.list} ref={listRef}>
+      <div ref={stageRef} className={styles.stage} tabIndex={0} onKeyDown={onKey} aria-label="Roles. Use the left and right arrow keys.">
+        <div className={styles.arc}>
           {experiences.map((exp, i) => {
-            const on = i === active;
+            const slot = (i - active + n) % n;
+            const front = slot === 0;
             return (
-              <li key={exp.id} className={`${styles.row} ${on ? styles.rowOn : ''}`} onMouseEnter={() => pick(i)}>
-                <button className={styles.head} onClick={() => setActive(i)} onFocus={() => setActive(i)} aria-expanded={on}>
-                  <span className={styles.company}>{exp.company}</span>
-                  <span className={styles.role}>{exp.title}</span>
-                  <span className={styles.tag}>{year(exp.date)}</span>
-                </button>
-                <div className={styles.more}>
-                  <div className={styles.moreInner}>
-                    <div className={styles.thumb} style={{ backgroundImage: `url("${photos[exp.company]}")` }} role="img" aria-label={`${exp.company}`} />
-                    <div>
-                      <p className={styles.meta}>{exp.date} · {exp.team} · {exp.location}</p>
-                      <p className={styles.desc}>{exp.description}</p>
-                    </div>
-                  </div>
-                </div>
-              </li>
+              <button
+                key={exp.id}
+                className={`${styles.card} ${styles['s' + slot]}`}
+                onClick={() => setActive(i)}
+                aria-label={`${exp.title}, ${exp.company}, ${exp.date}`}
+                aria-current={front}
+                tabIndex={front ? 0 : -1}
+              >
+                <span className={styles.shot} style={{ backgroundImage: `url("${photos[exp.company]}")` }} />
+                <span className={styles.shade} />
+                <span className={styles.big}>
+                  <span className={styles.company}>{exp.company} <ArrowUpRight /></span>
+                  <span className={styles.line}>{exp.title} · {year(exp.date)}</span>
+                </span>
+              </button>
             );
           })}
-        </ol>
+        </div>
       </div>
 
-      <div ref={floatRef} className={`${styles.float} ${near ? styles.floatOn : ''}`} aria-hidden="true">
-        {experiences.map((exp, i) => (
-          <div key={exp.id} className={`${styles.floatImg} ${i === active ? styles.floatImgOn : ''}`} style={{ backgroundImage: `url("${photos[exp.company]}")` }} />
-        ))}
+      <div className={styles.caption} key={cur.id}>
+        <p className={styles.meta}>{cur.date} · {cur.team} · {cur.location}</p>
+        <p className={styles.desc}>{cur.description}</p>
       </div>
+
+      <nav className={styles.pill} aria-label="Jump to a role">
+        {experiences.map((exp, i) => (
+          <button key={exp.id} className={`${styles.pillBtn} ${i === active ? styles.pillOn : ''}`} onClick={() => setActive(i)}>
+            {year(exp.date)}
+          </button>
+        ))}
+        <span className={styles.pillSep} aria-hidden="true" />
+        <span className={styles.pillNote}>Kuala Lumpur</span>
+      </nav>
     </section>
   );
 }
