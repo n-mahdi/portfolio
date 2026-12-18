@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FaCamera, FaCode, FaUsers, FaRocket, FaDownload } from 'react-icons/fa';
 import ScrollReveal from '@/components/ScrollReveal';
+import { site } from '@/data/site';
 import styles from './About.module.css';
 
 const highlights = [
@@ -111,9 +112,9 @@ export default function About() {
 
             <ScrollReveal direction="up" delay={400}>
               <a 
-                href="/resume.pdf" 
+                href={site.resume} 
                 className={styles.resumeBtn}
-                download="Nur_Al_Mahdi_Resume.pdf"
+                download={site.resumeDownloadName}
               >
                 <FaDownload />
                 <span>Download Resume</span>
