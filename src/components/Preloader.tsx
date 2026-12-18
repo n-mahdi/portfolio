@@ -69,24 +69,14 @@ export default function Preloader({ onLoadComplete }: PreloaderProps) {
     }
   }, [nameComplete]);
 
-  // Returning visitors (same session) or reduced-motion users skip the intro entirely
+  // Visitors who ask the OS for reduced motion skip the intro (accessibility)
   useEffect(() => {
-    const seen = sessionStorage.getItem('nam-intro-seen') === '1';
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (seen || reduce) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setIsLoading(false);
       onLoadComplete?.();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  // Auto-enter shortly after the name finishes scrambling so nobody is stuck on a gate
-  useEffect(() => {
-    if (!isButtonVisible || isAnimating) return;
-    const timer = setTimeout(() => handleEnter(), 900);
-    return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isButtonVisible, isAnimating]);
 
   // Disable/enable scrolling based on loading state
   useEffect(() => {
@@ -114,10 +104,10 @@ export default function Preloader({ onLoadComplete }: PreloaderProps) {
   const handleEnter = () => {
     if (isAnimating) return;
     setIsAnimating(true);
-    sessionStorage.setItem('nam-intro-seen', '1');
-    // Reveal the page while the intro is still fading out
-    setTimeout(() => onLoadComplete?.(), 1000);
-    setTimeout(() => setIsLoading(false), 2200);
+    // The intro fades to the page's own background colour (2s), so the hand-off is
+    // invisible: remove the intro, then let the hero play its entrance on a clean slate.
+    setTimeout(() => setIsLoading(false), 2050);
+    setTimeout(() => onLoadComplete?.(), 2100);
   };
 
   if (!isLoading) return null;
@@ -190,7 +180,7 @@ export default function Preloader({ onLoadComplete }: PreloaderProps) {
 
         {/* Hint Text */}
         <p className={`${styles.hintText} ${isButtonVisible ? styles.visible : ''}`}>
-          Entering shortly &mdash; click to skip
+          Click to explore
         </p>
       </div>
 

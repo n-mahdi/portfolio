@@ -69,7 +69,7 @@ function useTypewriter(
   return { currentText, isTyping, isDeleting, isPaused };
 }
 
-export default function HeroFusion() {
+export default function HeroFusion({ ready = true }: { ready?: boolean }) {
   const [isLoaded, setIsLoaded] = useState(false);
   const [cursorVisible, setCursorVisible] = useState(true);
   const heroRef = useRef<HTMLElement>(null);
@@ -97,23 +97,33 @@ export default function HeroFusion() {
   }, [isTyping, isDeleting]);
 
   // GSAP entrance animations
+  // Plays only once the intro has handed over (ready), so the visitor actually sees it
   useEffect(() => {
+    if (!ready || !heroRef.current) return;
     setIsLoaded(true);
-    
-    if (!contentRef.current) return;
-    
+
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      
+
+      // Background video eases in first
       tl.fromTo(
-        contentRef.current?.querySelectorAll(`.${styles.animateItem}`) || [],
-        { opacity: 0, y: 40 },
-        { opacity: 1, y: 0, duration: 0.8, stagger: 0.15 }
+        `.${styles.videoBackground}`,
+        { opacity: 0, scale: 1.08 },
+        { opacity: 1, scale: 1, duration: 1.8, ease: 'power2.out' },
+        0
+      );
+
+      // Then every content block, top to bottom
+      tl.fromTo(
+        `.${styles.animateItem}`,
+        { opacity: 0, y: 36 },
+        { opacity: 1, y: 0, duration: 0.9, stagger: 0.12 },
+        0.35
       );
     }, heroRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [ready]);
 
   const handleScroll = () => {
     const element = document.querySelector('#about');

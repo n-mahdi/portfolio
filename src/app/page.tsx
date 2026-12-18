@@ -31,7 +31,7 @@ export default function Home() {
       {/* Main Content with fade-in */}
       <main className={`${styles.mainContent} ${isLoaded ? styles.loaded : ''}`}>
         <Navbar />
-        <HeroFusion />
+        <HeroFusion ready={isLoaded} />
         <About />
         <Experience />
         <Projects />
