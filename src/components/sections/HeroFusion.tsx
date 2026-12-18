@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from 'react';
 import { gsap } from 'gsap';
 import { LuArrowDown as FaArrowDown, LuLinkedin as FaLinkedin, LuGithub as FaGithub, LuInstagram as FaInstagram, LuDownload as FaDownload, LuSend as FaPaperPlane } from 'react-icons/lu';
 import { site, proof, activeSocials } from '@/data/site';
+import DotPortrait from '@/components/DotPortrait';
 import styles from './HeroFusion.module.css';
 
 const roles = [
@@ -137,6 +138,7 @@ export default function HeroFusion({ ready = true }: { ready?: boolean }) {
       {/* Video Background - Full like original */}
       <div className={styles.videoBackground}>
         <div className={styles.portrait} role="img" aria-label="Portrait of Nur Al Mahdi" />
+        <DotPortrait src="/images/profile/avatar.jpg" className={styles.dotPortrait} />
         {/* Dark overlay */}
         <div className={styles.videoOverlay} />
         {/* Side gradient for text readability */}

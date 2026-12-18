@@ -684,3 +684,13 @@
 @media (max-width: 480px) {
   .ctaSocials { width: 100%; justify-content: center; margin: 4px 0 0; padding: 0; border: none; }
 }
+
+/* dotted, pointer-reactive layer over the photo; the photo underneath is dimmed */
+.dotPortrait {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 58%; height: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+  pointer-events: none;
+}
+.portrait { opacity: 0.34; }
+@media (max-width: 1200px) { .dotPortrait { width: 100%; opacity: .5; } .portrait { opacity: .2; } }
