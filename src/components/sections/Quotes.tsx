@@ -12,18 +12,18 @@ const quotes = [
     context: "Philosophy",
   },
   {
-    text: "Sports taught me discipline, teamwork, and the drive to push beyond limits.",
+    text: "You will get hit. Forget it fast, learn from it, and play the next point.",
     author: "On Athletics",
     context: "Sports",
   },
   {
-    text: "From F&B to Tech, every experience is a building block.",
-    author: "Career Journey",
+    text: "I went from running shops to building products. It was all the same job: look after the people in front of you.",
+    author: "On Work",
     context: "Experience",
   },
   {
-    text: "Quantum computing isn't just the future, it's the next revolution.",
-    author: "On Technology",
+    text: "I picked my degree because of quantum computing, and I'm still curious about it.",
+    author: "On Curiosity",
     context: "Passion",
   },
 ];
