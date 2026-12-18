@@ -4,7 +4,7 @@ import { site, activeSocials } from "@/data/site";
 
 const title = `${site.name} | ${site.headline}`;
 const description =
-  "Computer Engineering student and Business Analyst / Product Engineer intern at YTL Communications. State-level dodgeball athlete (UTP Super Sport champion 2024 and 2025) and photographer.";
+  "Final-year Computer Engineering student majoring in Advanced Next Generation Communications. Former Business Analyst / Product Engineer intern at YTL Communications. State-level dodgeball player and photographer.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -47,7 +47,7 @@ const personJsonLd = {
   email: `mailto:${site.email}`,
   url: site.url,
   image: `${site.url}/og-image.jpg`,
-  worksFor: { "@type": "Organization", name: "YTL Communications" },
+  knowsAbout: ["Communications engineering", "Quantum computing", "Product engineering", "Business analysis"],
   alumniOf: "Computer Engineering",
   address: { "@type": "PostalAddress", addressLocality: "Kuala Lumpur", addressCountry: "MY" },
   sameAs: activeSocials().map((s) => s.href),

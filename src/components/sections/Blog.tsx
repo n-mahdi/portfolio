@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { FaArrowRight, FaClock, FaTag } from 'react-icons/fa';
-import { FaCode, FaMicrochip } from 'react-icons/fa';
+import { FaCode, FaBroadcastTower } from 'react-icons/fa';
+import { GiAtom } from 'react-icons/gi';
 import { MdSports } from 'react-icons/md';
 import { BsLightbulb } from 'react-icons/bs';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -10,12 +11,62 @@ import styles from './Blog.module.css';
 
 const categories = [
   { id: 'all', label: 'All', icon: BsLightbulb },
+  { id: 'quantum', label: 'Quantum', icon: GiAtom },
+  { id: 'comms', label: 'Comms', icon: FaBroadcastTower },
   { id: 'tech', label: 'Tech', icon: FaCode },
   { id: 'product', label: 'Product', icon: BsLightbulb },
   { id: 'sports', label: 'Sports', icon: MdSports },
 ];
 
 const blogPosts = [
+  {
+    id: 6,
+    slug: 'why-i-picked-computer-engineering',
+    title: 'I picked computer engineering because of quantum computing',
+    excerpt: 'Most people choose a degree for the job at the end. I chose mine because I wanted to understand a computer that works completely differently from the one you\'re reading this on.',
+    category: 'quantum',
+    date: 'December 2026',
+    readTime: '4 min read',
+    featured: true,
+    content: [
+      {
+        subtitle: 'Where it started',
+        text: 'I read about quantum computing and couldn\'t let it go. A normal computer works with bits, which are either 0 or 1. A quantum computer works with qubits, which can sit in a mix of both until you measure them. That one idea means certain problems can be solved in a completely different way. I wanted to know how that works, so I signed up for computer engineering. Simple as that.',
+      },
+      {
+        subtitle: 'What I try not to get wrong',
+        text: 'There\'s a lot of hype, and I don\'t want to add to it. A quantum computer is not a faster laptop. It\'s only better at specific kinds of problems, and building one that doesn\'t fall apart from noise is really hard. I\'m a student, not a researcher, so I read a lot more than I claim to know. I\'d rather say that than pretend.',
+      },
+      {
+        subtitle: 'Where it leads me now',
+        text: 'The more I study communications, the more I see the two meeting. Quantum networks and secure communication are about sending information in a way that can\'t be quietly copied. That\'s what got me into my major, and it\'s why quantum is still the reason I\'m doing all of this.',
+      },
+    ],
+  },
+  {
+    id: 7,
+    slug: 'signals-and-systems',
+    title: 'Signals and systems finally clicked, and now I see it everywhere',
+    excerpt: 'I used to think communications was the boring part of my degree. Then I simulated a few things, watched the noise fight back, and I was hooked. It\'s why I\'m majoring in it.',
+    category: 'comms',
+    date: 'December 2026',
+    readTime: '4 min read',
+    featured: false,
+    content: [
+      {
+        subtitle: 'Every call is a fight against noise',
+        text: 'When you send a message, the signal gets weaker and picks up noise on the way. The receiver has to decide what bit was actually sent. Get it wrong and you have an error. The job of a communications engineer is making sure that doesn\'t happen too often, with the least power and bandwidth possible.',
+      },
+      {
+        subtitle: 'The moment it clicked',
+        text: 'I ran a simulation of bit error rate against Eb/No, which is how much energy you spend per bit compared to the noise. Put more energy in and the errors drop fast. I made one graph and suddenly detection, line codes like RZ and NRZ and error correcting codes all made sense as one story. Add some redundancy with a convolutional code and the receiver can fix its own mistakes. That felt like magic when I first saw it work.',
+      },
+      {
+        subtitle: 'Why I\'m going deeper',
+        text: 'For my final year I\'m majoring in Advanced Next Generation Communications. Everything we do now runs on this: 5G, Wi-Fi, satellites, the internet. I want to understand how it works under the hood, not just use it.',
+      },
+    ],
+  },
   {
     id: 1,
     slug: 'how-i-actually-use-ai',
@@ -24,7 +75,7 @@ const blogPosts = [
     category: 'tech',
     date: 'December 2026',
     readTime: '4 min read',
-    featured: true,
+    featured: false,
     content: [
       {
         subtitle: 'Where it earns its place',
@@ -211,7 +262,7 @@ export default function Blog() {
               <span className="text-gradient"> JOURNEY</span>
             </h2>
             <p className={styles.subtitle}>
-              What I&apos;m learning, what I&apos;m building, and what dodgeball keeps teaching me.
+              Quantum computing, communications, building with AI, and what dodgeball keeps teaching me.
             </p>
           </div>
         </div>
@@ -234,7 +285,7 @@ export default function Blog() {
             <span className="text-gradient"> JOURNEY</span>
           </h2>
           <p className={styles.subtitle}>
-            What I&apos;m learning, what I&apos;m building, and what dodgeball keeps teaching me.
+            Quantum computing, communications, building with AI, and what dodgeball keeps teaching me.
           </p>
         </div>
 
@@ -276,7 +327,7 @@ export default function Blog() {
                   </div>
                   <div className={styles.featuredVisual}>
                     <div className={styles.quantumVisual}>
-                      <FaMicrochip className={styles.atomIcon} />
+                      <GiAtom className={styles.atomIcon} />
                       <div className={styles.orbit} />
                       <div className={styles.orbit2} />
                     </div>

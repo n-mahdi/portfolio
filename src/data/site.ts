@@ -10,7 +10,7 @@ export const site = {
   shortName: 'NAM',
   headline: 'Business Analyst & Product Engineer',
   tagline:
-    'Computer Engineering student turning ideas into shipped digital products, with an athlete’s discipline.',
+    'Final-year Computer Engineering student majoring in Advanced Next Generation Communications, with a product mindset and an athlete’s discipline.',
   // Optional availability badge on the hero. Leave '' to hide it.
   status: '',
   email: 'nuralmahdi2@gmail.com',
@@ -32,7 +32,7 @@ export const proof = [
   { value: '6', label: 'Organisations worked with' },
   { value: '30+', label: 'Teams in the Wyvern Dodgeball Championship' },
   { value: 'RM11k', label: 'Prize pool, sponsored by 100 Plus' },
-  { value: '2x', label: 'UTP Super Sport dodgeball champion' },
+  { value: 'State', label: 'Level dodgeball player' },
 ];
 
 export type SocialKey = 'linkedin' | 'github' | 'instagram';

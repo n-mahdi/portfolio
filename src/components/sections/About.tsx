@@ -15,7 +15,7 @@ const highlights = [
   {
     icon: FaRocket,
     title: 'Product',
-    description: 'Business Analyst & Product Engineer at YTL Communications',
+    description: 'Former Business Analyst & Product Engineer intern at YTL Communications',
   },
   {
     icon: FaUsers,
@@ -77,12 +77,13 @@ export default function About() {
             <ScrollReveal direction="up" delay={200}>
               <div className={styles.description}>
                 <p className={styles.lead}>
-                  I&apos;m a final year Computer Engineering student with a deep passion for 
-                  quantum computing and emerging technologies.
+                  I&apos;m a final year Computer Engineering student majoring in Advanced Next
+                  Generation Communications. I picked this degree because of quantum computing,
+                  and I&apos;ve since fallen for communications and signals too.
                 </p>
                 <p>
-                  Currently interning at YTL Communications with the Digital Product Team, 
-                  where I contribute to innovative digital solutions. Beyond tech, I&apos;m a 
+                  I finished my internship with the Digital Product Team at YTL Communications
+                  in September 2026, where I worked on digital products as a business analyst and product engineer. Beyond tech, I&apos;m a 
                   state-level dodgeball athlete and two-time UTP Super Sport champion.
                 </p>
                 <p>

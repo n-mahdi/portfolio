@@ -42,6 +42,7 @@ const skillsData: Record<string, { name: string; level: string; icon?: React.Rea
   ],
   interests: [
     { name: 'Quantum Computing', level: 'Enthusiast' },
+    { name: 'Communications & Signals', level: 'Studying' },
     { name: 'Digital Product Dev', level: 'Practitioner' },
     { name: 'Data Analysis', level: 'Intermediate' },
     { name: 'Computer Engineering', level: 'Student' },
