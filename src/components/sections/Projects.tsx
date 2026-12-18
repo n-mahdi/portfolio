@@ -1,8 +1,8 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { LuRoute as FaRoute, LuVolleyball as FaVolleyballBall, LuHeartHandshake as FaHandsHelping, LuExternalLink as FaExternalLinkAlt, LuGithub as FaGithub, LuPlay as FaPlay } from 'react-icons/lu';
-import styles from './ProjectsStack.module.css';
+import styles from './ProjectsPin.module.css';
 
 const projects = [
   {
@@ -62,11 +62,42 @@ const projects = [
 ];
 
 export default function Projects() {
+  const secRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  
+  const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const n = projects.length;
+  const STEP = 40; // vh of scrolling per project
 
-  // The demo opens right inside the CommuteSmart panel: no jumping around the page
+  // while pinned, scrolling steps through the projects; the rail jumps to one
+  useEffect(() => {
+    let raf = 0;
+    const calc = () => {
+      raf = 0;
+      const el = secRef.current;
+      if (!el) return;
+      const span = el.offsetHeight - window.innerHeight;
+      const p = Math.min(1, Math.max(0, -el.getBoundingClientRect().top / span));
+      setActive(Math.min(n - 1, Math.round(p * (n - 1))));
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(calc); };
+    calc();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
+  }, [n]);
+
+  // moving to another project closes the demo
+  useEffect(() => {
+    if (active !== 0 && playing) { videoRef.current?.pause(); setPlaying(false); }
+  }, [active, playing]);
+
+  const jump = (i: number) => {
+    const el = secRef.current;
+    if (!el) return;
+    const start = el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: start + (i * STEP * window.innerHeight) / 100 + 4, behavior: 'smooth' });
+  };
   const openDemo = () => {
     setPlaying(true);
     setTimeout(() => videoRef.current?.play().catch(() => {}), 350);
@@ -77,42 +108,57 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className={styles.projects}>
-      <h2 className={styles.title}>Projects & Work</h2>
-
-      {projects.map((p, i) => (
-        <article key={p.id} className={styles.panel} style={{ zIndex: i + 1 }}>
-          <div className={styles.bg} style={{ backgroundImage: `url("${p.image}")`, backgroundPosition: p.id === 3 ? 'center 88%' : 'center' }} />
-          <div className={styles.shade} />
-          <div className={styles.inner}>
-            <div className={styles.left}>
-              <p className={styles.meta}>{p.category} · {p.year}</p>
-              <h3 className={styles.name}>{p.title}</h3>
-            </div>
-            <div className={styles.right}>
-              <p className={styles.desc}>{p.description}</p>
-              <ul className={styles.points}>
-                {p.highlights.map((h) => (<li key={h}>{h}</li>))}
-              </ul>
-              <p className={styles.tech}>{p.tech.join(' · ')}</p>
-              {p.links.demo && (
-                <button className={styles.watch} onClick={openDemo}>
-                  <FaPlay /> Watch the demo
-                </button>
-              )}
-            </div>
+    <section id="projects" ref={secRef} className={styles.projects} style={{ height: `calc(100vh + ${(n - 1) * STEP}vh)` }}>
+      <div className={styles.pin}>
+        {projects.map((p, i) => (
+          <div key={p.id} className={`${styles.bgWrap} ${i === active ? styles.on : ''}`} aria-hidden="true">
+            <div className={styles.bg} style={{ backgroundImage: `url("${p.image}")`, backgroundPosition: p.id === 3 ? 'center 88%' : 'center' }} />
           </div>
-          {p.links.demo && (
-            <div className={`${styles.stage} ${playing ? styles.stageOn : ''}`} aria-hidden={!playing}>
-              <button className={styles.close} onClick={closeDemo}>Close</button>
-              <video ref={videoRef} controls muted playsInline preload="metadata" loop>
-                <source src="/videos/CommuteSmart.mp4" type="video/mp4" />
-              </video>
-            </div>
-          )}
-        </article>
-      ))}
+        ))}
+        <div className={styles.shade} />
 
+        <h2 className={styles.title}>Projects & Work</h2>
+
+        <ol className={styles.rail} aria-label="Projects">
+          {projects.map((p, i) => (
+            <li key={p.id}>
+              <button className={`${styles.railBtn} ${i === active ? styles.railOn : ''}`} onClick={() => jump(i)}>
+                <span>{String(i + 1)}</span>{p.title}
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        {projects.map((p, i) => (
+          <article key={p.id} className={`${styles.slide} ${i === active ? styles.slideOn : ''}`} aria-hidden={i !== active}>
+            <div className={styles.inner}>
+              <div className={styles.left}>
+                <p className={styles.meta}>{p.category} · {p.year}</p>
+                <h3 className={styles.name}>{p.title}</h3>
+              </div>
+              <div className={styles.right}>
+                <p className={styles.desc}>{p.description}</p>
+                <ul className={styles.points}>
+                  {p.highlights.map((h) => (<li key={h}>{h}</li>))}
+                </ul>
+                <p className={styles.tech}>{p.tech.join(' · ')}</p>
+                {p.links.demo && (
+                  <button className={styles.watch} onClick={openDemo}>
+                    <FaPlay /> Watch the demo
+                  </button>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+
+        <div className={`${styles.stage} ${playing ? styles.stageOn : ''}`} aria-hidden={!playing}>
+          <button className={styles.close} onClick={closeDemo}>Close</button>
+          <video ref={videoRef} controls muted playsInline preload="metadata" loop>
+            <source src="/videos/CommuteSmart.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
     </section>
   );
 }
