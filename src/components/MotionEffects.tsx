@@ -175,6 +175,57 @@ export default function MotionEffects({ ready }: { ready: boolean }) {
         });
     }
 
+    // 8. Card tilt and a soft light that follows the pointer (desktop only, delegated so it
+    //    keeps working when tabs re-render their cards)
+    if (fine) {
+      const cardSel = '[class*="Skills_skillCard__"], [class*="Experience_card__"]';
+      let active: HTMLElement | null = null;
+      let spot: HTMLElement | null = null;
+      const reset = () => {
+        if (active) { active.style.transform = ''; active.style.transition = ''; }
+        if (spot) spot.style.opacity = '0';
+        active = null;
+      };
+      const onMove = (e: MouseEvent) => {
+        const card = (e.target as HTMLElement | null)?.closest?.(cardSel) as HTMLElement | null;
+        if (!card) { reset(); return; }
+        if (card !== active) {
+          reset();
+          active = card;
+          if (getComputedStyle(card).position === 'static') card.style.position = 'relative';
+          spot = card.querySelector<HTMLElement>(':scope > [data-spot]');
+          if (!spot) {
+            spot = document.createElement('span');
+            spot.setAttribute('data-spot', '');
+            spot.setAttribute('aria-hidden', 'true');
+            Object.assign(spot.style, {
+              position: 'absolute', inset: '0', pointerEvents: 'none', borderRadius: 'inherit',
+              zIndex: '3', opacity: '0', transition: 'opacity 0.3s ease',
+            } as Partial<CSSStyleDeclaration>);
+            card.appendChild(spot);
+          }
+          spot.style.opacity = '1';
+          card.style.transition = 'transform 0.12s ease-out';
+        }
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        card.style.transform =
+          `perspective(900px) rotateX(${((0.5 - py) * 7).toFixed(2)}deg) rotateY(${((px - 0.5) * 9).toFixed(2)}deg) translateY(-3px)`;
+        if (spot) {
+          spot.style.background =
+            `radial-gradient(280px circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(255,255,255,0.10), transparent 62%)`;
+        }
+      };
+      document.addEventListener('mousemove', onMove, { passive: true });
+      document.addEventListener('mouseleave', reset);
+      cleanups.push(() => {
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseleave', reset);
+        reset();
+      });
+    }
+
     const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 300);
     cleanups.push(() => window.clearTimeout(refresh));
 

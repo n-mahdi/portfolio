@@ -34,6 +34,7 @@
 
 /* Animated wave background */
 .bgWaves {
+  display: none; /* hard-edged wave bands cut through the cards */
   position: absolute;
   inset: 0;
   overflow: hidden;
