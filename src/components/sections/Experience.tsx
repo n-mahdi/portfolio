@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import styles from './ExperiencePin.module.css';
+import styles from './ExperienceFan.module.css';
 
 const experiences = [
   {
@@ -77,83 +77,69 @@ const photos: Record<string, string> = {
 
 export default function Experience() {
   const [active, setActive] = useState(0);
-  const secRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const paused = useRef(false);
+  const visible = useRef(false);
   const n = experiences.length;
-  const STEP = 30; // vh of scrolling per role
-
-  // while the section is pinned, scrolling steps through the roles; the dots jump to one
-  useEffect(() => {
-    let raf = 0;
-    const calc = () => {
-      raf = 0;
-      const el = secRef.current;
-      if (!el) return;
-      const top = el.getBoundingClientRect().top;
-      const span = el.offsetHeight - window.innerHeight;
-      const p = Math.min(1, Math.max(0, -top / span));
-      setActive(Math.min(n - 1, Math.round(p * (n - 1))));
-    };
-    const on = () => { if (!raf) raf = requestAnimationFrame(calc); };
-    calc();
-    window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
-  }, [n]);
-
-  const jump = (i: number) => {
-    const el = secRef.current;
-    if (!el) return;
-    const start = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: start + (i * STEP * window.innerHeight) / 100 + 4, behavior: 'smooth' });
-  };
-
   const year = (d: string) => (d.match(/\d{4}/g) || []).slice(-1)[0];
   const cur = experiences[active];
 
+  // it deals through the cards by itself while on screen, and stops when you touch it
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { visible.current = e.isIntersecting; }, { threshold: 0.4 });
+    io.observe(el);
+    const t = setInterval(() => {
+      if (visible.current && !paused.current) setActive((a) => (a + 1) % n);
+    }, 4200);
+    return () => { io.disconnect(); clearInterval(t); };
+  }, [n]);
+
   return (
-    <section
-      id="experience"
-      ref={secRef}
-      className={styles.experience}
-      style={{ height: `calc(100vh + ${(n - 1) * STEP}vh)` }}
-    >
-      <div className={styles.pin}>
+    <section id="experience" ref={sectionRef} className={styles.experience}>
+      <div className={styles.wrap}>
         <h2 className={styles.title}>Experience & Work</h2>
 
         <div className={styles.grid}>
-          <div className={styles.frame}>
-            {experiences.map((exp, i) => (
-              <div
-                key={exp.id}
-                className={`${styles.photo} ${i === active ? styles.photoOn : ''}`}
-                style={{ backgroundImage: `url("${photos[exp.company]}")` }}
-              />
-            ))}
-            <div className={styles.frameShade} />
-            <div className={styles.frameYear} aria-hidden="true">{year(cur.date)}</div>
+          <div className={styles.detail} aria-live="polite">
+            <span className={styles.when} key={`w${active}`}>{cur.date}</span>
+            <h3 className={styles.role} key={`r${active}`}>{cur.title}</h3>
+            <p className={styles.org} key={`o${active}`}>{cur.company} · {cur.team} · {cur.location}</p>
+            <p className={styles.desc} key={`d${active}`}>{cur.description}</p>
           </div>
 
-          <div className={styles.detail}>
-            {experiences.map((exp, i) => (
-              <article key={exp.id} className={`${styles.entry} ${i === active ? styles.entryOn : ''}`} aria-hidden={i !== active}>
-                <span className={styles.when}>{exp.date}</span>
-                <h3 className={styles.role}>{exp.title}</h3>
-                <p className={styles.org}>{exp.company} · {exp.team} · {exp.location}</p>
-                <p className={styles.desc}>{exp.description}</p>
-              </article>
-            ))}
-          </div>
-
-          <ol className={styles.rail} aria-label="Roles">
-            {experiences.map((exp, i) => (
-              <li key={exp.id}>
-                <button className={`${styles.tick} ${i === active ? styles.tickOn : ''}`} onClick={() => jump(i)} aria-label={`${exp.title}, ${exp.company}`}>
-                  <span>{year(exp.date)}</span>
-                  <i />
+          <div
+            className={styles.fan}
+            onPointerEnter={() => { paused.current = true; }}
+            onPointerLeave={() => { paused.current = false; }}
+          >
+            {experiences.map((exp, i) => {
+              const t = i - (n - 1) / 2;
+              const on = i === active;
+              return (
+                <button
+                  key={exp.id}
+                  className={`${styles.card} ${on ? styles.cardOn : ''}`}
+                  style={{
+                    ['--x' as string]: t,
+                    ['--r' as string]: t,
+                    zIndex: on ? 20 : 10 - Math.abs(Math.round(t)),
+                    backgroundImage: `url("${photos[exp.company]}")`,
+                  }}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  onClick={() => setActive(i)}
+                  aria-pressed={on}
+                  aria-label={`${exp.title}, ${exp.company}, ${exp.date}`}
+                >
+                  <span className={styles.shade} />
+                  <span className={styles.cardYear}>{year(exp.date)}</span>
+                  <span className={styles.cardOrg}>{exp.company}</span>
                 </button>
-              </li>
-            ))}
-          </ol>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
