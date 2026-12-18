@@ -73,6 +73,15 @@ const stats = {
   '2nd Runner-up': tally('2nd Runner-up'),
 };
 
+// One line per result for the scrolling strip, built from the honours above so the two never disagree
+const ticker = dodgeball.honours.flatMap((g) =>
+  g.items.map((i) => {
+    const gold = (i as { gold?: boolean }).gold === true;
+    const [where, what] = i.result.includes(' - ') ? i.result.split(' - ') : [g.heading.replace(/ \(.*\)$/, ''), i.result];
+    return { text: `${where} ${i.year}`, result: what, gold };
+  })
+);
+
 export default function Sports() {
   const current = dodgeball;
 
@@ -90,6 +99,19 @@ export default function Sports() {
             <p className={styles.subtitle}>{current.club} &middot; {current.role}</p>
           </div>
         </ScrollReveal>
+
+        <div className={styles.ticker} aria-label="Dodgeball results">
+          <div className={styles.tickerTrack}>
+            {[0, 1].map((copy) =>
+              ticker.map((t, i) => (
+                <span key={`${copy}-${i}`} className={styles.tickerItem} aria-hidden={copy === 1}>
+                  <span className={styles.tickerPlace}>{t.text}</span>
+                  <span className={t.gold ? styles.tickerGold : styles.tickerResult}>{t.result}</span>
+                </span>
+              ))
+            )}
+          </div>
+        </div>
 
         <div className={styles.content}>
           <div className={styles.display}>

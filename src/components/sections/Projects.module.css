@@ -568,3 +568,30 @@
     background-size: 15px 15px;
   }
 }
+
+
+/* A light that travels around the edge of the active project card, in that project's own colour */
+@property --beamAngle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.beam {
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  background: conic-gradient(from var(--beamAngle), transparent 0 72%, var(--beam, #818cf8) 92%, #fff 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: beamSpin 6s linear infinite;
+}
+@keyframes beamSpin {
+  to { --beamAngle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beam { animation: none; opacity: 0.6; }
+}

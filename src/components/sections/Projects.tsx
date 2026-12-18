@@ -145,6 +145,7 @@ export default function Projects() {
               >
                 {/* Card glow effect */}
                 <div className={styles.cardGlow} />
+                <div className={styles.beam} style={{ '--beam': current.color } as React.CSSProperties} />
                 
                 {/* Header */}
                 <div className={styles.cardHeader}>
