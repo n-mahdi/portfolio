@@ -67,9 +67,9 @@ export default function About() {
             
             <ScrollReveal direction="up" delay={100}>
               <h2 className={styles.heading}>
-                <span className={styles.headingLine}>A BLANK CANVAS</span>
+                <span className={styles.headingLine}>QUANTUM CURIOUS.</span>
                 <span className={styles.headingLine}>
-                  READY TO <span className="text-gradient">CREATE</span>
+                  SIGNAL <span className="text-gradient">OBSESSED.</span>
                 </span>
               </h2>
             </ScrollReveal>
