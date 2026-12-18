@@ -207,30 +207,25 @@ export default function HeroFusion({ ready = true }: { ready?: boolean }) {
             <a href={`mailto:${site.email}`} className={styles.ctaSecondary}>
               <FaPaperPlane /> Get in touch
             </a>
+            {socialLinks.length > 0 && (
+              <div className={styles.ctaSocials}>
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    className={styles.ctaSocialLink}
+                    aria-label={social.label}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <social.icon />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Vertical Social Links - Right Side */}
-        {socialLinks.length > 0 && (
-        <div className={`${styles.socialsVertical} ${styles.animateItem}`}>
-          <span className={styles.socialsLabel}>Follow Me</span>
-          <div className={styles.socialsLine} />
-          <div className={styles.socialsList}>
-            {socialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                className={styles.socialLink}
-                aria-label={social.label}
-                target={social.href.startsWith('http') || social.href.startsWith('mailto') ? '_blank' : undefined}
-                rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              >
-                <social.icon />
-              </a>
-            ))}
-          </div>
-        </div>
-        )}
       </div>
 
       {/* Proof strip */}
