@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import SignalCanvas from './SignalCanvas';
+import DodgeGame from './DodgeGame';
 import styles from './Preloader.module.css';
 
 // Scramble text hook
@@ -115,20 +115,11 @@ export default function Preloader({ onLoadComplete }: PreloaderProps) {
 
   return (
     <div className={`${styles.preloader} ${isAnimating ? styles.exit : ''}`}>
-      {/* Generated signal backdrop (no video file) */}
-      <SignalCanvas className={styles.videoBackground} />
+      {/* Intro is a small dodgeball game */}
+      <DodgeGame className={styles.videoBackground} />
 
       {/* Dark Overlay for text readability */}
       <div className={styles.videoOverlay} />
-
-      {/* Animated Background Layers */}
-      <div className={styles.background}>
-        <div className={styles.orbitalRing1} />
-        <div className={styles.orbitalRing2} />
-        <div className={styles.orbitalRing3} />
-        <div className={styles.gridOverlay} />
-        <div className={styles.noiseOverlay} />
-      </div>
 
       {/* Main Content */}
       <div className={styles.content}>
