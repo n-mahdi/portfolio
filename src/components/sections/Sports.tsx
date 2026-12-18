@@ -42,6 +42,7 @@ const dodgeball = {
     {
       heading: 'National Dodgeball Championship (NDC)',
       items: [
+        { year: '2026', result: '2nd Runner-up' },
         { year: '2025', result: '4th Place' },
         { year: '2024', result: '2nd Place' },
         { year: '2023', result: '3rd Place (Perak State Team)' },
