@@ -26,7 +26,7 @@ const dodgeball = {
   club: 'Wyvern Dodgeball Club',
   description:
     'Center Cannon for Wyvern Dodgeball Club, representing Perak state and competing in national tournaments and university championships.',
-  bgImage: '/images/sports/match-aerial.jpg',
+  bgImage: '/images/sports/match-crouch.jpg',
   honours: [
     {
       heading: 'UTP Super Sport',
@@ -122,7 +122,7 @@ export default function Sports() {
               <div
                 className={styles.banner}
                 role="img"
-                aria-label="A dodgeball match from above, me on the right"
+                aria-label="Me crouching on the court with a dodgeball during a match"
                 style={{ backgroundImage: `url(${current.bgImage})` }}
               />
               {/* Card header */}
