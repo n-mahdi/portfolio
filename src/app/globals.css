@@ -90,6 +90,9 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.1;
 }
 
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
 .text-gradient {
   background: var(--gradient-text);
   -webkit-background-clip: text;

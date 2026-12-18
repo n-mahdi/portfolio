@@ -15,6 +15,7 @@ import Photography from '@/components/sections/Photography';
 import Blog from '@/components/sections/Blog';
 import Contact from '@/components/sections/Contact';
 import Footer from '@/components/Footer';
+import MotionEffects from '@/components/MotionEffects';
 import styles from './page.module.css';
 
 export default function Home() {
@@ -27,6 +28,7 @@ export default function Home() {
       
       {/* Visual Effects (Grain overlay only) - PRESERVED */}
       <VisualEffects />
+      <MotionEffects ready={isLoaded} />
       
       {/* Main Content with fade-in */}
       <main className={`${styles.mainContent} ${isLoaded ? styles.loaded : ''}`}>

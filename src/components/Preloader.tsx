@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import SignalCanvas from './SignalCanvas';
 import styles from './Preloader.module.css';
 
 // Scramble text hook
@@ -114,18 +115,8 @@ export default function Preloader({ onLoadComplete }: PreloaderProps) {
 
   return (
     <div className={`${styles.preloader} ${isAnimating ? styles.exit : ''}`}>
-      {/* Video Background */}
-      <video
-        className={styles.videoBackground}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-      >
-        <source src="/videos/hero-loop.webm" type="video/webm" />
-        <source src="/videos/hero-loop.mp4" type="video/mp4" />
-      </video>
+      {/* Generated signal backdrop (no video file) */}
+      <SignalCanvas className={styles.videoBackground} />
 
       {/* Dark Overlay for text readability */}
       <div className={styles.videoOverlay} />
