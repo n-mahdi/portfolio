@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { FaArrowRight, FaClock, FaTag } from 'react-icons/fa';
-import { GiAtom } from 'react-icons/gi';
+import { FaCode, FaMicrochip } from 'react-icons/fa';
 import { MdSports } from 'react-icons/md';
 import { BsLightbulb } from 'react-icons/bs';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -10,7 +10,7 @@ import styles from './Blog.module.css';
 
 const categories = [
   { id: 'all', label: 'All', icon: BsLightbulb },
-  { id: 'quantum', label: 'Quantum', icon: GiAtom },
+  { id: 'tech', label: 'Tech', icon: FaCode },
   { id: 'product', label: 'Product', icon: BsLightbulb },
   { id: 'sports', label: 'Sports', icon: MdSports },
 ];
@@ -18,85 +18,121 @@ const categories = [
 const blogPosts = [
   {
     id: 1,
-    slug: 'quantum-computing-next-revolution',
-    title: 'Why Quantum Computing Isn\'t Just the Future—It\'s the Next Revolution',
-    excerpt: 'I\'ve spent the last 8 months trying to wrap my head around quantum algorithms. Not just reading articles—actually implementing Qiskit code, debugging circuit errors, and failing repeatedly. Here\'s what I\'ve learned about why this matters.',
-    category: 'quantum',
-    date: 'March 2025',
-    readTime: '7 min read',
+    slug: 'how-i-actually-use-ai',
+    title: 'I use AI for almost everything. Here\'s how I actually use it',
+    excerpt: 'Studying, building, writing emails, translating videos. AI is open in a tab all day for me. Here\'s where it helps, where it doesn\'t, and the one rule I stick to.',
+    category: 'tech',
+    date: 'December 2026',
+    readTime: '4 min read',
     featured: true,
     content: [
       {
-        subtitle: 'My First Quantum Program Crashed My Laptop',
-        text: 'I thought I was being clever. I\'d just learned about quantum teleportation and wanted to simulate a 10-qubit system on my MacBook Air. Big mistake. The memory usage spiked, fans went into jet engine mode, and my browser tabs started dying one by one. That\'s when it hit me: quantum computing isn\'t just "classical computing but faster." It\'s fundamentally different. Classical computers store states. Quantum computers manipulate probability amplitudes across exponentially growing state spaces. A 10-qubit system doesn\'t just process 10 bits—it processes 2^10 = 1024 complex amplitudes simultaneously. Try storing that as a dense matrix, and yeah, your 8GB RAM will surrender.',
+        subtitle: 'Where it earns its place',
+        text: 'Exam season is the best example. I get it to build formula sheets, work through past papers step by step and quiz me until I stop making the same mistake. It does the same for building things. I\'ve used it for a voice assistant, little automation tools and this portfolio. Then there\'s the boring stuff: rewriting emails so they sound professional, translating videos, cleaning up reports. That used to eat hours and now it takes minutes.',
       },
       {
-        subtitle: 'Why Telecom Actually Cares About This',
-        text: 'At YTL Communications, I sat in on a network optimization meeting where engineers were debating the best routing algorithm for 5G traffic. They\'re using classical approximation algorithms—Dijkstra with heuristics, mostly—that take minutes to run on large networks. Here\'s the kicker: the network topology changes every few seconds. By the time the algorithm finishes, the solution is already outdated. Quantum annealing approaches (think D-Wave, not gate-based quantum computers) can tackle certain optimization problems in milliseconds. Not hypothetically—companies like Volkswagen are already using quantum optimizers for traffic flow in Lisbon. Telecom network routing is structurally similar. That\'s not science fiction; that\'s a 3-5 year roadmap.',
+        subtitle: 'Where it doesn\'t',
+        text: 'It gets things wrong and sounds completely sure about it. Maths, circuit values, anything with a number in it. I\'ve caught wrong answers more than once because I did the working myself and it didn\'t match. If I only copied the answer, I would never have noticed.',
       },
       {
-        subtitle: 'Shor\'s Algorithm Is Overrated; Grover\'s Is Underrated',
-        text: 'Everyone talks about Shor\'s algorithm breaking RSA encryption. Cool story, but we\'re probably a decade away from quantum computers with enough error-corrected qubits to factor RSA-2048. What people sleep on is Grover\'s algorithm—quadratic speedup for unstructured search. Database queries, SAT solvers, optimization heuristics... the applications are immediate. I implemented a toy version last month searching through a "database" of 8 items. Classically: worst case 8 checks. With Grover\'s: about 2. Scale that up, and you\'re looking at searching a billion-item database in ~33,000 operations instead of a billion. The math is elegant: amplitude amplification through repeated application of the Grover diffusion operator. The implementation? Still fighting with Qiskit\'s transpiler half the time.',
-      },
-      {
-        subtitle: 'The Real Challenge Isn\'t Hardware—It\'s Talent',
-        text: 'IBM\'s quantum roadmap shows 1000+ qubit machines by 2025. Google\'s got error correction milestones on track. The hardware is coming. What\'s missing? People who understand both the physics and the software. I\'ve watched CS students bounce off quantum mechanics because "it\'s too physics-y," and physics students struggle with actual programming because they\'ve never shipped production code. The intersection is tiny. That\'s why I\'m betting on this space—not because I\'m brilliant, but because I\'m stubborn enough to learn both sides.',
+        subtitle: 'My one rule',
+        text: 'If I can\'t explain it, I don\'t use it. Whether it\'s an answer, a bit of code or a paragraph in a report, I need to understand why it works before it goes anywhere. AI makes me faster. It doesn\'t get to make me lazy.',
       },
     ],
   },
   {
     id: 2,
-    slug: 'from-fb-to-tech-product',
-    title: 'From F&B to Tech: What Managing a Chatime Taught Me About Product Engineering',
-    excerpt: 'I managed a Chatime outlet for 8 months before my YTL internship. The transition looked weird on paper, but I\'d argue those were my most valuable product management training hours. Here\'s the non-obvious stuff I learned.',
-    category: 'product',
-    date: 'February 2025',
-    readTime: '8 min read',
+    slug: 'taking-things-apart',
+    title: 'I can\'t leave things alone until I know how they work',
+    excerpt: 'Keyboard switches, my car, a racing wheel that wouldn\'t connect, a lock I built for a lab. Engineering started as me poking at stuff I probably shouldn\'t.',
+    category: 'tech',
+    date: 'December 2026',
+    readTime: '3 min read',
     featured: false,
     content: [
       {
-        subtitle: 'The POS System Was Broken and Nobody Cared',
-        text: 'Our point-of-sale system had this bug where combo orders would occasionally charge customers twice. Staff workaround? "Just watch the receipt and refund if needed." This had been happening for 6 months. I watched a senior employee train a new hire on the workaround—not the fix, the workaround— and realized this is exactly what happens in enterprise software. Someone built a janky API integration five years ago. It fails intermittently. Instead of fixing root causes, teams build monitoring and manual remediation processes. At Chatime, I escalated to regional ops and got the POS patched in 2 weeks. At YTL, I\'m now the guy who asks uncomfortable questions about technical debt during sprint planning. Same skill.',
+        subtitle: 'It usually starts with something annoying',
+        text: 'A wheel that the PC won\'t detect. A keyboard that feels off. A car part I\'ve never heard of. I don\'t have the patience to just live with it, so I end up going down the rabbit hole. Forums, datasheets, teardown videos, whatever it takes.',
       },
       {
-        subtitle: 'Peak Hour Incident Response = On-Call Engineering',
-        text: 'Friday 8 PM. Queue out the door. The sealing machine breaks—the one that heat-seals every cup. We had 40 orders pending. Here\'s what actually happens: someone panics (always), someone suggests the wrong fix (tighten the heating element, which makes it worse), and the manager (me) has to make a call. I bypassed the sealer and switched to lid-only service for cold drinks, reducing our SKU capacity by 60% but keeping revenue flowing. This is literally incident management. Identify SEV level (how bad is it?), establish communication channels (tell the crew the new process), implement temporary mitigation (manual lids), and schedule the real fix (call the technician for Monday). I\'ve used this exact framework during API outages at YTL.',
+        subtitle: 'Debugging is the same everywhere',
+        text: 'Whether it\'s a USB device, a car or a microprocessor lab, the method barely changes. Work out what you actually know, change one thing at a time, and write down what happened. Most of my bad debugging came from changing three things at once and then not knowing which one fixed it.',
       },
       {
-        subtitle: 'Customer Requests Lie (And That\'s Okay)',
-        text: 'We had this regular who always asked for "extra extra" pearls. One day we ran out. She was annoyed but ordered anyway. Then she came back the next day—asked for normal pearls, said the extra ones were "too filling." This happens in product research constantly. Users ask for features they think they want. Build exactly what they ask for, and they\'ll complain it\'s "too complicated." The skill is reading between the lines. "Extra pearls" wasn\'t about quantity; it was about perceived value for money. We started offering free upsizes on slow days instead. Sales went up 12%. At YTL, when users ask for "more dashboard filters," I don\'t just add filters—I dig into what decision they\'re actually trying to make. Usually there\'s a smarter way to surface that insight.',
-      },
-      {
-        subtitle: 'Your "Non-Technical" Background Is a Feature',
-        text: 'I spent months worrying that my F&B experience made me less credible as an engineer. Wrong. It made me more credible as a product person who can actually talk to business stakeholders. When the marketing team at YTL describes a campaign workflow, I don\'t need everything explained—I ran promotional campaigns at Chatime. When ops talks about resource allocation during peak load, I\'ve lived that. The technical skills are learnable; the operational context is earned. Don\'t hide your weird background. Weaponize it.',
+        subtitle: 'Why it matters for work',
+        text: 'Companies don\'t need someone who already knows everything. They need someone who gets stuck, doesn\'t panic and finds out. That\'s the habit I\'ve built, and it started with hobbies.',
       },
     ],
   },
   {
     id: 3,
-    slug: 'dodgeball-to-productivity',
-    title: 'What Being a Center Cannon Taught Me About Focus and Teamwork',
-    excerpt: 'I\'ve played dodgeball at the state level for 3 years. Not the playground version—regulated foam dodgeball with referees, substitution strategies, and 6-person team formations. Here\'s how that weird hobby makes me better at building software.',
-    category: 'sports',
-    date: 'January 2025',
-    readTime: '5 min read',
+    slug: 'why-i-watch-videos-about-trains',
+    title: 'Why I keep watching videos about trains',
+    excerpt: 'Malaysian rail tech, a monorail idea for Dhaka, and a project about traffic lights. It looks random, but it\'s all the same question: how do cities actually move?',
+    category: 'tech',
+    date: 'December 2026',
+    readTime: '3 min read',
     featured: false,
     content: [
       {
-        subtitle: 'The Court Is a Distributed System',
-        text: 'Center Cannon means I\'m positioned middle-back, responsible for long-range elimination and court control. Here\'s the parallel to distributed systems: I have incomplete information (I can\'t see behind me), limited resources (6 balls max, and I\'m holding one), and time constraints (3 seconds max possession). My teammates are distributed nodes with their own local state. We coordinate through a shared protocol—hand signals and callouts—not shared memory. When my left flanker signals "ball coming," I don\'t verify; I trust and react. That\'s eventual consistency in human form. The system works because we\'ve built fault tolerance through redundancy (multiple coverage angles) and graceful degradation (if I\'m eliminated, formation shifts to 2-2-1).',
+        subtitle: 'Transport is a product',
+        text: 'Every commuter is a user. A late train, a bad transfer or a confusing sign is a bug, and millions of people hit it every day. That is what pulled me in. It\'s a huge system where small design choices change how a whole city feels.',
       },
       {
-        subtitle: 'Choking Under Pressure Is a Skill Issue (Fixable)',
-        text: '2023 National Dodgeball Championships. Semi-final, sudden death. I had a clear shot on their last player. I missed by a meter. The memory still haunts me. But here\'s what I learned: choking isn\'t mental weakness; it\'s inadequate training under pressure. I\'d practiced that throw a thousand times—in calm conditions. Never with my heart rate at 180 BPM and the game on the line. So I changed my training. Sprints immediately before throwing practice. Simulated sudden-death scenarios. Exposure therapy for high-pressure execution. Fast forward to 2024: same tournament scenario, and I hit the target. Debugging production at 2 AM hits different when you\'ve trained for it. I don\'t panic anymore; I have protocols.',
+        subtitle: 'Where this came from',
+        text: 'My university project CommuteSmart was about traffic lights that give priority to emergency vehicles. After that I kept reading. I looked at how Malaysia\'s rail network works and even sketched out a monorail proposal for Dhaka, where my family is from. I\'m not a transport engineer, but I like understanding the problem properly.',
       },
       {
-        subtitle: 'Trust Metrics Over Instinct (Eventually)',
-        text: 'Early in my dodgeball career, I trusted my "gut" on positioning. I was wrong—a lot. So I started tracking data. Where do opponents throw from? What\'s their preferred target zone? Which angles produce the most eliminations? After 20 games, patterns emerged. Their Center Cannon favored cross-court throws 73% of the time. That\'s exploitable. I adjusted my positioning and my elimination rate against him tripled. This is A/B testing. Start with hypotheses ("I think he favors cross-court"), collect data (track throws), analyze (calculate percentages), and implement changes (adjust positioning). The difference between good and great— in sports and in product—is being willing to let data override your ego.',
+        subtitle: 'What I want to do with it',
+        text: 'Build products where the technology disappears and the journey just gets easier. That\'s the kind of work I\'m looking for.',
+      },
+    ],
+  },
+  {
+    id: 4,
+    slug: 'fnb-taught-me-product',
+    title: 'F&B taught me product. I just didn\'t call it that',
+    excerpt: 'Before tech I ran shops and managed floors. Looking back, a lot of it was product work. I was just doing it in an apron.',
+    category: 'product',
+    date: 'December 2026',
+    readTime: '3 min read',
+    featured: false,
+    content: [
+      {
+        subtitle: 'Watch what people do, not what they say',
+        text: 'Customers say they want one thing and order another. After a while you stop asking and start watching. Which queue is long, what sells out, where people hesitate. That\'s user research, and nobody called it that.',
       },
       {
-        subtitle: 'Recovery Is Part of Performance',
-        text: 'I used to think rest was for the weak. Then I tore my shoulder in 2023. Three months no throwing. When I came back, I was actually better—because I\'d spent that time studying game footage, understanding positioning theory, and building mental models I\'d never had bandwidth for when I was just grinding training. The parallel to engineering is obvious. Burnout doesn\'t produce better code. Strategic recovery—actual time off, not just "working from home"—is when integration happens. When your brain connects the dots. I now schedule recovery the way I schedule sprints: intentionally, non-negotiably.',
+        subtitle: 'Peak hour is an incident',
+        text: 'When the store is full and something breaks, you don\'t get time to think it through. You triage, you split the team, you fix the worst thing first and you sort out the rest after. I do the same now when something goes wrong at work.',
+      },
+      {
+        subtitle: 'The process everyone works around',
+        text: 'Every shop has one step that is slow or annoying, and the team has quietly invented a workaround. Good product people go looking for those. I\'ve got used to spotting them, because I was the one working around them.',
+      },
+    ],
+  },
+  {
+    id: 5,
+    slug: 'center-cannon',
+    title: 'What playing center cannon taught me',
+    excerpt: 'I\'m in the middle of the court and the team looks to me for the big throws. Two UTP Super Sport titles, and two years we came up short. The second part taught me more.',
+    category: 'sports',
+    date: 'December 2026',
+    readTime: '3 min read',
+    featured: false,
+    content: [
+      {
+        subtitle: 'Talk early, talk loud',
+        text: 'In dodgeball it all happens in about two seconds. If your team isn\'t talking, you\'re already late. I learned to call what I\'m doing before I do it. Work is the same. Say what you\'re picking up before someone else does it twice.',
+      },
+      {
+        subtitle: 'Next point',
+        text: 'You will get hit. You will miss a throw you should have made. If you\'re still thinking about it two points later, you\'ll lose that one too. The skill is forgetting fast, but learning from it first.',
+      },
+      {
+        subtitle: 'Losing teaches more than winning',
+        text: 'We won UTP Super Sport in 2024 and 2025. In 2023 and 2026 we finished as runners-up. Those two losses are where we found out what we were missing, like who panics and where the gaps are. Nobody argues over a trophy. They do argue after a loss, and that\'s when a team gets better.',
       },
     ],
   },
@@ -175,7 +211,7 @@ export default function Blog() {
               <span className="text-gradient"> JOURNEY</span>
             </h2>
             <p className={styles.subtitle}>
-              Reflections on quantum computing, product engineering, and the discipline of sport.
+              What I&apos;m learning, what I&apos;m building, and what dodgeball keeps teaching me.
             </p>
           </div>
         </div>
@@ -198,7 +234,7 @@ export default function Blog() {
             <span className="text-gradient"> JOURNEY</span>
           </h2>
           <p className={styles.subtitle}>
-            Reflections on quantum computing, product engineering, and the discipline of sport.
+            What I&apos;m learning, what I&apos;m building, and what dodgeball keeps teaching me.
           </p>
         </div>
 
@@ -240,7 +276,7 @@ export default function Blog() {
                   </div>
                   <div className={styles.featuredVisual}>
                     <div className={styles.quantumVisual}>
-                      <GiAtom className={styles.atomIcon} />
+                      <FaMicrochip className={styles.atomIcon} />
                       <div className={styles.orbit} />
                       <div className={styles.orbit2} />
                     </div>
