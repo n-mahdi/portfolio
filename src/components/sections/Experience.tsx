@@ -174,6 +174,8 @@ export default function Experience() {
               className={`${styles.timelineItem} ${index % 2 === 0 ? styles.left : styles.right}`}
               onMouseEnter={() => setActiveIndex(index)}
             >
+              <span className={styles.bigYear} aria-hidden="true">{(exp.date.match(/\d{4}/g) || []).slice(-1)[0]}</span>
+
               {/* Connector Dot */}
               <div className={`${styles.timelineDot} ${activeIndex === index ? styles.active : ''}`}>
                 <div className={styles.timelineDotInner} />

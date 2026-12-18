@@ -820,3 +820,22 @@
     font-size: 2rem;
   }
 }
+
+.gridPattern { display: none; }
+
+.bigYear {
+  position: absolute;
+  top: 24px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(4rem, 9vw, 8.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 197, 66, 0.28);
+  pointer-events: none;
+  user-select: none;
+}
+.left .bigYear { left: calc(100% + 80px); }
+.right .bigYear { right: calc(100% + 80px); }
+@media (max-width: 900px) { .bigYear { display: none; } }

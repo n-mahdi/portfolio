@@ -220,22 +220,18 @@ section {
 
 /* ===== SECTION LABEL ===== */
 .section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--primary-light);
+  display: inline-block;
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #f5c542;
   margin-bottom: 20px;
 }
 
 .section-label::before {
-  content: '';
-  width: 40px;
-  height: 2px;
-  background: var(--gradient-primary);
+  content: '// ';
+  opacity: 0.6;
 }
 
 /* ===== ANIMATIONS ===== */
@@ -664,3 +660,17 @@ html {
     font-size: 0.9rem;
   }
 }
+
+/* Real photo texture behind sections instead of grids and glows */
+#skills, #blog, #contact, #experience { position: relative; isolation: isolate; }
+#skills::before, #blog::before, #contact::before, #experience::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-size: cover; background-position: center; opacity: 0.2;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+#skills::before { background-image: url('/images/kl-night.jpg'); background-position: center 30%; opacity: 0.16; }
+#blog::before { background-image: url('/images/signal-tower-dusk.jpg'); background-position: center 70%; opacity: 0.14; }
+#contact::before { background-image: url('/images/kl-night.jpg'); background-position: center 70%; opacity: 0.28; }
+#experience::before { background-image: url('/images/journey-bg.jpg'); opacity: 0.16; }
+

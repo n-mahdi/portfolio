@@ -322,11 +322,7 @@ export default function Blog() {
                     </button>
                   </div>
                   <div className={styles.featuredVisual}>
-                    <div className={styles.quantumVisual}>
-                      <GiAtom className={styles.atomIcon} />
-                      <div className={styles.orbit} />
-                      <div className={styles.orbit2} />
-                    </div>
+                    <div className={styles.featuredPhoto} style={{ backgroundImage: 'url(/images/signal-tower.jpg)' }} role="img" aria-label="A radio tower under a night sky full of stars" />
                   </div>
                 </article>
               )}
