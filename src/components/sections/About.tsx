@@ -10,7 +10,7 @@ const highlights = [
   {
     icon: FaCode,
     title: 'Engineering',
-    description: 'Computer Engineering student passionate about quantum computing',
+    description: 'Computer Engineering, majoring in Advanced Next Generation Communications',
   },
   {
     icon: FaRocket,
@@ -20,12 +20,12 @@ const highlights = [
   {
     icon: FaUsers,
     title: 'Leadership',
-    description: 'Event management & team coordination experience',
+    description: 'Ran events and managed teams in F&B and operations',
   },
   {
     icon: FaCamera,
     title: 'Creative',
-    description: 'Photography enthusiast capturing moments through lens',
+    description: 'Photography is how I switch off and see things differently',
   },
 ];
 
@@ -87,9 +87,8 @@ export default function About() {
                   state-level dodgeball athlete and two-time UTP Super Sport champion.
                 </p>
                 <p>
-                  My diverse background includes experience in event management and F&B 
-                  operations. I thrive under pressure and can navigate complex processes 
-                  with proper guidance.
+                  Before tech I managed shops and ran events, which taught me to stay calm
+                  when it gets busy and to keep a team moving. I bring that to everything I build.
                 </p>
               </div>
             </ScrollReveal>
@@ -97,8 +96,8 @@ export default function About() {
             <ScrollReveal direction="up" delay={300}>
               <div className={styles.stats}>
                 <div className={styles.stat}>
-                  <span className={styles.statNumber}>4+</span>
-                  <span className={styles.statLabel}>Years Experience</span>
+                  <span className={styles.statNumber}>7</span>
+                  <span className={styles.statLabel}>Years Working</span>
                 </div>
                 <div className={styles.stat}>
                   <span className={styles.statNumber}>4</span>
@@ -152,7 +151,7 @@ export default function About() {
             <span className={styles.marqueeDot}>•</span>
             <span>ATHLETE</span>
             <span className={styles.marqueeDot}>•</span>
-            <span>EVENT MANAGEMENT</span>
+            <span>COMMUNICATIONS</span>
             <span className={styles.marqueeDot}>•</span>
             <span>QUANTUM COMPUTING</span>
             <span className={styles.marqueeDot}>•</span>
@@ -160,7 +159,7 @@ export default function About() {
             <span className={styles.marqueeDot}>•</span>
             <span>ATHLETE</span>
             <span className={styles.marqueeDot}>•</span>
-            <span>EVENT MANAGEMENT</span>
+            <span>COMMUNICATIONS</span>
             <span className={styles.marqueeDot}>•</span>
           </div>
         </div>
