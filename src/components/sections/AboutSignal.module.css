@@ -1,0 +1,26 @@
+.about { position: relative; padding: 110px 0 100px; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+.heading {
+  margin: 0 0 40px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.045em; line-height: .95;
+  font-size: clamp(2.8rem, 8.4vw, 8rem); color: #fff;
+}
+.heading span { display: block; }
+.heading em { font-style: normal; color: #f5c542; }
+.scope { display: block; width: 100%; height: clamp(160px, 24vh, 240px); margin-bottom: 28px; }
+
+.tabs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 28px; }
+.tab {
+  width: 100%; text-align: left; background: none; border: 0; border-top: 2px solid rgba(255,255,255,.16);
+  padding: 18px 0 0; cursor: pointer; color: rgba(255,255,255,.5); font-family: inherit; transition: color .3s, border-color .3s;
+}
+.tab strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px; }
+.tab span { display: block; font-size: .98rem; line-height: 1.45; max-width: 22em; }
+.tab:hover { color: rgba(255,255,255,.85); }
+.tabOn { color: #fff; border-top-color: #f5c542; }
+.tabOn strong { color: #f5c542; }
+
+@media (max-width: 860px) {
+  .wrap { padding: 0 20px; }
+  .tabs { grid-template-columns: 1fr 1fr; gap: 22px 18px; }
+  .tab span { font-size: .88rem; }
+}
