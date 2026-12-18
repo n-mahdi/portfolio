@@ -85,13 +85,13 @@ export default function Contact() {
           </ScrollReveal>
           <ScrollReveal direction="up" delay={100}>
             <h2 className={styles.heading}>
-              LET&apos;S BUILD
-              <span className="text-gradient"> SOMETHING</span>
+              LET&apos;S WORK
+              <span className="text-gradient"> TOGETHER</span>
             </h2>
           </ScrollReveal>
           <ScrollReveal direction="up" delay={200}>
             <p className={styles.subtitle}>
-              Hiring for a product, analyst or engineering role? I&rsquo;d love to hear about it. I reply within a day.
+              Have a project in mind? Let&apos;s create something amazing together.
             </p>
           </ScrollReveal>
         </div>
@@ -103,8 +103,8 @@ export default function Contact() {
             <div className={styles.infoCard}>
               <h3 className={styles.infoTitle}>Get in Touch</h3>
               <p className={styles.infoText}>
-                I&apos;m looking for internships and graduate roles in product, business
-                analysis and engineering. Send me a note, or grab my resume below.
+                I&apos;m always open to discussing new projects, creative ideas,
+                or opportunities to be part of your vision.
               </p>
 
               <div className={styles.contactList}>
@@ -213,7 +213,7 @@ export default function Contact() {
 
         {/* Large CTA Text */}
         <div className={styles.ctaText}>
-          <span>OPEN TO OPPORTUNITIES</span>
+          <span>AVAILABLE FOR FREELANCE</span>
         </div>
       </div>
 

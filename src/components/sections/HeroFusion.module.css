@@ -633,3 +633,27 @@
   .proof { margin-bottom: 34px; }
   .scrollIndicator { display: none; }
 }
+
+/* ===== PORTRAIT (replaces background video) ===== */
+.portrait {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 58%;
+  background-image: url('/images/profile/avatar.jpg');
+  background-size: cover;
+  background-position: 50% 18%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+}
+
+.videoOverlay { background: rgba(10, 10, 15, 0.12); }
+.gradientOverlayLeft {
+  background: linear-gradient(to right, rgba(10,10,15,0.92) 0%, rgba(10,10,15,0.55) 42%, rgba(10,10,15,0) 70%);
+}
+
+@media (max-width: 1200px) {
+  .portrait { width: 100%; background-position: 50% 12%; -webkit-mask-image: none; mask-image: none; opacity: 0.38; }
+  .gradientOverlayLeft { background: linear-gradient(to bottom, rgba(10,10,15,0.55), rgba(10,10,15,0.85)); }
+}

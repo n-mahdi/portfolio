@@ -136,18 +136,7 @@ export default function HeroFusion({ ready = true }: { ready?: boolean }) {
     <section id="home" ref={heroRef} className={styles.hero}>
       {/* Video Background - Full like original */}
       <div className={styles.videoBackground}>
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className={styles.backgroundVideo}
-          preload="metadata"
-          poster="/images/hero-poster.jpg"
-        >
-          <source src="/videos/hero-loop.webm" type="video/webm" />
-          <source src="/videos/hero-loop.mp4" type="video/mp4" />
-        </video>
+        <div className={styles.portrait} role="img" aria-label="Portrait of Nur Al Mahdi" />
         {/* Dark overlay */}
         <div className={styles.videoOverlay} />
         {/* Side gradient for text readability */}
@@ -163,10 +152,19 @@ export default function HeroFusion({ ready = true }: { ready?: boolean }) {
       {/* Main Content */}
       <div ref={contentRef} className={styles.content}>
         <div className={styles.textSection}>
-          {/* Availability badge */}
-          <div className={`${styles.status} ${styles.animateItem}`}>
-            <span className={styles.statusDot} />
-            <span>{site.status}</span>
+          {/* Availability badge (optional, set in src/data/site.ts) */}
+          {site.status && (
+            <div className={`${styles.status} ${styles.animateItem}`}>
+              <span className={styles.statusDot} />
+              <span>{site.status}</span>
+            </div>
+          )}
+
+          {/* Greeting */}
+          <div className={`${styles.greeting} ${styles.animateItem}`}>
+            <span className={styles.greetingLine} />
+            <span>Hello, I&apos;m</span>
+            <span className={styles.greetingLine} />
           </div>
 
           {/* Name */}

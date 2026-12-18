@@ -4,7 +4,7 @@ import { site, activeSocials } from "@/data/site";
 
 const title = `${site.name} | ${site.headline}`;
 const description =
-  "Computer Engineering student and Business Analyst / Product Engineer intern at YTL Communications. State-level dodgeball athlete, ex-national badminton player and photographer. Open to internships and graduate roles.";
+  "Computer Engineering student and Business Analyst / Product Engineer intern at YTL Communications. State-level dodgeball athlete, ex-national badminton player and photographer.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

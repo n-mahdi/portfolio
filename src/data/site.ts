@@ -11,7 +11,8 @@ export const site = {
   headline: 'Business Analyst & Product Engineer',
   tagline:
     'Computer Engineering student turning ideas into shipped digital products, with an athlete’s discipline.',
-  status: 'Open to internships & graduate roles',
+  // Optional availability badge on the hero. Leave '' to hide it.
+  status: '',
   email: 'nuralmahdi2@gmail.com',
   phone: '+60 11-3065 2335',
   phoneHref: 'tel:+601130652335',
