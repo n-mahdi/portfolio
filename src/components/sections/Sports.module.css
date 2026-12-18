@@ -51,9 +51,11 @@
 /* Layout */
 .content {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 1fr;
   gap: 3rem;
   align-items: start;
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
 /* Sport selector */
@@ -456,3 +458,46 @@
     display: none;
   }
 }
+
+/* ===== DODGEBALL HONOURS ===== */
+.honoursGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+.honourGroup {
+  padding: 1.25rem 1.4rem;
+  border-radius: 14px;
+  background: rgba(10, 10, 15, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+}
+.honourFeatured {
+  grid-column: 1 / -1;
+  border-color: rgba(251, 191, 36, 0.4);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(10, 10, 15, 0.7));
+}
+.honourGroup h5 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  margin-bottom: 0.8rem;
+  color: #fff;
+}
+.honourFeatured h5 { color: #fbbf24; }
+.honourGroup ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.honourFeatured ul { grid-template-columns: repeat(4, 1fr); }
+.honourGroup li { display: flex; gap: 0.75rem; align-items: baseline; font-size: 0.92rem; color: rgba(255, 255, 255, 0.82); }
+.honourFeatured li { flex-direction: column; gap: 0.15rem; }
+.honourYear { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--primary-light); min-width: 2.6rem; }
+.honourGold .honourResult { color: #fbbf24; font-weight: 700; }
+@media (max-width: 768px) {
+  .honoursGrid { grid-template-columns: 1fr; }
+  .honourFeatured ul { grid-template-columns: repeat(2, 1fr); }
+}
+
+.honourGroup { align-self: start; }
+.honourTall { grid-row: span 2; }
+@media (max-width: 768px) { .honourTall { grid-row: auto; } }

@@ -32,7 +32,7 @@ export const proof = [
   { value: '6', label: 'Organisations worked with' },
   { value: '30+', label: 'Teams in the Wyvern Dodgeball Championship' },
   { value: 'RM11k', label: 'Prize pool, sponsored by 100 Plus' },
-  { value: 'State', label: 'Level dodgeball; ex-national badminton' },
+  { value: '2x', label: 'UTP Super Sport dodgeball champion' },
 ];
 
 export type SocialKey = 'linkedin' | 'github' | 'instagram';

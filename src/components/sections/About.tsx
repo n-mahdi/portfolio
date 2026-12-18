@@ -83,7 +83,7 @@ export default function About() {
                 <p>
                   Currently interning at YTL Communications with the Digital Product Team, 
                   where I contribute to innovative digital solutions. Beyond tech, I&apos;m a 
-                  state-level dodgeball athlete and was formerly a national badminton player.
+                  state-level dodgeball athlete and two-time UTP Super Sport champion.
                 </p>
                 <p>
                   My diverse background includes experience in event management and F&B 
@@ -100,12 +100,12 @@ export default function About() {
                   <span className={styles.statLabel}>Years Experience</span>
                 </div>
                 <div className={styles.stat}>
-                  <span className={styles.statNumber}>10+</span>
-                  <span className={styles.statLabel}>Sports Played</span>
+                  <span className={styles.statNumber}>4</span>
+                  <span className={styles.statLabel}>Dodgeball Seasons</span>
                 </div>
                 <div className={styles.stat}>
-                  <span className={styles.statNumber}>3</span>
-                  <span className={styles.statLabel}>National Level</span>
+                  <span className={styles.statNumber}>2</span>
+                  <span className={styles.statLabel}>UTP Super Sport Titles</span>
                 </div>
               </div>
             </ScrollReveal>
