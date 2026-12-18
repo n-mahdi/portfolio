@@ -26,8 +26,8 @@ export const site = {
   // Public URL once deployed (used for Open Graph / canonical). Update after publishing.
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://nuralmahdi.vercel.app',
   socials: {
-    linkedin: '', // e.g. 'https://www.linkedin.com/in/your-handle'
-    github: '', // e.g. 'https://github.com/your-handle'
+    linkedin: 'https://www.linkedin.com/in/nur-al-mahdi-391924293/',
+    github: 'https://github.com/n-mahdi',
     instagram: 'https://www.instagram.com/mstudio_png',
   },
 } as const;
