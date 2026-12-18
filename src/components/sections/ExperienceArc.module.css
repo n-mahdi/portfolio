@@ -1,12 +1,13 @@
-.experience { position: relative; padding: 100px 0 90px; overflow: hidden; text-align: center; }
+.experience { position: relative; height: calc(100vh + 5 * 55vh); text-align: center; }
+.pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: 24px; }
 .title {
-  margin: 0 0 8px; padding: 0 clamp(20px, 4vw, 64px); text-align: left;
+  margin: 0; padding: 0 clamp(20px, 4vw, 64px); text-align: left;
   font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.2rem, 4.4vw, 4rem); font-weight: 700; letter-spacing: -0.03em; color: #fff;
 }
 
 .stage {
-  --w: min(720px, 52vw); --h: calc(var(--w) * .625); --px: 0; --py: 0;
-  position: relative; height: calc(var(--h) * 1.62); perspective: 1900px; perspective-origin: 50% 30%; outline-offset: -6px;
+  --w: min(500px, 36vw); --h: calc(var(--w) * .68); --px: 0; --py: 0;
+  position: relative; height: calc(var(--h) * 1.7); flex: none; perspective: 1700px; perspective-origin: 50% 30%; outline-offset: -6px;
 }
 .arc {
   position: absolute; inset: 0; transform-style: preserve-3d;
@@ -14,15 +15,15 @@
 }
 .card {
   position: absolute; left: 50%; top: 50%; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); padding: 0;
-  border-radius: 20px; border: 7px solid rgba(232, 234, 240, .72); overflow: hidden; cursor: pointer; background: #0d0f16; color: #fff; font-family: inherit;
-  box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 0 60px rgba(150, 175, 255, .16), 0 40px 80px rgba(0,0,0,.6);
+  border-radius: 26px; border: 3px solid rgba(235, 238, 248, .8); overflow: hidden; cursor: pointer; background: #0d0f16; color: #fff; font-family: inherit;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.14), inset 0 0 0 1px rgba(0,0,0,.5), 0 0 70px rgba(245,197,66,.1), 0 36px 70px rgba(0,0,0,.65);
   transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity .8s ease, filter .8s ease, border-color .6s;
   will-change: transform;
 }
 .shot { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5,6,10,.9) 0%, rgba(5,6,10,.25) 48%, transparent 70%); opacity: 0; transition: opacity .6s ease; }
 .big { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 5% 5%; text-align: center; opacity: 0; transition: opacity .6s ease .2s; }
-.company { display: block; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.045em; line-height: 1; font-size: clamp(1.8rem, 4.2vw, 3.8rem); }
+.company { display: block; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.045em; line-height: 1; font-size: clamp(1.3rem, 2.3vw, 2.1rem); }
 .company svg { width: .7em; height: .7em; vertical-align: .05em; }
 .line { display: block; margin-top: 8px; font-size: clamp(.9rem, 1.4vw, 1.3rem); color: rgba(255,255,255,.88); }
 
@@ -35,13 +36,13 @@
 .s5 { transform: translate3d(calc(var(--w) * -.66), calc(var(--h) * -.28), -200px) rotateY(26deg) rotateZ(-5deg) scale(.62); z-index: 6; filter: brightness(.62); }
 .card:not(.s0):hover { filter: brightness(.9); }
 
-.caption { max-width: 46em; margin: 8px auto 0; padding: 0 24px; animation: rise .6s cubic-bezier(.2,.9,.2,1) both; }
+.caption { min-height: 120px; max-width: 42em; margin: 6px auto 0; padding: 0 24px; animation: rise .6s cubic-bezier(.2,.9,.2,1) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .meta { margin: 0 0 10px; color: #f5c542; font-size: .98rem; }
 .desc { margin: 0; color: rgba(255,255,255,.85); font-size: 1.08rem; line-height: 1.6; }
 
 .pill {
-  display: inline-flex; align-items: center; gap: 4px; margin-top: 28px; padding: 8px 10px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 4px; margin: 14px auto 0; padding: 6px 8px; border-radius: 999px;
   background: rgba(20, 22, 30, .85); border: 1px solid rgba(255,255,255,.16);
 }
 .pillBtn { padding: 9px 16px; border-radius: 999px; border: 0; background: none; color: rgba(255,255,255,.6); cursor: pointer; font-family: inherit; font-size: 1rem; font-variant-numeric: tabular-nums; transition: color .25s, background .25s; }
@@ -51,13 +52,14 @@
 .pillNote { padding: 0 14px 0 4px; color: rgba(255,255,255,.6); font-size: .95rem; }
 
 @media (max-width: 800px) {
-  .stage { --w: 88vw; height: calc(var(--h) * 1.62); perspective: 1200px; }
+  .stage { --w: 78vw; height: calc(var(--h) * 1.7); perspective: 1200px; }
   .s1 { transform: translate3d(calc(var(--w) * .5), calc(var(--h) * -.3), -160px) rotateY(-26deg) rotateZ(5deg) scale(.6); }
   .s5 { transform: translate3d(calc(var(--w) * -.5), calc(var(--h) * -.3), -160px) rotateY(26deg) rotateZ(-5deg) scale(.6); }
   .s2, .s4, .s3 { opacity: 0; pointer-events: none; }
   .pillNote, .pillSep { display: none; }
   .pillBtn { padding: 8px 11px; font-size: .9rem; }
   .company { font-size: 1.6rem; }
-  .desc { font-size: .98rem; }
+  .desc { font-size: .92rem; line-height: 1.5; }
+  .caption { min-height: 150px; }
 }
 @media (prefers-reduced-motion: reduce) { .card, .arc, .caption, .shade, .big { transition: none; animation: none; } }

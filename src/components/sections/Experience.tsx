@@ -80,23 +80,33 @@ export default function Experience() {
   const [active, setActive] = useState(0);
   const secRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const paused = useRef(false);
-  const visible = useRef(false);
-  const n = experiences.length;
+    const n = experiences.length;
   const year = (d: string) => (d.match(/\d{4}/g) || []).slice(-1)[0];
   const cur = experiences[active];
 
-  // it turns through the cards on its own while on screen, and holds still when you touch it
+  // scrolling through the section turns the cards; the page stays pinned until the last one
   useEffect(() => {
     const el = secRef.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => { visible.current = e.isIntersecting; }, { threshold: 0.4 });
-    io.observe(el);
-    const t = setInterval(() => {
-      if (visible.current && !paused.current) setActive((a) => (a + 1) % n);
-    }, 5200);
-    return () => { io.disconnect(); clearInterval(t); };
+    const update = () => {
+      const r = el.getBoundingClientRect();
+      const span = el.offsetHeight - window.innerHeight;
+      const p = Math.max(0, Math.min(1, -r.top / Math.max(1, span)));
+      setActive(Math.min(n - 1, Math.round(p * (n - 1))));
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
   }, [n]);
+
+  const jump = (i: number) => {
+    const el = secRef.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const span = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + (i / (n - 1)) * span + 2, behavior: 'smooth' });
+  };
 
   // the whole arc leans a little toward the cursor
   useEffect(() => {
@@ -114,8 +124,8 @@ export default function Experience() {
   }, []);
 
   const onKey = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); setActive((a) => (a + 1) % n); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); setActive((a) => (a - 1 + n) % n); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); jump(Math.min(n - 1, active + 1)); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); jump(Math.max(0, active - 1)); }
   };
 
   return (
@@ -123,9 +133,8 @@ export default function Experience() {
       id="experience"
       ref={secRef}
       className={styles.experience}
-      onPointerEnter={() => { paused.current = true; }}
-      onPointerLeave={() => { paused.current = false; }}
     >
+      <div className={styles.pin}>
       <h2 className={styles.title}>Experience & Work</h2>
 
       <div ref={stageRef} className={styles.stage} tabIndex={0} onKeyDown={onKey} aria-label="Roles. Use the left and right arrow keys.">
@@ -137,7 +146,7 @@ export default function Experience() {
               <button
                 key={exp.id}
                 className={`${styles.card} ${styles['s' + slot]}`}
-                onClick={() => setActive(i)}
+                onClick={() => jump(i)}
                 aria-label={`${exp.title}, ${exp.company}, ${exp.date}`}
                 aria-current={front}
                 tabIndex={front ? 0 : -1}
@@ -161,13 +170,14 @@ export default function Experience() {
 
       <nav className={styles.pill} aria-label="Jump to a role">
         {experiences.map((exp, i) => (
-          <button key={exp.id} className={`${styles.pillBtn} ${i === active ? styles.pillOn : ''}`} onClick={() => setActive(i)}>
+          <button key={exp.id} className={`${styles.pillBtn} ${i === active ? styles.pillOn : ''}`} onClick={() => jump(i)}>
             {year(exp.date)}
           </button>
         ))}
         <span className={styles.pillSep} aria-hidden="true" />
         <span className={styles.pillNote}>Kuala Lumpur</span>
       </nav>
+      </div>
     </section>
   );
 }
