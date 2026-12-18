@@ -210,11 +210,6 @@ export default function Contact() {
             </form>
           </div>
         </div>
-
-        {/* Large CTA Text */}
-        <div className={styles.ctaText}>
-          <span>AVAILABLE FOR FREELANCE</span>
-        </div>
       </div>
 
       {/* Notification */}
