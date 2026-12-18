@@ -6,3 +6,4 @@ out
 .vercel
 .env*
 media-originals
+.next-*

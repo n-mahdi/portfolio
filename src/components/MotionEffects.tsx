@@ -77,6 +77,24 @@ export default function MotionEffects({ ready }: { ready: boolean }) {
           },
         });
       });
+      // 3b. Photography: each photo is unveiled like a curtain as it enters view
+      const shots = gsap.utils.toArray<HTMLElement>('[class*="Photography_card__"]');
+      if (shots.length) {
+        gsap.set(shots, { clipPath: 'inset(0 0 100% 0)', y: 40 });
+        ScrollTrigger.batch(shots, {
+          start: 'top 90%',
+          once: true,
+          onEnter: (batch) =>
+            gsap.to(batch, {
+              clipPath: 'inset(0 0 0% 0)',
+              y: 0,
+              duration: 1.1,
+              ease: 'power3.out',
+              stagger: 0.12,
+              onComplete: () => { gsap.set(batch, { clearProps: 'clipPath,transform' }); },
+            }),
+        });
+      }
     });
     cleanups.push(() => ctx.revert());
 
