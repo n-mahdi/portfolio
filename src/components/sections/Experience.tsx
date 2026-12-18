@@ -13,7 +13,7 @@ const experiences = [
     company: 'YTL Communications',
     team: 'Digital Product Team',
     location: 'Malaysia',
-    description: 'Worked on digital transformation and product development. Collaborated with cross-functional teams to deliver digital solutions that improved user experience and operational efficiency. Used Android Studio and Google Analytics to capture and analyse how people use our digital products.',
+    description: 'Worked with the Digital Product Team on digital transformation and product development, alongside people from different teams. Used Android Studio and Google Analytics to capture and analyse how people use our digital products.',
     type: 'Past',
   },
   {
@@ -23,7 +23,7 @@ const experiences = [
     company: 'YTL Foundation',
     team: 'Community & Social Impact',
     location: 'Kuala Lumpur',
-    description: 'Orchestrated impactful social media campaigns and flagship events including Acumen Academy and TFEE. Led scholarship documentation initiatives and drove the foundation\'s website redevelopment to amplify community outreach.',
+    description: 'Ran social media campaigns and flagship events, including Acumen Academy and TFEE. Led the scholarship documentation and the redevelopment of the foundation\'s website.',
     type: 'Past',
   },
   {
@@ -33,7 +33,7 @@ const experiences = [
     company: 'YTL 54C Leap Academy',
     team: 'Education & Outreach',
     location: 'Sarawak & Online',
-    description: 'Empowered young minds across community schools and remote Sarawak regions through engaging STEM education. Delivered dynamic online classes, bridging the digital divide and inspiring the next generation of innovators.',
+    description: 'Taught STEM in community schools and remote parts of Sarawak, and ran online classes to reach students with limited access to tech.',
     type: 'Past',
   },
   {
@@ -43,7 +43,7 @@ const experiences = [
     company: 'Chatime',
     team: 'Retail Operations',
     location: 'Malaysia',
-    description: 'Led store operations, team management, and sales optimization. Ensured high-quality service delivery and operational efficiency.',
+    description: 'Led store operations, managed the team and the sales, and kept service quality high.',
     type: 'Past',
   },
   {
@@ -53,7 +53,7 @@ const experiences = [
     company: 'Nexus Bangsar South',
     team: 'Events & Operations',
     location: 'Kuala Lumpur',
-    description: 'Managed floor operations and event coordination. Oversaw event execution, team coordination, and ensured smooth operations for various events.',
+    description: 'Managed the floor and coordinated events: ran them on the day and kept the team on schedule.',
     type: 'Past',
   },
   {
@@ -63,7 +63,7 @@ const experiences = [
     company: 'Hot & Rolls',
     team: 'F&B Operations',
     location: 'Malaysia',
-    description: 'Managed daily shop operations, staff supervision, inventory management, and customer service excellence in the F&B sector.',
+    description: 'Ran daily shop operations: supervised staff, managed inventory and looked after customers.',
     type: 'Past',
   },
 ];
@@ -221,19 +221,19 @@ export default function Experience() {
             <div className={styles.summaryGrid}>
               <div className={styles.summaryItem}>
                 <span className={styles.summaryNumber}>6</span>
-                <span className={styles.summaryLabel}>Companies</span>
+                <span className={styles.summaryLabel}>Organisations</span>
               </div>
               <div className={styles.summaryItem}>
-                <span className={styles.summaryNumber}>4</span>
-                <span className={styles.summaryLabel}>Industries</span>
+                <span className={styles.summaryNumber}>7</span>
+                <span className={styles.summaryLabel}>Years working</span>
               </div>
               <div className={styles.summaryItem}>
                 <span className={styles.summaryNumber}>F&B</span>
-                <span className={styles.summaryLabel}>to Tech</span>
+                <span className={styles.summaryLabel}>Where I started, to tech</span>
               </div>
               <div className={styles.summaryItem}>
-                <span className={styles.summaryNumber}>∞</span>
-                <span className={styles.summaryLabel}>Potential</span>
+                <span className={styles.summaryNumber}>2026</span>
+                <span className={styles.summaryLabel}>Latest: YTL internship</span>
               </div>
             </div>
           </ScrollReveal>
