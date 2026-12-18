@@ -75,7 +75,7 @@ export default function Photography() {
           </ScrollReveal>
           <ScrollReveal direction="up" delay={200}>
             <p className={styles.subtitle}>
-              A curated collection of moments captured through my perspective.
+              Five shots I took. Hover over one to open it up.
             </p>
           </ScrollReveal>
         </div>
