@@ -1,18 +1,8 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
-import { LuArrowRight as FaArrowRight, LuClock as FaClock, LuTag as FaTag, LuCode as FaCode, LuRadioTower as FaBroadcastTower, LuAtom as GiAtom, LuVolleyball as MdSports, LuLightbulb as BsLightbulb } from 'react-icons/lu';
-import ScrollReveal from '@/components/ScrollReveal';
-import styles from './Blog.module.css';
-
-const categories = [
-  { id: 'all', label: 'All', icon: BsLightbulb },
-  { id: 'quantum', label: 'Quantum', icon: GiAtom },
-  { id: 'comms', label: 'Comms', icon: FaBroadcastTower },
-  { id: 'tech', label: 'Tech', icon: FaCode },
-  { id: 'product', label: 'Product', icon: BsLightbulb },
-  { id: 'sports', label: 'Sports', icon: MdSports },
-];
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { LuArrowRight as FaArrowRight, LuArrowLeft as FaArrowLeft, LuClock as FaClock, LuCode as FaCode, LuRadioTower as FaBroadcastTower, LuAtom as GiAtom, LuVolleyball as MdSports, LuLightbulb as BsLightbulb } from 'react-icons/lu';
+import styles from './BlogBooks.module.css';
 
 const blogPosts = [
   {
@@ -185,222 +175,215 @@ const blogPosts = [
   },
 ];
 
+const cover: Record<string, { bg: string; icon: React.ComponentType; label: string }> = {
+  quantum: { bg: '#1c3a78', icon: GiAtom, label: 'Quantum' },
+  comms: { bg: '#0f5a55', icon: FaBroadcastTower, label: 'Comms' },
+  tech: { bg: '#2a3140', icon: FaCode, label: 'Tech' },
+  product: { bg: '#7a4a12', icon: BsLightbulb, label: 'Product' },
+  sports: { bg: '#6e2323', icon: MdSports, label: 'Sports' },
+};
+
+type Post = typeof blogPosts[0];
+
+// posts in the same category get a different shade so the row doesn't look repeated
+const techShades = ['#2a3140', '#304a5c', '#3d3b2a'];
+const coverBg = (post: Post, i: number) => {
+  if (post.category !== 'tech') return (cover[post.category] || cover.tech).bg;
+  const k = blogPosts.slice(0, i).filter((p) => p.category === 'tech').length;
+  return techShades[k % techShades.length];
+};
+
 export default function Blog() {
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [showAll, setShowAll] = useState(false);
-  const [selectedPost, setSelectedPost] = useState<typeof blogPosts[0] | null>(null);
+  const [index, setIndex] = useState(0);
+  const [selectedPost, setSelectedPost] = useState<Post | null>(null);
   const [isMounted, setIsMounted] = useState(false);
-  const [viewTransitioning, setViewTransitioning] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const bookRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const st = useRef({ pos: 0, target: 0, dragging: false, startX: 0, startPos: 0, moved: 0, raf: 0 });
+  const n = blogPosts.length;
 
-  // Fix hydration issues
+  useEffect(() => { setIsMounted(true); }, []);
+
+  const goTo = useCallback((i: number) => {
+    const t = Math.max(0, Math.min(n - 1, i));
+    st.current.target = t;
+    setIndex(t);
+    kick();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [n]);
+
+  // places every cover on the arc from the (smoothed) position
+  const layout = useCallback(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const w = stage.clientWidth;
+    const gap = Math.max(112, Math.min(230, w * 0.17));
+    const { pos } = st.current;
+    bookRefs.current.forEach((el, i) => {
+      if (!el) return;
+      const d = i - pos;
+      const a = Math.abs(d);
+      const rot = Math.max(-58, Math.min(58, -d * 36));
+      const x = d * gap + Math.sign(d) * Math.min(a, 1) * gap * 0.32;
+      const z = -Math.min(a, 3) * 110;
+      const sc = 1 + Math.max(0, 1 - a) * 0.16;
+      el.style.transform = `translate3d(${x}px, 0, ${z}px) rotateY(${rot}deg) scale(${sc})`;
+      el.style.zIndex = String(100 - Math.round(a * 10));
+      el.style.opacity = String(Math.max(0.15, 1 - a * 0.26));
+      el.style.filter = a < 0.5 ? 'none' : `brightness(${Math.max(0.45, 1 - a * 0.2)})`;
+    });
+  }, []);
+
+  const kick = useCallback(() => {
+    const s = st.current;
+    if (s.raf) return;
+    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tick = () => {
+      s.raf = 0;
+      s.pos += (s.target - s.pos) * (reduced ? 1 : 0.13);
+      if (Math.abs(s.target - s.pos) < 0.001) s.pos = s.target;
+      layout();
+      if (s.pos !== s.target || s.dragging) s.raf = requestAnimationFrame(tick);
+    };
+    s.raf = requestAnimationFrame(tick);
+  }, [layout]);
+
   useEffect(() => {
-    setIsMounted(true);
+    if (!isMounted || selectedPost) return;
+    layout();
+    const onResize = () => layout();
+    window.addEventListener('resize', onResize);
+    return () => { window.removeEventListener('resize', onResize); cancelAnimationFrame(st.current.raf); st.current.raf = 0; };
+  }, [isMounted, selectedPost, layout]);
+
+  const onDown = (e: React.PointerEvent) => {
+    const s = st.current;
+    s.dragging = true; s.startX = e.clientX; s.startPos = s.target; s.moved = 0;
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+  };
+  const onMove = (e: React.PointerEvent) => {
+    const s = st.current;
+    if (!s.dragging) return;
+    const dx = e.clientX - s.startX;
+    s.moved = Math.max(s.moved, Math.abs(dx));
+    s.target = Math.max(0, Math.min(n - 1, s.startPos - dx / 210));
+    kick();
+  };
+  const onUp = () => {
+    const s = st.current;
+    if (!s.dragging) return;
+    s.dragging = false;
+    goTo(Math.round(s.target));
+  };
+
+  const open = useCallback((post: Post) => {
+    setSelectedPost(post);
+    document.getElementById('blog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
-  // Reset selected post when category changes
-  const handleCategoryChange = useCallback((categoryId: string) => {
-    if (selectedPost) {
-      setViewTransitioning(true);
-      setTimeout(() => {
-        setSelectedPost(null);
-        setActiveCategory(categoryId);
-        setViewTransitioning(false);
-      }, 200);
-    } else {
-      setActiveCategory(categoryId);
-    }
-  }, [selectedPost]);
+  const onBookClick = (i: number) => {
+    if (st.current.moved > 6) return; // that was a drag
+    if (i === index) open(blogPosts[i]);
+    else goTo(i);
+  };
 
-  // Handle post selection with transition
-  const handleSelectPost = useCallback((post: typeof blogPosts[0]) => {
-    setViewTransitioning(true);
-    setTimeout(() => {
-      setSelectedPost(post);
-      setViewTransitioning(false);
-      // Smooth scroll to top of blog section
-      const blogSection = document.getElementById('blog');
-      if (blogSection) {
-        blogSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 150);
-  }, []);
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(index - 1); }
+    if (e.key === 'Enter' && e.target === e.currentTarget) open(blogPosts[index]);
+  };
 
-  // Handle back button with transition
-  const handleBack = useCallback(() => {
-    setViewTransitioning(true);
-    setTimeout(() => {
-      setSelectedPost(null);
-      setViewTransitioning(false);
-    }, 150);
-  }, []);
+  const header = (
+    <div className={styles.header}>
+      <h2 className={styles.title}>From the <span className={styles.gold}>journey</span></h2>
+      <p className={styles.subtitle}>Quantum computing, communications, building with AI, and what dodgeball keeps teaching me.</p>
+    </div>
+  );
 
-  // Filter posts based on category
-  const filteredPosts = activeCategory === 'all' 
-    ? blogPosts 
-    : blogPosts.filter(post => post.category === activeCategory);
-
-  const featuredPost = activeCategory === 'all' 
-    ? blogPosts.find(post => post.featured) 
-    : null;
-  
-  const regularPosts = featuredPost 
-    ? filteredPosts.filter(post => post.id !== featuredPost.id)
-    : filteredPosts;
-
-  // Prevent hydration mismatch by not rendering until mounted
   if (!isMounted) {
     return (
       <section id="blog" className={styles.blog}>
-        <div className="container-wide">
-          <div className={styles.header}>
-            <span className="section-label">Thoughts & Insights</span>
-            <h2 className={styles.title}>
-              FROM THE
-              <span className="text-gradient"> JOURNEY</span>
-            </h2>
-            <p className={styles.subtitle}>
-              Quantum computing, communications, building with AI, and what dodgeball keeps teaching me.
-            </p>
-          </div>
-        </div>
+        <div className={styles.wrap}>{header}</div>
       </section>
     );
   }
 
+  const cur = blogPosts[index];
+
   return (
     <section id="blog" className={styles.blog}>
-      {/* Background */}
-      <div className={styles.bgGradient} />
-      <div className={styles.bgGrid} />
-
-      <div className="container-wide">
-        {/* Header */}
-        <div className={styles.header}>
-          <span className="section-label">Thoughts & Insights</span>
-          <h2 className={styles.title}>
-            FROM THE
-            <span className="text-gradient"> JOURNEY</span>
-          </h2>
-          <p className={styles.subtitle}>
-            Quantum computing, communications, building with AI, and what dodgeball keeps teaching me.
-          </p>
-        </div>
-
-        {/* Category Filter */}
-        <div className={styles.filter}>
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              className={`${styles.filterBtn} ${activeCategory === cat.id ? styles.active : ''}`}
-              onClick={() => handleCategoryChange(cat.id)}
+      <div className={styles.wrap}>
+        {!selectedPost ? (
+          <>
+            {header}
+            <div
+              ref={stageRef}
+              className={styles.stage}
+              tabIndex={0}
+              role="listbox"
+              aria-label="Posts. Use the left and right arrow keys."
+              onKeyDown={onKey}
+              onPointerDown={onDown}
+              onPointerMove={onMove}
+              onPointerUp={onUp}
+              onPointerCancel={onUp}
             >
-              <cat.icon />
-              {cat.label}
-            </button>
-          ))}
-        </div>
+              {blogPosts.map((post, i) => {
+                const c = cover[post.category] || cover.tech;
+                const Icon = c.icon;
+                return (
+                  <button
+                    key={post.id}
+                    ref={(el) => { bookRefs.current[i] = el; }}
+                    className={`${styles.book} ${i === index ? styles.bookOn : ''}`}
+                    style={{ background: coverBg(post, i) }}
+                    onClick={() => onBookClick(i)}
+                    role="option"
+                    aria-selected={i === index}
+                    tabIndex={-1}
+                    aria-label={post.title}
+                  >
+                    <span className={styles.spine} />
+                    <span className={styles.tag}>{c.label}</span>
+                    <span className={styles.bookTitle}>{post.title}</span>
+                    <span className={styles.art}><Icon /></span>
+                    <span className={styles.bookFoot}><FaClock /> {post.readTime}</span>
+                  </button>
+                );
+              })}
+            </div>
 
-        {/* Content Area */}
-        <div className={`${styles.contentArea} ${viewTransitioning ? styles.transitioning : ''}`}>
-          {!selectedPost ? (
-            <>
-              {/* Featured Post */}
-              {featuredPost && (
-                <article 
-                  className={styles.featuredPost}
-                  onClick={() => handleSelectPost(featuredPost)}
-                >
-                  <div className={styles.featuredContent}>
-                    <div className={styles.featuredMeta}>
-                      <span className={styles.featuredTag}>Featured</span>
-                      <span className={styles.categoryBadge}>{featuredPost.category}</span>
-                      <span className={styles.readTime}><FaClock /> {featuredPost.readTime}</span>
-                    </div>
-                    <h3 className={styles.featuredTitle}>{featuredPost.title}</h3>
-                    <p className={styles.featuredExcerpt}>{featuredPost.excerpt}</p>
-                    <button className={styles.readMore}>
-                      Read Article <FaArrowRight />
-                    </button>
-                  </div>
-                  <div className={styles.featuredVisual}>
-                    <div className={styles.featuredPhoto} style={{ backgroundImage: 'url(/images/signal-tower.jpg)' }} role="img" aria-label="A radio tower under a night sky full of stars" />
-                  </div>
-                </article>
-              )}
-
-              {/* Blog Grid */}
-              {regularPosts.length > 0 ? (
-                <div className={styles.blogGrid}>
-                  {(showAll ? regularPosts : regularPosts.slice(0, 3)).map((post) => (
-                    <article 
-                      key={post.id}
-                      className={styles.blogCard}
-                      onClick={() => handleSelectPost(post)}
-                    >
-                      <div className={styles.cardHeader}>
-                        <span className={styles.cardCategory}>
-                          <FaTag /> {post.category}
-                        </span>
-                        <span className={styles.cardDate}>{post.date}</span>
-                      </div>
-                      <h3 className={styles.cardTitle}>{post.title}</h3>
-                      <p className={styles.cardExcerpt}>{post.excerpt}</p>
-                      <div className={styles.cardFooter}>
-                        <span className={styles.readTime}><FaClock /> {post.readTime}</span>
-                        <span className={styles.readLink}>Read <FaArrowRight /></span>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              ) : (
-                <div className={styles.emptyState}>
-                  <p>No articles found in this category.</p>
-                </div>
-              )}
-              {regularPosts.length > 3 && (
-                <button className={styles.moreBtn} onClick={() => setShowAll((v) => !v)}>
-                  {showAll ? 'Show fewer' : `Show all ${regularPosts.length + 1} posts`}
-                </button>
-              )}
-            </>
-          ) : (
-            /* Full Article View */
-            <article className={styles.fullArticle}>
-              <button 
-                className={styles.backButton}
-                onClick={handleBack}
-              >
-                ← Back to Articles
-              </button>
-              
-              <header className={styles.articleHeader}>
-                <div className={styles.articleMeta}>
-                  <span className={styles.categoryBadge}>{selectedPost.category}</span>
-                  <span className={styles.articleDate}>{selectedPost.date}</span>
-                  <span className={styles.readTime}><FaClock /> {selectedPost.readTime}</span>
-                </div>
-                <h2 className={styles.articleTitle}>{selectedPost.title}</h2>
-                <p className={styles.articleExcerpt}>{selectedPost.excerpt}</p>
-              </header>
-
-              <div className={styles.articleContent}>
-                {selectedPost.content.map((section, index) => (
-                  <div key={index} className={styles.contentSection}>
-                    <h3 className={styles.sectionSubtitle}>{section.subtitle}</h3>
-                    <p className={styles.sectionText}>{section.text}</p>
-                  </div>
-                ))}
+            <div className={styles.caption} key={cur.id}>
+              <p className={styles.excerpt}>{cur.excerpt}</p>
+              <div className={styles.controls}>
+                <button className={styles.arrow} onClick={() => goTo(index - 1)} aria-label="Previous post" disabled={index === 0}><FaArrowLeft /></button>
+                <span className={styles.count}>{index + 1} / {n}</span>
+                <button className={styles.arrow} onClick={() => goTo(index + 1)} aria-label="Next post" disabled={index === n - 1}><FaArrowRight /></button>
+                <button className={styles.read} onClick={() => open(cur)}>Read article <FaArrowRight /></button>
               </div>
-
-              <div className={styles.articleFooter}>
-                <p className={styles.closing}>
-                  Thanks for reading. Want to discuss this topic further? 
-                  <a href="#contact"> Let&apos;s connect.</a>
-                </p>
-              </div>
-            </article>
-          )}
-        </div>
+            </div>
+          </>
+        ) : (
+          <article className={styles.article}>
+            <button className={styles.back} onClick={() => setSelectedPost(null)}>← Back to posts</button>
+            <header>
+              <p className={styles.articleMeta}>{(cover[selectedPost.category] || cover.tech).label} · {selectedPost.readTime}</p>
+              <h2 className={styles.articleTitle}>{selectedPost.title}</h2>
+              <p className={styles.articleExcerpt}>{selectedPost.excerpt}</p>
+            </header>
+            <div>
+              {selectedPost.content.map((section, k) => (
+                <div key={k} className={styles.section}>
+                  <h3>{section.subtitle}</h3>
+                  <p>{section.text}</p>
+                </div>
+              ))}
+            </div>
+            <p className={styles.closing}>
+              Thanks for reading. Want to talk about this? <a href="#contact">Let&apos;s connect.</a>
+            </p>
+          </article>
+        )}
       </div>
     </section>
   );
