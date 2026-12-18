@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { LuBriefcase as FaBriefcase, LuCode as FaCode, LuLanguages as FaLanguage, LuAtom as FaAtom, LuCpu as FaMicrochip, LuSparkles as SiClaude, LuBrain as GiArtificialIntelligence } from 'react-icons/lu';
 import styles from './SkillsWall.module.css';
 
@@ -65,6 +65,35 @@ const softSkills = [
 export default function Skills() {
   const [open, setOpen] = useState('professional');
   const loop = [...softSkills, ...softSkills];
+  const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const hovering = useRef(false);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout>>();
+
+  // As you scroll, the row crossing the middle of the screen opens by itself
+  useEffect(() => {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (hovering.current) return;
+        entries.forEach((e) => {
+          if (e.isIntersecting) setOpen((e.target as HTMLElement).dataset.id || '');
+        });
+      },
+      { rootMargin: '-42% 0px -48% 0px' }
+    );
+    rowRefs.current.forEach((el) => el && obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
+
+  // Hovering a row opens it after a short pause, so moving the mouse across does not flicker
+  const onEnter = (id: string) => {
+    hovering.current = true;
+    clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => setOpen(id), 140);
+  };
+  const onLeave = () => {
+    clearTimeout(hoverTimer.current);
+    setTimeout(() => { hovering.current = false; }, 600);
+  };
 
   return (
     <section id="skills" className={styles.skills}>
@@ -72,11 +101,18 @@ export default function Skills() {
         <h2 className={styles.title}>Skills & Expertise</h2>
 
         <div className={styles.rows}>
-          {categories.map((cat) => {
+          {categories.map((cat, ci) => {
             const isOpen = open === cat.id;
             const items = skillsData[cat.id];
             return (
-              <div key={cat.id} className={`${styles.row} ${isOpen ? styles.open : ''}`}>
+              <div
+                key={cat.id}
+                data-id={cat.id}
+                ref={(el) => { rowRefs.current[ci] = el; }}
+                className={`${styles.row} ${isOpen ? styles.open : ''}`}
+                onMouseEnter={() => onEnter(cat.id)}
+                onMouseLeave={onLeave}
+              >
                 <button
                   className={styles.rowHead}
                   onClick={() => setOpen(isOpen ? '' : cat.id)}

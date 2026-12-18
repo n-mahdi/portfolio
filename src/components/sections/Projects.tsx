@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
+import { useRef, useState } from 'react';
 import { LuRoute as FaRoute, LuVolleyball as FaVolleyballBall, LuHeartHandshake as FaHandsHelping, LuExternalLink as FaExternalLinkAlt, LuGithub as FaGithub, LuPlay as FaPlay } from 'react-icons/lu';
 import styles from './ProjectsStack.module.css';
 
@@ -63,25 +63,18 @@ const projects = [
 
 export default function Projects() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const videoSectionRef = useRef<HTMLDivElement>(null);
+  
+  const [playing, setPlaying] = useState(false);
 
-  // Play the demo while it is on screen, rewind when it leaves
-  useEffect(() => {
-    const video = videoRef.current;
-    const section = videoSectionRef.current;
-    if (!video || !section) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) video.play().catch(() => {});
-          else { video.pause(); video.currentTime = 0; }
-        });
-      },
-      { threshold: 0.45 }
-    );
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
+  // The demo opens right inside the CommuteSmart panel: no jumping around the page
+  const openDemo = () => {
+    setPlaying(true);
+    setTimeout(() => videoRef.current?.play().catch(() => {}), 350);
+  };
+  const closeDemo = () => {
+    videoRef.current?.pause();
+    setPlaying(false);
+  };
 
   return (
     <section id="projects" className={styles.projects}>
@@ -103,20 +96,23 @@ export default function Projects() {
               </ul>
               <p className={styles.tech}>{p.tech.join(' · ')}</p>
               {p.links.demo && (
-                <a className={styles.watch} href={p.links.demo}>
+                <button className={styles.watch} onClick={openDemo}>
                   <FaPlay /> Watch the demo
-                </a>
+                </button>
               )}
             </div>
           </div>
+          {p.links.demo && (
+            <div className={`${styles.stage} ${playing ? styles.stageOn : ''}`} aria-hidden={!playing}>
+              <button className={styles.close} onClick={closeDemo}>Close</button>
+              <video ref={videoRef} controls muted playsInline preload="metadata" loop>
+                <source src="/videos/CommuteSmart.mp4" type="video/mp4" />
+              </video>
+            </div>
+          )}
         </article>
       ))}
 
-      <div id="commutesmart-video" ref={videoSectionRef} className={styles.video}>
-        <video ref={videoRef} controls muted playsInline preload="metadata" loop>
-          <source src="/videos/CommuteSmart.mp4" type="video/mp4" />
-        </video>
-      </div>
     </section>
   );
 }
