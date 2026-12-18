@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { LuBriefcase as FaBriefcase, LuCode as FaCode, LuLanguages as FaLanguage, LuAtom as FaAtom, LuCpu as FaMicrochip, LuSparkles as SiClaude, LuBrain as GiArtificialIntelligence } from 'react-icons/lu';
-import styles from './SkillsBoard.module.css';
+import styles from './SkillsTerminal.module.css';
 
 const categories = [
   { id: 'professional', label: 'Professional', icon: FaBriefcase },
@@ -60,47 +60,106 @@ const skillsData: Record<string, { name: string; level: string; icon?: React.Rea
 const levelOf = (l: string) =>
   ({ Native: 5, Fluent: 5, Expert: 5, Advanced: 4, Intermediate: 3, Conversational: 3, Practitioner: 3, Studying: 3, Student: 3, Enthusiast: 3, Learning: 2, Basic: 1 } as Record<string, number>)[l] ?? 3;
 
-export default function Skills() {
-  const [open, setOpen] = useState(0);
-  const sectionRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLUListElement>(null);
-  const paused = useRef(false);
-  const visible = useRef(false);
-  const cat = categories[open];
-  const items = skillsData[cat.id];
+type Line = { kind: 'head' | 'row' | 'text' | 'gap'; text?: string; level?: string; lv?: number };
 
-  // it cycles by itself while on screen, and stops the moment you touch it
+const PROMPT = 'nur@portfolio:~$';
+
+const rowsFor = (id: string): Line[] =>
+  skillsData[id].map((sk) => ({ kind: 'row', text: sk.name, level: sk.level, lv: levelOf(sk.level) }));
+
+const helpLines: Line[] = [
+  { kind: 'text', text: 'commands' },
+  { kind: 'text', text: '  skills --group <name>   professional, technical, embedded, languages, interests' },
+  { kind: 'text', text: '  skills --all            everything, grouped' },
+  { kind: 'text', text: '  clear                   wipe the screen' },
+];
+
+export default function Skills() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const paused = useRef(false);
+  const touched = useRef(false); // once you pick something, it stops cycling for good
+  const visible = useRef(false);
+  const token = useRef(0);
+  const nextGroup = useRef(0);
+  const [cmd, setCmd] = useState('');
+  const [lines, setLines] = useState<Line[]>([]);
+  const [typing, setTyping] = useState(true);
+  const [group, setGroup] = useState<string | null>(null);
+  const [value, setValue] = useState('');
+  const [note, setNote] = useState('');
+
+  const run = useCallback(async (command: string, out: Line[], groupId: string | null) => {
+    const my = ++token.current;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    setGroup(groupId);
+    setLines([]);
+    setTyping(true);
+    if (reduced) { setCmd(command); setLines(out); setTyping(false); return; }
+    for (let k = 1; k <= command.length; k++) {
+      if (token.current !== my) return;
+      setCmd(command.slice(0, k));
+      await wait(24);
+    }
+    await wait(180);
+    setTyping(false);
+    for (let k = 1; k <= out.length; k++) {
+      if (token.current !== my) return;
+      setLines(out.slice(0, k));
+      bodyRef.current?.scrollTo({ top: 99999 });
+      await wait(out.length > 14 ? 40 : 85);
+    }
+  }, []);
+
+  const showGroup = useCallback((idx: number) => {
+    const c = categories[idx];
+    run(`skills --group ${c.id}`, rowsFor(c.id), c.id);
+  }, [run]);
+
+  const showAll = useCallback(() => {
+    const out: Line[] = [];
+    categories.forEach((c, k) => {
+      if (k) out.push({ kind: 'gap' });
+      out.push({ kind: 'head', text: c.label.toLowerCase() }, ...rowsFor(c.id));
+    });
+    run('skills --all', out, 'all');
+  }, [run]);
+
+  // first screen, then it walks through the groups by itself while on screen and untouched
   useEffect(() => {
+    showGroup(0);
+    nextGroup.current = 1;
     const el = sectionRef.current;
     if (!el) return;
     const io = new IntersectionObserver(([e]) => { visible.current = e.isIntersecting; }, { threshold: 0.4 });
     io.observe(el);
     const t = setInterval(() => {
-      if (visible.current && !paused.current) setOpen((o) => (o + 1) % categories.length);
-    }, 4200);
-    return () => { io.disconnect(); clearInterval(t); };
-  }, []);
+      if (visible.current && !paused.current && !touched.current) {
+        showGroup(nextGroup.current % categories.length);
+        nextGroup.current += 1;
+      }
+    }, 6500);
+    return () => { io.disconnect(); clearInterval(t); token.current += 1; };
+  }, [showGroup]);
 
-  // fisheye: chips grow as the cursor gets close
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage || !window.matchMedia('(pointer: fine)').matches) return;
-    let raf = 0;
-    let mx = -9999, my = -9999;
-    const apply = () => {
-      raf = 0;
-      stage.querySelectorAll<HTMLElement>('li').forEach((li) => {
-        const r = li.getBoundingClientRect();
-        const d = Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2));
-        li.style.setProperty('--s', String(1 + 0.28 * Math.max(0, 1 - d / 170)));
-      });
-    };
-    const move = (e: PointerEvent) => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(apply); };
-    const leave = () => { mx = my = -9999; if (!raf) raf = requestAnimationFrame(apply); };
-    stage.addEventListener('pointermove', move);
-    stage.addEventListener('pointerleave', leave);
-    return () => { stage.removeEventListener('pointermove', move); stage.removeEventListener('pointerleave', leave); cancelAnimationFrame(raf); };
-  }, []);
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const raw = value.trim().toLowerCase();
+    touched.current = true;
+    setValue('');
+    setNote('');
+    if (!raw) return;
+    if (raw === 'clear') { token.current += 1; setCmd(''); setLines([]); setGroup(null); setTyping(false); return; }
+    if (raw === 'help' || raw === '?') { run('help', helpLines, null); return; }
+    const all = /^(skills\s+)?(--all|all)$/.test(raw);
+    if (all) { showAll(); return; }
+    const word = raw.replace(/^skills\s+(--group\s+)?/, '').replace(/^--group\s+/, '');
+    const idx = categories.findIndex((c) => c.id.startsWith(word) && word.length > 0);
+    if (idx >= 0) { showGroup(idx); return; }
+    run(raw, [{ kind: 'text', text: `command not found: ${raw}. Type help.` }], null);
+  };
 
   return (
     <section
@@ -113,48 +172,71 @@ export default function Skills() {
       <div className={styles.wrap}>
         <h2 className={styles.title}>Skills & Expertise</h2>
 
-        <div className={styles.board}>
-          <ul className={styles.cats} role="tablist" aria-label="Skill groups">
-            {categories.map((c, i) => (
-              <li key={c.id}>
+        <div className={styles.term} onClick={() => inputRef.current?.focus()}>
+          <div className={styles.bar}>
+            <span className={styles.barTitle}>nur@portfolio — skills</span>
+            <div className={styles.tabs} role="tablist" aria-label="Skill groups">
+              {categories.map((c, i) => (
                 <button
+                  key={c.id}
                   role="tab"
-                  aria-selected={i === open}
-                  className={`${styles.cat} ${i === open ? styles.catOn : ''}`}
-                  onMouseEnter={() => setOpen(i)}
-                  onFocus={() => setOpen(i)}
-                  onClick={() => setOpen(i)}
+                  aria-selected={group === c.id}
+                  className={`${styles.tab} ${group === c.id ? styles.tabOn : ''}`}
+                  onClick={(e) => { e.stopPropagation(); touched.current = true; showGroup(i); }}
                 >
-                  <span>{c.label}</span>
-                  <em>{skillsData[c.id].length}</em>
+                  {c.label.toLowerCase()}
                 </button>
-              </li>
-            ))}
-          </ul>
+              ))}
+              <button
+                role="tab"
+                aria-selected={group === 'all'}
+                className={`${styles.tab} ${group === 'all' ? styles.tabOn : ''}`}
+                onClick={(e) => { e.stopPropagation(); touched.current = true; showAll(); }}
+              >
+                all
+              </button>
+            </div>
+          </div>
 
-          <ul className={styles.stage} ref={stageRef} key={cat.id}>
-            {items.map((sk, i) => {
-              const lv = levelOf(sk.level);
+          <div className={styles.body} ref={bodyRef} aria-live="polite">
+            {(cmd || typing) && (
+              <p className={styles.cmdLine}>
+                <span className={styles.prompt}>{PROMPT}</span> {cmd}
+                {typing && <span className={styles.caret} />}
+              </p>
+            )}
+            {lines.map((ln, k) => {
+              if (ln.kind === 'gap') return <div key={k} className={styles.gap} />;
+              if (ln.kind === 'head') return <p key={k} className={styles.head}># {ln.text}</p>;
+              if (ln.kind === 'text') return <p key={k} className={styles.text}>{ln.text}</p>;
               return (
-                <li
-                  key={sk.name}
-                  className={styles.chip}
-                  style={{ animationDelay: `${i * 55}ms`, ['--lv' as string]: lv }}
-                >
-                  <span className={styles.chipName} style={{ fontSize: `${0.95 + lv * 0.11}rem` }}>{sk.name}</span>
-                  <span className={styles.chipLevel}>
-                    <span className={styles.dots} aria-hidden="true">
-                      {[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= lv ? styles.on : ''} />)}
-                    </span>
-                    {sk.level}
-                  </span>
-                </li>
+                <div key={k} className={styles.row}>
+                  <span className={styles.name}>{ln.text}</span>
+                  <span className={styles.meter} aria-hidden="true">{[1, 2, 3, 4, 5].map((q) => <i key={q} className={q <= (ln.lv ?? 3) ? styles.on : ''} />)}</span>
+                  <span className={styles.level}>{ln.level?.toLowerCase()}</span>
+                </div>
               );
             })}
-          </ul>
-        </div>
-      </div>
+          </div>
 
+          <form className={styles.inputLine} onSubmit={submit}>
+            <label htmlFor="skills-input" className={styles.prompt}>{PROMPT}</label>
+            <input
+              id="skills-input"
+              ref={inputRef}
+              className={styles.input}
+              value={value}
+              onChange={(e) => setValue(e.target.value)}
+              placeholder="try: skills --group embedded, or help"
+              autoComplete="off"
+              spellCheck={false}
+              aria-label="Type a command"
+              onFocus={() => { touched.current = true; }}
+            />
+          </form>
+        </div>
+        {note && <p className={styles.note}>{note}</p>}
+      </div>
     </section>
   );
 }
