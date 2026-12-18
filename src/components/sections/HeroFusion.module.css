@@ -549,7 +549,7 @@
 .ctaSecondary:hover {
   transform: translateY(-3px);
   border-color: var(--primary-light);
-  background: rgba(99, 102, 241, 0.15);
+  background: rgba(47, 107, 255, 0.15);
 }
 
 .proof {

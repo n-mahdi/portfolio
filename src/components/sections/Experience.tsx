@@ -1,9 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { LuBriefcase as FaBriefcase, LuBuilding2 as FaBuilding, LuCalendar as FaCalendar, LuMapPin as FaMapMarkerAlt } from 'react-icons/lu';
-import ScrollReveal from '@/components/ScrollReveal';
-import styles from './Experience.module.css';
+import styles from './ExperienceStage.module.css';
 
 const experiences = [
   {
@@ -68,178 +66,69 @@ const experiences = [
   },
 ];
 
+const photos: Record<string, string> = {
+  'YTL Communications': '/images/experience/ytl-communications.JPEG',
+  'YTL Foundation': '/images/experience/ytl-foundation.JPEG',
+  'YTL 54C Leap Academy': '/images/experience/ytl-54c.JPEG',
+  'Chatime': '/images/experience/chatime.JPEG',
+  'Nexus Bangsar South': '/images/experience/nexus.JPEG',
+  'Hot & Rolls': '/images/experience/hot-and-rolls.JPEG',
+};
+
 export default function Experience() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const sectionRef = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
+  const refs = useRef<(HTMLElement | null)[]>([]);
 
-  // Scroll-based progress animation
+  // the entry crossing the middle of the screen decides which photo is showing
   useEffect(() => {
-    const handleScroll = () => {
-      if (!sectionRef.current || !timelineRef.current) return;
-      
-      const section = sectionRef.current;
-      const rect = section.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      
-      // Calculate how much of the section is visible and scrolled
-      const sectionTop = rect.top;
-      const sectionHeight = rect.height;
-      
-      // Start progress when section enters viewport
-      const startOffset = windowHeight * 0.3;
-      const scrollableDistance = sectionHeight - windowHeight + startOffset;
-      const scrolled = startOffset - sectionTop;
-      
-      const progress = Math.max(0, Math.min(1, scrolled / scrollableDistance));
-      setScrollProgress(progress);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // Initial check
-    
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
+    const obs = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add(styles.visible);
-          }
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
         });
       },
-      { threshold: 0.2, rootMargin: '0px 0px -50px 0px' }
+      { rootMargin: '-45% 0px -45% 0px' }
     );
-
-    const items = timelineRef.current?.querySelectorAll(`.${styles.timelineItem}`);
-    items?.forEach((item) => observer.observe(item));
-
-    return () => observer.disconnect();
+    refs.current.forEach((el) => el && obs.observe(el));
+    return () => obs.disconnect();
   }, []);
 
+  const year = (d: string) => (d.match(/\d{4}/g) || []).slice(-1)[0];
+
   return (
-    <section id="experience" ref={sectionRef} className={styles.experience}>
-      {/* Background */}
-      <div className={styles.background}>
-        <div className={styles.gradientOrb} />
-        <div className={styles.gridPattern} />
-        <div className={styles.particles}>
-          {[...Array(10)].map((_, i) => (
-            <div key={i} className={styles.particle} />
-          ))}
-        </div>
-        <div className={styles.accentLines}>
-          {[...Array(4)].map((_, i) => (
-            <div key={i} className={styles.accentLine} />
-          ))}
-        </div>
-        <div className={styles.rings}>
-          {[...Array(3)].map((_, i) => (
-            <div key={i} className={styles.ring} />
-          ))}
-        </div>
-      </div>
+    <section id="experience" className={styles.experience}>
+      <h2 className={styles.title}>Experience & Work</h2>
 
-      <div className="container-wide">
-        {/* Header */}
-        <div className={styles.header}>
-          <ScrollReveal direction="up">
-            <span className="section-label">My Journey</span>
-          </ScrollReveal>
-          <ScrollReveal direction="up" delay={100}>
-            <h2 className={styles.heading}>
-              EXPERIENCE
-              <span className={styles.headingAccent}> & WORK</span>
-            </h2>
-          </ScrollReveal>
-        </div>
-
-        {/* Timeline */}
-        <div className={styles.timeline} ref={timelineRef}>
-          {/* Central Line */}
-          <div className={styles.timelineLine}>
-            <div 
-              className={styles.timelineProgress}
-              style={{ height: `${scrollProgress * 100}%` }}
-            />
+      <div className={styles.stage}>
+        <div className={styles.sticky}>
+          <div className={styles.frame}>
+            {experiences.map((exp, i) => (
+              <div
+                key={exp.id}
+                className={`${styles.photo} ${i === active ? styles.photoOn : ''}`}
+                style={{ backgroundImage: `url("${photos[exp.company]}")` }}
+              />
+            ))}
+            <div className={styles.frameShade} />
+            <div className={styles.frameYear} aria-hidden="true">{year(experiences[active].date)}</div>
           </div>
+        </div>
 
-          {/* Experience Items */}
-          {experiences.map((exp, index) => (
-            <div 
+        <ol className={styles.list}>
+          {experiences.map((exp, i) => (
+            <li
               key={exp.id}
-              className={`${styles.timelineItem} ${index % 2 === 0 ? styles.left : styles.right}`}
-              onMouseEnter={() => setActiveIndex(index)}
+              data-i={i}
+              ref={(el) => { refs.current[i] = el; }}
+              className={`${styles.entry} ${i === active ? styles.entryOn : ''}`}
             >
-              <span className={styles.bigYear} aria-hidden="true">{(exp.date.match(/\d{4}/g) || []).slice(-1)[0]}</span>
-
-              {/* Connector Dot */}
-              <div className={`${styles.timelineDot} ${activeIndex === index ? styles.active : ''}`}>
-                <div className={styles.timelineDotInner} />
-              </div>
-
-              {/* Card */}
-              <div className={`${styles.card} ${exp.company === 'YTL Communications' ? styles.ytlCard : ''} ${exp.company === 'YTL Foundation' ? styles.ytlFoundationCard : ''} ${exp.company === "YTL 54C Leap Academy" ? styles.ytl54cCard : ''} ${exp.company === 'Chatime' ? styles.chatimeCard : ''} ${exp.company === 'Hot & Rolls' ? styles.hotRollsCard : ''} ${exp.company === 'Nexus Bangsar South' ? styles.nexusCard : ''}`}>
-                {/* Date Badge */}
-                <div className={styles.dateBadge}>
-                  <FaCalendar />
-                  <span>{exp.date}</span>
-                  {exp.type === 'Current' && <span className={styles.currentBadge}>Current</span>}
-                </div>
-
-                {/* Content */}
-                <div className={styles.cardContent}>
-                  <h3 className={styles.jobTitle}>{exp.title}</h3>
-                  
-                  <div className={styles.companyInfo}>
-                    <span className={styles.company}>
-                      <FaBuilding /> {exp.company}
-                    </span>
-                    <span className={styles.divider}>•</span>
-                    <span className={styles.team}>{exp.team}</span>
-                  </div>
-
-                  <p className={styles.description}>{exp.description}</p>
-
-                  <div className={styles.location}>
-                    <FaMapMarkerAlt />
-                    <span>{exp.location}</span>
-                  </div>
-                </div>
-
-                {/* Hover Effect */}
-                <div className={styles.cardGlow} />
-              </div>
-            </div>
+              <span className={styles.when}>{exp.date}</span>
+              <h3 className={styles.role}>{exp.title}</h3>
+              <p className={styles.org}>{exp.company} · {exp.team} · {exp.location}</p>
+              <p className={styles.desc}>{exp.description}</p>
+            </li>
           ))}
-        </div>
-
-        {/* Summary Stats */}
-        <div className={styles.summary}>
-          <ScrollReveal direction="up">
-            <div className={styles.summaryGrid}>
-              <div className={styles.summaryItem}>
-                <span className={styles.summaryNumber}>6</span>
-                <span className={styles.summaryLabel}>Organisations</span>
-              </div>
-              <div className={styles.summaryItem}>
-                <span className={styles.summaryNumber}>7</span>
-                <span className={styles.summaryLabel}>Years working</span>
-              </div>
-              <div className={styles.summaryItem}>
-                <span className={styles.summaryNumber}>F&B</span>
-                <span className={styles.summaryLabel}>Where I started, to tech</span>
-              </div>
-              <div className={styles.summaryItem}>
-                <span className={styles.summaryNumber}>2026</span>
-                <span className={styles.summaryLabel}>Latest: YTL internship</span>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
+        </ol>
       </div>
     </section>
   );

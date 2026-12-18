@@ -2,8 +2,7 @@
 
 import { useState } from 'react';
 import { LuBriefcase as FaBriefcase, LuCode as FaCode, LuLanguages as FaLanguage, LuAtom as FaAtom, LuCpu as FaMicrochip, LuSparkles as SiClaude, LuBrain as GiArtificialIntelligence } from 'react-icons/lu';
-import ScrollReveal from '@/components/ScrollReveal';
-import styles from './Skills.module.css';
+import styles from './SkillsWall.module.css';
 
 const categories = [
   { id: 'professional', label: 'Professional', icon: FaBriefcase },
@@ -64,86 +63,49 @@ const softSkills = [
 ];
 
 export default function Skills() {
-  const [activeCategory, setActiveCategory] = useState('professional');
+  const [open, setOpen] = useState('professional');
+  const loop = [...softSkills, ...softSkills];
 
   return (
     <section id="skills" className={styles.skills}>
-      {/* Animated background */}
-      <div className={styles.bgGradient} />
-      <div className={styles.bgGrid} />
-      <div className={styles.bgWaves} />
-      
-      <div className="container-wide">
-        <ScrollReveal>
-          <div className={styles.header}>
-            <span className="section-label">What I Do</span>
-            <h2 className={styles.title}>Skills & Expertise</h2>
-            <p className={styles.subtitle}>Professional capabilities and technical proficiencies</p>
-          </div>
-        </ScrollReveal>
+      <div className={styles.wrap}>
+        <h2 className={styles.title}>Skills & Expertise</h2>
 
-        <div className={styles.content}>
-          {/* Sidebar */}
-          <ScrollReveal delay={100}>
-            <div className={styles.sidebar}>
-              {categories.map((cat) => (
+        <div className={styles.rows}>
+          {categories.map((cat) => {
+            const isOpen = open === cat.id;
+            const items = skillsData[cat.id];
+            return (
+              <div key={cat.id} className={`${styles.row} ${isOpen ? styles.open : ''}`}>
                 <button
-                  key={cat.id}
-                  className={`${styles.tab} ${activeCategory === cat.id ? styles.active : ''}`}
-                  onClick={() => setActiveCategory(cat.id)}
+                  className={styles.rowHead}
+                  onClick={() => setOpen(isOpen ? '' : cat.id)}
+                  aria-expanded={isOpen}
                 >
-                  <span className={styles.tabIcon}>
-                    <cat.icon />
-                  </span>
-                  <span className={styles.tabLabel}>{cat.label}</span>
-                  {activeCategory === cat.id && (
-                    <div className={styles.tabIndicator} />
-                  )}
+                  <span className={styles.rowName}>{cat.label}</span>
+                  <span className={styles.rowCount}>{items.length}</span>
                 </button>
-              ))}
-            </div>
-          </ScrollReveal>
-
-          {/* Skills Display */}
-          <div className={styles.display}>
-            <div
-                key={activeCategory}
-                className={styles.skillsGrid}
-              >
-                {skillsData[activeCategory].map((skill, index) => (
-                  <div
-                    key={skill.name}
-                    className={styles.skillCard}
-                    style={{ animationDelay: `${index * 0.05}s` }}
-                  >
-                    <div className={styles.skillGlow} />
-                    <div className={styles.skillContent}>
-                      {skill.icon && (
-                        <span className={styles.skillIcon}>{skill.icon}</span>
-                      )}
-                      <h4 className={styles.skillName}>{skill.name}</h4>
-                      <span className={`${styles.skillLevel} ${styles[skill.level.toLowerCase().replace(' ', '')]}`}>
-                        {skill.level}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-            {/* Soft Skills */}
-            <ScrollReveal delay={200}>
-              <div className={styles.softSkills}>
-                <h3 className={styles.softTitle}>Soft Skills</h3>
-                <div className={styles.softTags}>
-                  {softSkills.map((skill) => (
-                    <span key={skill} className={styles.softTag}>
-                      {skill}
-                    </span>
-                  ))}
+                <div className={styles.panel}>
+                  <ul className={styles.list}>
+                    {items.map((skill) => (
+                      <li key={skill.name} className={styles.item}>
+                        <span className={styles.itemName}>{skill.name}</span>
+                        <span className={styles.itemLevel}>{skill.level}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
-            </ScrollReveal>
-          </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className={styles.marquee} aria-label={softSkills.join(', ')}>
+        <div className={styles.marqueeTrack} aria-hidden="true">
+          {loop.map((t, i) => (
+            <span key={i}>{t}</span>
+          ))}
         </div>
       </div>
     </section>

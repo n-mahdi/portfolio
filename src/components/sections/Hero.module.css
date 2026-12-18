@@ -210,7 +210,7 @@
 }
 
 .cursorDeleting {
-  color: #f43f5e;
+  color: #f5c542;
   animation: cursorShake 0.3s ease-in-out;
 }
 
@@ -297,7 +297,7 @@
   background: var(--primary-color);
   border-color: var(--primary-color);
   transform: translateY(-4px);
-  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 10px 30px rgba(47, 107, 255, 0.3);
 }
 
 /* Mobile video adjustments */

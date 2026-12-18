@@ -1,0 +1,51 @@
+
+.experience { position: relative; padding: 140px 0 120px; }
+.title {
+  max-width: 1280px; margin: 0 auto 72px; padding: 0 32px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4.4rem); font-weight: 700; letter-spacing: -0.03em; color: #fff;
+}
+.stage {
+  max-width: 1280px; margin: 0 auto; padding: 0 32px;
+  display: grid; grid-template-columns: 5fr 6fr; gap: 72px; align-items: start;
+}
+.sticky { position: sticky; top: 12vh; }
+.frame {
+  position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 76vh;
+  border-radius: 6px; overflow: hidden; background: #0d0f16;
+}
+.photo {
+  position: absolute; inset: 0; background-size: cover; background-position: center;
+  opacity: 0; transform: scale(1.08);
+  transition: opacity .7s ease, transform 1.4s cubic-bezier(.2,.9,.2,1);
+}
+.photoOn { opacity: 1; transform: scale(1); }
+.frameShade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7,8,13,.78) 0%, transparent 45%); }
+.frameYear {
+  position: absolute; left: 24px; bottom: 10px;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 800; letter-spacing: -0.05em; line-height: 1;
+  font-size: clamp(4.5rem, 10vw, 9rem); color: #f5c542;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.entry {
+  min-height: 62vh; display: flex; flex-direction: column; justify-content: center;
+  padding: 40px 0; border-top: 1px solid rgba(255,255,255,.14);
+  opacity: .35; transition: opacity .5s ease;
+}
+.entry:first-child { border-top: 0; }
+.entryOn { opacity: 1; }
+.when { font-size: 1rem; color: #f5c542; margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+.role {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.035em; line-height: 1;
+  font-size: clamp(2.2rem, 4.6vw, 4rem); margin: 0 0 18px; color: #fff;
+}
+.org { color: rgba(255,255,255,.62); margin: 0 0 22px; font-size: 1.05rem; }
+.desc { color: rgba(255,255,255,.85); font-size: 1.1rem; line-height: 1.65; max-width: 34em; margin: 0; }
+@media (max-width: 900px) {
+  .stage { grid-template-columns: 1fr; gap: 0; padding: 0 20px; }
+  .title { padding: 0 20px; }
+  .sticky { top: 0; z-index: 2; padding: 12px 0; background: rgba(7,8,13,.9); }
+  .frame { aspect-ratio: 16 / 9; max-height: 30vh; }
+  .frameYear { font-size: 3rem; }
+  .entry { min-height: 50vh; }
+}

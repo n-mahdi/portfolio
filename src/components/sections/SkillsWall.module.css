@@ -1,0 +1,93 @@
+
+.skills { position: relative; padding: 140px 0 0; overflow: hidden; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+.title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0 0 64px;
+  color: #fff;
+}
+.rows { border-top: 1px solid rgba(255,255,255,.16); }
+.row { border-bottom: 1px solid rgba(255,255,255,.16); }
+.rowHead {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 0;
+  background: none;
+  border: 0;
+  color: rgba(255,255,255,.42);
+  cursor: pointer;
+  text-align: left;
+  transition: color .35s ease;
+}
+.rowName {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.8rem, 9vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  transition: transform .5s cubic-bezier(.2,.9,.2,1);
+}
+.rowCount { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.rowHead:hover, .open .rowHead { color: #fff; }
+.rowHead:hover .rowName { transform: translateX(14px); }
+.open .rowName { color: #f5c542; }
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .6s cubic-bezier(.2,.9,.2,1);
+}
+.open .panel { grid-template-rows: 1fr; }
+.list {
+  overflow: hidden;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 56px;
+}
+.open .list { padding: 8px 0 40px; }
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255,255,255,.1);
+  font-size: 1.15rem;
+}
+.itemName { color: #fff; font-weight: 500; }
+.itemLevel { color: rgba(255,255,255,.55); font-size: .95rem; }
+
+.marquee {
+  margin-top: 100px;
+  overflow: hidden;
+  border-top: 1px solid rgba(255,255,255,.16);
+  border-bottom: 1px solid rgba(255,255,255,.16);
+  padding: 22px 0;
+}
+.marqueeTrack {
+  display: flex;
+  gap: 56px;
+  width: max-content;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 5rem);
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255,255,255,.5);
+  animation: slide 38s linear infinite;
+}
+.marqueeTrack span:nth-child(3n+1) { color: #f5c542; -webkit-text-stroke: 0; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+@media (max-width: 900px) {
+  .list { grid-template-columns: 1fr; }
+  .wrap { padding: 0 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .marqueeTrack { animation: none; } }

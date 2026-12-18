@@ -22,8 +22,8 @@
   position: absolute;
   inset: 0;
   background: 
-    radial-gradient(ellipse at 20% 30%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 70%, rgba(236, 72, 153, 0.06) 0%, transparent 50%);
+    radial-gradient(ellipse at 20% 30%, rgba(47, 107, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(245, 197, 66, 0.06) 0%, transparent 50%);
   pointer-events: none;
 }
 
@@ -31,8 +31,8 @@
   position: absolute;
   inset: 0;
   background-image: 
-    linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(47, 107, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 107, 255, 0.03) 1px, transparent 1px);
   background-size: 50px 50px;
   pointer-events: none;
 }
@@ -91,7 +91,7 @@
   background: var(--gradient-primary);
   border-color: transparent;
   color: white;
-  box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 10px 30px -10px rgba(47, 107, 255, 0.4);
 }
 
 /* Featured Post */
@@ -99,8 +99,8 @@
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 40px;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: linear-gradient(135deg, rgba(47, 107, 255, 0.1) 0%, rgba(47, 107, 255, 0.05) 100%);
+  border: 1px solid rgba(47, 107, 255, 0.2);
   border-radius: 24px;
   padding: 50px;
   margin-bottom: 40px;
@@ -114,15 +114,15 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, transparent 60%);
+  background: linear-gradient(135deg, rgba(47, 107, 255, 0.1) 0%, transparent 60%);
   opacity: 0;
   transition: opacity 0.4s ease;
 }
 
 .featuredPost:hover {
   transform: translateY(-5px);
-  border-color: rgba(99, 102, 241, 0.4);
-  box-shadow: 0 30px 60px -20px rgba(99, 102, 241, 0.2);
+  border-color: rgba(47, 107, 255, 0.4);
+  box-shadow: 0 30px 60px -20px rgba(47, 107, 255, 0.2);
 }
 
 .featuredPost:hover::before {
@@ -154,7 +154,7 @@
 }
 
 .categoryBadge {
-  background: rgba(99, 102, 241, 0.2);
+  background: rgba(47, 107, 255, 0.2);
   color: var(--primary-light);
   padding: 6px 14px;
   border-radius: 100px;
@@ -202,7 +202,7 @@
 
 .readMore:hover {
   transform: translateX(5px);
-  box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.5);
+  box-shadow: 0 10px 30px -10px rgba(47, 107, 255, 0.5);
 }
 
 .readMore svg {
@@ -240,7 +240,7 @@
 .orbit,
 .orbit2 {
   position: absolute;
-  border: 2px solid rgba(99, 102, 241, 0.3);
+  border: 2px solid rgba(47, 107, 255, 0.3);
   border-radius: 50%;
 }
 
@@ -253,7 +253,7 @@
 .orbit2 {
   width: 70%;
   height: 70%;
-  border-color: rgba(236, 72, 153, 0.3);
+  border-color: rgba(245, 197, 66, 0.3);
   animation: rotate 6s linear infinite reverse;
 }
 
@@ -301,7 +301,7 @@
 
 .blogCard:hover {
   background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(99, 102, 241, 0.3);
+  border-color: rgba(47, 107, 255, 0.3);
   transform: translateY(-5px);
   box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.3);
 }

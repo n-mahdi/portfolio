@@ -99,7 +99,7 @@ export default function SignalCanvas({ className }: { className?: string }) {
           const dy = a.y - b.y;
           const d = Math.sqrt(dx * dx + dy * dy);
           if (d < linkDist) {
-            ctx.strokeStyle = `rgba(129,140,248,${(1 - d / linkDist) * 0.22})`;
+            ctx.strokeStyle = `rgba(122,162,255,${(1 - d / linkDist) * 0.22})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);

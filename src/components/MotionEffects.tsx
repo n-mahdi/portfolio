@@ -117,7 +117,7 @@ export default function MotionEffects({ ready }: { ready: boolean }) {
         Object.assign(line.style, {
           position: 'absolute', left: '0', top: '0', height: '1px', width: '100%', zIndex: '4',
           transformOrigin: '0 50%', pointerEvents: 'none',
-          background: 'linear-gradient(90deg, transparent, rgba(129,140,248,0.7), rgba(244,63,94,0.5), transparent)',
+          background: 'linear-gradient(90deg, transparent, rgba(122,162,255,0.7), rgba(245,197,66,0.5), transparent)',
         } as Partial<CSSStyleDeclaration>);
         if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
         sec.appendChild(line);
@@ -206,7 +206,7 @@ export default function MotionEffects({ ready }: { ready: boolean }) {
         borderRadius: '50%',
         pointerEvents: 'none',
         zIndex: '2',
-        background: 'radial-gradient(circle, rgba(99,102,241,0.13) 0%, rgba(244,63,94,0.05) 40%, transparent 70%)',
+        background: 'radial-gradient(circle, rgba(47,107,255,0.13) 0%, rgba(245,197,66,0.05) 40%, transparent 70%)',
         willChange: 'transform',
         opacity: '0',
         transition: 'opacity 0.6s ease',
@@ -232,7 +232,7 @@ export default function MotionEffects({ ready }: { ready: boolean }) {
     Object.assign(bar.style, {
       position: 'fixed', left: '0', top: '0', height: '3px', width: '100%',
       transformOrigin: '0 50%', transform: 'scaleX(0)', zIndex: '9998', pointerEvents: 'none',
-      background: 'linear-gradient(90deg, #6366f1, #f43f5e)',
+      background: 'linear-gradient(90deg, #2f6bff, #f5c542)',
     } as Partial<CSSStyleDeclaration>);
     document.body.appendChild(bar);
     const onScroll = () => {

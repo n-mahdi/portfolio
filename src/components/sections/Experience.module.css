@@ -11,9 +11,9 @@
   position: absolute;
   inset: 0;
   background: 
-    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(99, 102, 241, 0.35) 0%, transparent 50%),
-    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(139, 92, 246, 0.3) 0%, transparent 50%),
-    radial-gradient(ellipse 50% 50% at 50% 100%, rgba(244, 63, 94, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(47, 107, 255, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(47, 107, 255, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 50% at 50% 100%, rgba(245, 197, 66, 0.2) 0%, transparent 50%),
     radial-gradient(ellipse 50% 50% at 50% 0%, rgba(16, 185, 129, 0.2) 0%, transparent 50%);
   background-size: 200% 200%;
   z-index: 0;
@@ -101,7 +101,7 @@
   height: 4px;
   background: rgba(255, 255, 255, 0.5);
   border-radius: 50%;
-  box-shadow: 0 0 8px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 0 8px rgba(47, 107, 255, 0.4);
   animation: float 25s infinite ease-in-out;
   will-change: transform, opacity;
   contain: layout;
@@ -140,7 +140,7 @@
   position: absolute;
   width: 1px;
   height: 200%;
-  background: linear-gradient(180deg, transparent, rgba(99, 102, 241, 0.4), transparent);
+  background: linear-gradient(180deg, transparent, rgba(47, 107, 255, 0.4), transparent);
   transform: rotate(45deg);
   animation: lineMove 30s linear infinite;
   will-change: transform;
@@ -169,7 +169,7 @@
 
 .ring {
   position: absolute;
-  border: 1px solid rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(47, 107, 255, 0.15);
   border-radius: 50%;
   animation: pulse 12s ease-in-out infinite;
   will-change: transform, opacity, border-color;
@@ -257,7 +257,7 @@
   width: 100%;
   background: var(--gradient-primary);
   transition: height 0.1s linear;
-  box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+  box-shadow: 0 0 20px rgba(47, 107, 255, 0.5);
 }
 
 /* ===== TIMELINE ITEMS ===== */
@@ -319,7 +319,7 @@
 
 .timelineDot.active {
   border-color: var(--primary-color);
-  box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+  box-shadow: 0 0 30px rgba(47, 107, 255, 0.5);
 }
 
 .timelineDot.active .timelineDotInner {
@@ -340,7 +340,7 @@
 
 .card:hover {
   background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(99, 102, 241, 0.3);
+  border-color: rgba(47, 107, 255, 0.3);
   transform: translateY(-5px);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
 }
@@ -362,7 +362,7 @@
 .ytlCard {
   position: relative;
   background: none;
-  border-color: rgba(99, 102, 241, 0.4);
+  border-color: rgba(47, 107, 255, 0.4);
   overflow: hidden;
 }
 
@@ -398,7 +398,7 @@
 .ytlFoundationCard {
   position: relative;
   background: none;
-  border-color: rgba(244, 63, 94, 0.4);
+  border-color: rgba(245, 197, 66, 0.4);
   overflow: hidden;
 }
 
@@ -434,7 +434,7 @@
 .ytl54cCard {
   position: relative;
   background: none;
-  border-color: rgba(139, 92, 246, 0.4);
+  border-color: rgba(47, 107, 255, 0.4);
   overflow: hidden;
 }
 
@@ -580,7 +580,7 @@
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  background: rgba(99, 102, 241, 0.1);
+  background: rgba(47, 107, 255, 0.1);
   border-radius: 100px;
   font-size: 0.875rem;
   color: var(--primary-light);
@@ -726,7 +726,7 @@
   .particle {
     width: 3px;
     height: 3px;
-    box-shadow: 0 0 5px rgba(99, 102, 241, 0.3);
+    box-shadow: 0 0 5px rgba(47, 107, 255, 0.3);
   }
 }
 
@@ -734,8 +734,8 @@
   .experience::before {
     animation: none;
     background: 
-      radial-gradient(ellipse 60% 40% at 20% 30%, rgba(99, 102, 241, 0.25) 0%, transparent 50%),
-      radial-gradient(ellipse 50% 30% at 80% 70%, rgba(139, 92, 246, 0.2) 0%, transparent 50%);
+      radial-gradient(ellipse 60% 40% at 20% 30%, rgba(47, 107, 255, 0.25) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 30% at 80% 70%, rgba(47, 107, 255, 0.2) 0%, transparent 50%);
   }
 
   .gradientOrb {

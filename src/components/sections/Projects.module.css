@@ -12,7 +12,7 @@
   inset: 0;
   background: 
     radial-gradient(ellipse 60% 40% at 30% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 50% at 70% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 60%);
+    radial-gradient(ellipse 50% 50% at 70% 80%, rgba(47, 107, 255, 0.08) 0%, transparent 60%);
 }
 
 /* Dot pattern */
@@ -581,7 +581,7 @@
   border-radius: inherit;
   pointer-events: none;
   z-index: 3;
-  background: conic-gradient(from var(--beamAngle), transparent 0 72%, var(--beam, #818cf8) 92%, #fff 100%);
+  background: conic-gradient(from var(--beamAngle), transparent 0 72%, var(--beam, #7aa2ff) 92%, #fff 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);

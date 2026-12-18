@@ -1,9 +1,8 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 import { LuRoute as FaRoute, LuVolleyball as FaVolleyballBall, LuHeartHandshake as FaHandsHelping, LuExternalLink as FaExternalLinkAlt, LuGithub as FaGithub, LuPlay as FaPlay } from 'react-icons/lu';
-import ScrollReveal from '@/components/ScrollReveal';
-import styles from './Projects.module.css';
+import styles from './ProjectsStack.module.css';
 
 const projects = [
   {
@@ -22,6 +21,7 @@ const projects = [
     tech: ['Python', 'AI/ML', 'IoT'],
     links: { demo: '#commutesmart-video', github: null },
     color: '#3b82f6',
+    image: '/images/projects/CommuteSmart_Project.png',
   },
   {
     id: 2,
@@ -39,6 +39,7 @@ const projects = [
     tech: ['Event Management', 'Sponsorship', 'Tournament Operations'],
     links: { demo: null, github: null },
     color: '#10b981',
+    image: '/images/projects/wdc-background.JPEG',
   },
   {
     id: 3,
@@ -56,192 +57,65 @@ const projects = [
     tech: ['Project Management', 'Fundraising', 'Team Leadership'],
     links: { demo: null, github: null },
     color: '#f59e0b',
+    image: '/images/projects/CommunityService.jpg',
   },
 ];
 
 export default function Projects() {
-  const [activeProject, setActiveProject] = useState(0);
-  const current = projects[activeProject];
   const videoRef = useRef<HTMLVideoElement>(null);
   const videoSectionRef = useRef<HTMLDivElement>(null);
 
-  // Autoplay video when section comes into view, restart when scrolled away
+  // Play the demo while it is on screen, rewind when it leaves
   useEffect(() => {
     const video = videoRef.current;
     const section = videoSectionRef.current;
     if (!video || !section) return;
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            video.play().catch(() => {
-              // Autoplay was prevented, video will stay paused
-            });
-          } else {
-            video.pause();
-            video.currentTime = 0; // Restart video when scrolled away
-          }
+          if (entry.isIntersecting) video.play().catch(() => {});
+          else { video.pause(); video.currentTime = 0; }
         });
       },
       { threshold: 0.45 }
     );
-
     observer.observe(section);
-
     return () => observer.disconnect();
-  }, [activeProject]);
+  }, []);
 
   return (
     <section id="projects" className={styles.projects}>
-      {/* Background */}
-      <div className={styles.bgAmbient} />
-      <div className={styles.bgDots} />
-      
-      <div className="container-wide">
-        <ScrollReveal>
-          <div className={styles.header}>
-            <span className="section-label">Portfolio</span>
-            <h2 className={styles.title}>Projects & Work</h2>
-            <p className={styles.subtitle}>Highlighted projects and achievements</p>
-          </div>
-        </ScrollReveal>
+      <h2 className={styles.title}>Projects & Work</h2>
 
-        <div className={styles.content}>
-          {/* Project selector */}
-          <ScrollReveal delay={100}>
-            <div className={styles.selector}>
-              {projects.map((project, index) => (
-                <button
-                  key={project.id}
-                  className={`${styles.projectBtn} ${activeProject === index ? styles.active : ''}`}
-                  onClick={() => setActiveProject(index)}
-                  style={{ '--project-color': project.color } as React.CSSProperties}
-                >
-                  <span className={styles.projectIcon} style={{ color: project.color }}>
-                    <project.icon />
-                  </span>
-                  <div className={styles.projectInfo}>
-                    <span className={styles.projectName}>{project.title}</span>
-                    <span className={styles.projectCategory}>{project.category}</span>
-                  </div>
-                  {activeProject === index && (
-                    <div
-                      className={styles.projectIndicator}
-                      style={{ background: project.color }}
-                    />
-                  )}
-                </button>
-              ))}
+      {projects.map((p, i) => (
+        <article key={p.id} className={styles.panel} style={{ zIndex: i + 1 }}>
+          <div className={styles.bg} style={{ backgroundImage: `url("${p.image}")`, backgroundPosition: p.id === 3 ? 'center 88%' : 'center' }} />
+          <div className={styles.shade} />
+          <div className={styles.inner}>
+            <div className={styles.left}>
+              <p className={styles.meta}>{p.category} · {p.year}</p>
+              <h3 className={styles.name}>{p.title}</h3>
             </div>
-          </ScrollReveal>
-
-          {/* Display area */}
-          <div className={styles.display}>
-            <div
-                key={current.id}
-                className={`${styles.card} ${styles.animateIn} ${current.title === 'Wyvern Dodgeball Championship' ? styles.wdcCard : ''} ${current.title === 'UTP Reach Impact Alliance' ? styles.utpCard : ''} ${current.title === 'CommuteSmart' ? styles.commuteSmartCard : ''}`}
-                style={{ '--project-color': current.color } as React.CSSProperties}
-              >
-                {/* Card glow effect */}
-                <div className={styles.cardGlow} />
-                <div className={styles.beam} style={{ '--beam': current.color } as React.CSSProperties} />
-                
-                {/* Header */}
-                <div className={styles.cardHeader}>
-                  <div 
-                    className={styles.cardIcon}
-                    style={{ 
-                      background: `${current.color}20`,
-                      borderColor: `${current.color}40`,
-                      color: current.color 
-                    }}
-                  >
-                    <current.icon />
-                  </div>
-                  <div className={styles.cardTitle}>
-                    <h3>{current.title}</h3>
-                    <div className={styles.cardMeta}>
-                      <span>{current.category}</span>
-                      <span className={styles.dot} />
-                      <span>{current.year}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Description */}
-                <p className={styles.description}>{current.description}</p>
-
-                {/* Highlights */}
-                <div className={styles.highlights}>
-                  <h4>Key Highlights</h4>
-                  <div className={styles.highlightGrid}>
-                    {current.highlights.map((highlight, i) => (
-                      <div
-                        key={highlight}
-                        className={styles.highlightItem}
-                        style={{ animationDelay: `${i * 0.05}s` }}
-                      >
-                        <span style={{ background: current.color }} />
-                        {highlight}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Tech stack */}
-                <div className={styles.techStack}>
-                  {current.tech.map((tech) => (
-                    <span key={tech} className={styles.techTag}>
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Links */}
-                {(current.links.demo || current.links.github) && (
-                  <div className={styles.links}>
-                    {current.links.demo && (
-                      <a 
-                        href={current.links.demo}
-                        className={styles.primaryLink}
-                        style={{ background: current.color }}
-                      >
-                        <FaExternalLinkAlt /> View Project
-                      </a>
-                    )}
-                    {current.links.github && (
-                      <a href={current.links.github} className={styles.secondaryLink}>
-                        <FaGithub /> Code
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
-
-          </div>
-        </div>
-
-        {/* Video demo section - Full width below the grid */}
-        {activeProject === 0 && (
-          <div id="commutesmart-video" ref={videoSectionRef} className={`${styles.videoSection} ${styles.animateIn}`}>
-            <h4>
-              <FaPlay /> CommuteSmart
-            </h4>
-            <div className={styles.videoWrapper}>
-              <video
-                ref={videoRef}
-                controls
-                muted
-                playsInline
-                preload="metadata"
-                loop
-              >
-                <source src="/videos/CommuteSmart.mp4" type="video/mp4" />
-              </video>
+            <div className={styles.right}>
+              <p className={styles.desc}>{p.description}</p>
+              <ul className={styles.points}>
+                {p.highlights.map((h) => (<li key={h}>{h}</li>))}
+              </ul>
+              <p className={styles.tech}>{p.tech.join(' · ')}</p>
+              {p.links.demo && (
+                <a className={styles.watch} href={p.links.demo}>
+                  <FaPlay /> Watch the demo
+                </a>
+              )}
             </div>
           </div>
-        )}
+        </article>
+      ))}
+
+      <div id="commutesmart-video" ref={videoSectionRef} className={styles.video}>
+        <video ref={videoRef} controls muted playsInline preload="metadata" loop>
+          <source src="/videos/CommuteSmart.mp4" type="video/mp4" />
+        </video>
       </div>
     </section>
   );

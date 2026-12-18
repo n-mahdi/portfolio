@@ -53,7 +53,7 @@
   height: 600px;
   top: 10%;
   left: 10%;
-  background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+  background: radial-gradient(circle, #2f6bff 0%, transparent 70%);
   animation: blobMorph1 8s ease-in-out infinite;
 }
 
@@ -62,7 +62,7 @@
   height: 500px;
   bottom: 10%;
   right: 10%;
-  background: radial-gradient(circle, #f43f5e 0%, transparent 70%);
+  background: radial-gradient(circle, #f5c542 0%, transparent 70%);
   animation: blobMorph2 10s ease-in-out infinite;
 }
 
@@ -107,7 +107,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  border: 1px solid rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(47, 107, 255, 0.1);
   border-radius: 50%;
   transform: translate(-50%, -50%);
 }
@@ -121,14 +121,14 @@
 .orbitalRing2 {
   width: 600px;
   height: 600px;
-  border-color: rgba(244, 63, 94, 0.08);
+  border-color: rgba(245, 197, 66, 0.08);
   animation: orbit2 30s linear infinite reverse;
 }
 
 .orbitalRing3 {
   width: 800px;
   height: 800px;
-  border-color: rgba(99, 102, 241, 0.05);
+  border-color: rgba(47, 107, 255, 0.05);
   animation: orbit3 40s linear infinite;
 }
 
@@ -152,8 +152,8 @@
   position: absolute;
   inset: 0;
   background-image: 
-    linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(47, 107, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 107, 255, 0.03) 1px, transparent 1px);
   background-size: 50px 50px;
   animation: gridPulse 4s ease-in-out infinite;
 }
@@ -221,9 +221,9 @@
   font-weight: 400;
   color: #fff;
   text-shadow: 
-    3px 3px 0 rgba(99, 102, 241, 0.4),
+    3px 3px 0 rgba(47, 107, 255, 0.4),
     6px 6px 0 rgba(0, 0, 0, 0.3),
-    0 0 30px rgba(99, 102, 241, 0.3);
+    0 0 30px rgba(47, 107, 255, 0.3);
   position: relative;
   opacity: 0;
   transform: rotate(var(--rotation, 0deg)) translateY(20px);
@@ -267,7 +267,7 @@
 .logoDot {
   width: 14px;
   height: 14px;
-  background: #f43f5e;
+  background: #f5c542;
   border-radius: 40% 60% 50% 50% / 60% 40% 60% 40%;
   margin-left: 5px;
   margin-bottom: 15px;
@@ -275,7 +275,7 @@
   opacity: 0;
   box-shadow: 
     2px 2px 0 rgba(0, 0, 0, 0.3),
-    0 0 20px rgba(244, 63, 94, 0.5);
+    0 0 20px rgba(245, 197, 66, 0.5);
   animation: splatterIn 0.4s ease forwards 0.7s,
              splatterWobble 2s ease-in-out infinite 1s;
 }
@@ -316,9 +316,9 @@
 /* Hover chaos */
 .logoContainer:hover .logoInitials {
   text-shadow: 
-    4px 4px 0 rgba(99, 102, 241, 0.6),
+    4px 4px 0 rgba(47, 107, 255, 0.6),
     8px 8px 0 rgba(0, 0, 0, 0.4),
-    0 0 40px rgba(99, 102, 241, 0.5);
+    0 0 40px rgba(47, 107, 255, 0.5);
 }
 
 .logoContainer:hover .logoInitials:nth-child(1) {
@@ -391,7 +391,7 @@
   left: 0;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #6366f1, transparent);
+  background: linear-gradient(90deg, transparent, #2f6bff, transparent);
   animation: lineGrow 1s ease forwards 1.5s;
   transform: scaleX(0);
 }
@@ -420,7 +420,7 @@
   position: relative;
   padding: 18px 48px;
   background: transparent;
-  border: 1px solid rgba(99, 102, 241, 0.5);
+  border: 1px solid rgba(47, 107, 255, 0.5);
   color: #fff;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.85rem;
@@ -437,17 +437,17 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(244, 63, 94, 0.2) 100%);
+  background: linear-gradient(135deg, rgba(47, 107, 255, 0.2) 0%, rgba(245, 197, 66, 0.2) 100%);
   opacity: 0;
   transition: opacity 0.4s ease;
 }
 
 .enterButton:hover {
-  border-color: rgba(99, 102, 241, 0.8);
+  border-color: rgba(47, 107, 255, 0.8);
   transform: translateY(-2px);
   box-shadow: 
-    0 20px 40px rgba(99, 102, 241, 0.2),
-    0 0 60px rgba(99, 102, 241, 0.1);
+    0 20px 40px rgba(47, 107, 255, 0.2),
+    0 0 60px rgba(47, 107, 255, 0.1);
 }
 
 .enterButton:hover::before {
@@ -473,7 +473,7 @@
   transform: translateX(-50%) scaleX(0);
   width: 60%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #6366f1, transparent);
+  background: linear-gradient(90deg, transparent, #2f6bff, transparent);
   transition: transform 0.4s ease;
   z-index: 2;
 }
@@ -486,7 +486,7 @@
 .enterButtonGlow {
   position: absolute;
   inset: -2px;
-  background: linear-gradient(135deg, #6366f1, #f43f5e, #6366f1);
+  background: linear-gradient(135deg, #2f6bff, #f5c542, #2f6bff);
   background-size: 200% 200%;
   border-radius: inherit;
   opacity: 0;
@@ -520,7 +520,7 @@
   position: absolute;
   width: 10px;
   height: 10px;
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  border: 1px solid rgba(47, 107, 255, 0.3);
   opacity: 0;
   transition: all 0.4s ease;
 }
@@ -608,7 +608,7 @@
   position: absolute;
   width: 30px;
   height: 30px;
-  border: 2px solid rgba(99, 102, 241, 0.3);
+  border: 2px solid rgba(47, 107, 255, 0.3);
   animation: cornerPulse 2s ease-in-out infinite;
 }
 

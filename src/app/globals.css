@@ -2,12 +2,12 @@
 
 :root {
   /* Primary Colors - Bold & Vibrant */
-  --primary-color: #6366f1;
-  --primary-dark: #4f46e5;
-  --primary-light: #818cf8;
-  --secondary-color: #8b5cf6;
-  --accent-color: #ec4899;
-  --accent-secondary: #f43f5e;
+  --primary-color: #2f6bff;
+  --primary-dark: #1f4fd8;
+  --primary-light: #7aa2ff;
+  --secondary-color: #2f6bff;
+  --accent-color: #f5c542;
+  --accent-secondary: #f5c542;
   
   /* Dark Theme Base */
   --bg-dark: #0a0a0f;
@@ -18,23 +18,23 @@
   --text-dark: #1f2937;
   
   /* Gradients */
-  --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 50%, var(--accent-color) 100%);
-  --gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  --gradient-primary: linear-gradient(135deg, #3b78ff 0%, #1f4fd8 100%);
+  --gradient-hero: linear-gradient(135deg, #2f6bff 0%, #1f4fd8 50%, #f5c542 100%);
   --gradient-dark: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-dark-secondary) 100%);
-  --gradient-text: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-color) 100%);
+  --gradient-text: linear-gradient(135deg, #f5c542, #f5c542);
   
   /* Effects */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 20px -1px rgba(99, 102, 241, 0.3);
-  --shadow-lg: 0 20px 50px -10px rgba(99, 102, 241, 0.4);
-  --shadow-glow: 0 0 60px rgba(99, 102, 241, 0.3);
+  --shadow-md: 0 4px 20px -1px rgba(47, 107, 255, 0.3);
+  --shadow-lg: 0 20px 50px -10px rgba(47, 107, 255, 0.4);
+  --shadow-glow: 0 0 60px rgba(47, 107, 255, 0.3);
   --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ===== GLOBAL STYLES ===== */
 ::selection {
-  background: rgba(99, 102, 241, 0.3);
+  background: rgba(47, 107, 255, 0.3);
   color: var(--text-light);
 }
 
@@ -220,7 +220,8 @@ section {
 
 /* ===== SECTION LABEL ===== */
 .section-label {
-  display: inline-block;
+  display: none;
+  
   font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
   font-size: 0.85rem;
   font-weight: 500;
@@ -347,8 +348,8 @@ section {
   position: absolute;
   inset: 0;
   background-image: 
-    linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(47, 107, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 107, 255, 0.03) 1px, transparent 1px);
   background-size: 60px 60px;
   pointer-events: none;
 }
