@@ -1,0 +1,88 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 560px;
+  overflow: hidden;
+  color: #fff;
+}
+.glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 38% 55% at 50% 42%, rgba(47, 107, 255, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 110%, rgba(245, 197, 66, 0.07), transparent 70%);
+}
+
+/* The name sits behind the portrait, split around the head */
+.name {
+  position: absolute; left: 0; right: 0; top: 40vh; transform: translateY(-50%);
+  margin: 0; display: grid;
+  grid-template-columns: 1fr clamp(200px, 36vh, 420px) 1fr;
+  align-items: center;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: clamp(3.4rem, 10.4vw, 12.5rem); line-height: .88; letter-spacing: -.045em;
+}
+.mask { display: block; overflow: hidden; padding: .04em .02em .1em; }
+.mask:first-child { text-align: right; padding-left: 28px; }
+.mask:last-child { text-align: left; padding-right: 28px; }
+.word { display: inline-block; white-space: nowrap; will-change: transform; }
+
+.foot {
+  position: absolute; left: 0; right: 0; bottom: 118px; z-index: 2;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 40px;
+  padding: 0 clamp(20px, 4vw, 64px);
+}
+.about { margin: 0; max-width: 400px; font-size: .98rem; line-height: 1.6; color: rgba(255, 255, 255, .7); }
+.about strong { color: #fff; font-weight: 600; }
+.ctas { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.primary, .secondary {
+  display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px;
+  font-weight: 600; font-size: .95rem; text-decoration: none; transition: transform .25s ease, background .25s ease, border-color .25s ease;
+}
+.primary { background: #f5c542; color: #0b0c10; }
+.primary:hover { background: #ffd75e; transform: translateY(-2px); }
+.secondary { border: 1px solid rgba(255, 255, 255, .25); color: #fff; background: rgba(10, 12, 18, .4); backdrop-filter: blur(6px); }
+.secondary:hover { border-color: #f5c542; transform: translateY(-2px); }
+.socials { display: flex; gap: 8px; margin-left: 6px; }
+.socials a {
+  width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .18); color: rgba(255, 255, 255, .85); font-size: 1.1rem; transition: color .25s, border-color .25s, transform .25s;
+}
+.socials a:hover { color: #f5c542; border-color: #f5c542; transform: translateY(-2px); }
+
+.proof {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; margin: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  padding: 18px clamp(20px, 4vw, 64px) 22px; border-top: 1px solid rgba(255, 255, 255, .1);
+  background: linear-gradient(0deg, rgba(8, 10, 16, .85), rgba(8, 10, 16, 0));
+}
+.proof strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.7rem; color: #f5c542; line-height: 1.1; }
+.proof span { display: block; margin-top: 4px; font-size: .8rem; color: rgba(255, 255, 255, .6); }
+
+.hint {
+  position: absolute; left: clamp(20px, 4vw, 64px); top: 40vh; z-index: 2; transform: rotate(-90deg); transform-origin: left top;
+  font-size: .75rem; letter-spacing: .08em; color: rgba(255, 255, 255, .45); display: none;
+}
+.scroll { display: none; }
+
+@media (min-width: 761px) {
+  .hint { display: block; top: 62vh; transform: none; }
+}
+
+@media (max-width: 760px) {
+  .hero { min-height: 640px; }
+  .name {
+    top: 11vh; transform: none; grid-template-columns: 1fr; justify-items: center; text-align: center;
+    font-size: clamp(3.6rem, 21vw, 6.5rem);
+  }
+  .mask:first-child, .mask:last-child { text-align: center; padding: .04em .02em .08em; }
+  .gap { display: none; }
+  .foot { flex-direction: column; align-items: flex-start; gap: 14px; bottom: 196px; }
+  .about { max-width: 100%; font-size: .9rem; text-shadow: 0 1px 12px #05060b, 0 0 4px #05060b; }
+  .ctas { justify-content: flex-start; }
+  .primary, .secondary { padding: 12px 18px; font-size: .88rem; }
+  .socials a { width: 42px; height: 42px; }
+  .proof { grid-template-columns: repeat(2, 1fr); gap: 10px 16px; padding-top: 12px; }
+  .proof strong { font-size: 1.2rem; }
+  .proof span { font-size: .72rem; }
+}
+@media (prefers-reduced-motion: reduce) { .word, .fade { transform: none !important; opacity: 1 !important; } }

@@ -267,7 +267,7 @@ export default function MotionEffects({ ready }: { ready: boolean }) {
     // 7. Magnetic hero buttons (desktop only)
     if (fine) {
       document
-        .querySelectorAll<HTMLElement>('[class*="HeroFusion_ctaPrimary"], [class*="HeroFusion_ctaSecondary"]')
+        .querySelectorAll<HTMLElement>('[class*="HeroStage_primary"], [class*="HeroStage_secondary"]')
         .forEach((btn) => {
           const mx = gsap.quickTo(btn, 'x', { duration: 0.5, ease: 'power3' });
           const my = gsap.quickTo(btn, 'y', { duration: 0.5, ease: 'power3' });

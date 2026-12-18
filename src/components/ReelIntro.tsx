@@ -2,7 +2,7 @@
 
 import styles from './ReelIntro.module.css';
 
-// Footage: Milky Way time-lapse from Pexels (free to use, no attribution required)
+// The sphere behind this is drawn by ParticleStage (one canvas for the intro and the hero)
 
 interface Props {
   buttonVisible: boolean;
@@ -22,9 +22,6 @@ export default function ReelIntro({ buttonVisible, exiting, onEnter }: Props) {
 
   return (
     <div className={styles.reel}>
-      <video className={styles.video} autoPlay muted loop playsInline poster="/images/sky-poster.jpg" preload="auto">
-        <source src="/videos/sky-reel.mp4" type="video/mp4" />
-      </video>
       <div className={styles.shade} />
 
       <div className={`${styles.cta} ${buttonVisible ? styles.ctaOn : ''} ${exiting ? styles.ctaOut : ''}`}>

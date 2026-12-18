@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import Preloader from '@/components/Preloader';
 import VisualEffects from '@/components/VisualEffects';
 import Navbar from '@/components/Navbar';
@@ -19,13 +20,17 @@ import Footer from '@/components/Footer';
 import MotionEffects from '@/components/MotionEffects';
 import styles from './page.module.css';
 
+const ParticleStage = dynamic(() => import('@/components/ParticleStage'), { ssr: false });
+
 export default function Home() {
   const [isLoaded, setIsLoaded] = useState(false);
+  const [entered, setEntered] = useState(false);
 
   return (
     <>
       {/* Preloader Animation - PRESERVED EXACTLY AS IS */}
-      <Preloader onLoadComplete={() => setIsLoaded(true)} />
+      <Preloader onLoadComplete={() => setIsLoaded(true)} onEnter={() => setEntered(true)} />
+      <ParticleStage entered={entered || isLoaded} settled={isLoaded} />
       
       {/* Visual Effects (Grain overlay only) - PRESERVED */}
       <VisualEffects />

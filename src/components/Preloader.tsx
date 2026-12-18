@@ -50,9 +50,10 @@ function useScrambleText(finalText: string, duration: number = 1500, delay: numb
 
 interface PreloaderProps {
   onLoadComplete?: () => void;
+  onEnter?: () => void;
 }
 
-export default function Preloader({ onLoadComplete }: PreloaderProps) {
+export default function Preloader({ onLoadComplete, onEnter }: PreloaderProps) {
   const [isLoading, setIsLoading] = useState(true);
   const [isAnimating, setIsAnimating] = useState(false);
   const [isButtonVisible, setIsButtonVisible] = useState(false);
@@ -105,6 +106,7 @@ export default function Preloader({ onLoadComplete }: PreloaderProps) {
   const handleEnter = () => {
     if (isAnimating) return;
     setIsAnimating(true);
+    onEnter?.();
     // The intro fades to the page's own background colour (2s), so the hand-off is
     // invisible: remove the intro, then let the hero play its entrance on a clean slate.
     setTimeout(() => setIsLoading(false), 2050);
