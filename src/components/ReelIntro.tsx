@@ -3,15 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import styles from './ReelIntro.module.css';
 
-// The user's own match photos, cut together like a highlight reel
-const SHOTS = [
-  { src: '/images/sports/match-aerial.jpg', pos: '62% 45%' },
-  { src: '/images/sports/match-crouch.jpg', pos: '38% 50%' },
-  { src: '/images/sports/match-ball.jpg', pos: '30% 40%' },
-  { src: '/images/sports/match-stance.jpg', pos: '36% 40%' },
-  { src: '/images/sports/match-lineup.jpg', pos: '48% 40%' },
-];
-const STRIPS = 6;
+// Footage: Kuala Lumpur drone clips from Pexels (free to use, no attribution required)
 
 interface Props {
   buttonVisible: boolean;
@@ -20,17 +12,11 @@ interface Props {
 }
 
 export default function ReelIntro({ buttonVisible, exiting, onEnter }: Props) {
-  const [index, setIndex] = useState(0);
-  const [count, setCount] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
+  const [count, setCount] = useState(0);
+  const [time, setTime] = useState('');
 
-  // photo cuts, strips of the next photo sweep up over the last one
-  useEffect(() => {
-    const id = setInterval(() => setIndex((i) => i + 1), 1900);
-    return () => clearInterval(id);
-  }, []);
-
-  // a loading counter that ends as the Enter button arrives
+  // loading counter that finishes as the Enter button arrives
   useEffect(() => {
     const start = performance.now();
     let raf = 0;
@@ -43,20 +29,26 @@ export default function ReelIntro({ buttonVisible, exiting, onEnter }: Props) {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  // photos drift against the pointer
+  // live local time in Kuala Lumpur
+  useEffect(() => {
+    const fmt = () =>
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date());
+    setTime(fmt());
+    const id = setInterval(() => setTime(fmt()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  // footage drifts against the pointer
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
     const onMove = (e: PointerEvent) => {
-      el.style.setProperty('--mx', `${(e.clientX / window.innerWidth - 0.5) * -26}px`);
-      el.style.setProperty('--my', `${(e.clientY / window.innerHeight - 0.5) * -18}px`);
+      el.style.setProperty('--mx', `${(e.clientX / window.innerWidth - 0.5) * -30}px`);
+      el.style.setProperty('--my', `${(e.clientY / window.innerHeight - 0.5) * -20}px`);
     };
     window.addEventListener('pointermove', onMove);
     return () => window.removeEventListener('pointermove', onMove);
   }, []);
-
-  const layers = [index - 1, index].filter((n) => n >= 0);
-  const shotNo = (index % SHOTS.length) + 1;
 
   const line = (text: string, base: number) =>
     text.split('').map((c, i) => (
@@ -69,38 +61,14 @@ export default function ReelIntro({ buttonVisible, exiting, onEnter }: Props) {
 
   return (
     <div className={styles.reel} ref={stageRef}>
-      {layers.map((n) => {
-        const shot = SHOTS[n % SHOTS.length];
-        return (
-          <div key={n} className={styles.layer} style={{ zIndex: n + 1 }}>
-            {Array.from({ length: STRIPS }).map((_, i) => (
-              <div
-                key={i}
-                className={`${styles.strip} ${n === 0 ? styles.first : ''}`}
-                style={{ width: `${100 / STRIPS}%`, animationDelay: `${i * 70}ms` }}
-              >
-                <div
-                  className={styles.pic}
-                  style={{
-                    backgroundImage: `url(${shot.src})`,
-                    backgroundPosition: shot.pos,
-                    left: `${-i * 100}%`,
-                    width: `${STRIPS * 100}%`,
-                  }}
-                />
-              </div>
-            ))}
-          </div>
-        );
-      })}
-      <div key={index} className={styles.flash} />
+      <video className={styles.video} autoPlay muted loop playsInline poster="/images/kl-poster.jpg" preload="auto">
+        <source src="/videos/kl-reel.mp4" type="video/mp4" />
+      </video>
       <div className={styles.shade} />
 
       <div className={styles.topBar}>
-        <span>Wyvern Dodgeball Club</span>
-        <span>
-          {String(shotNo).padStart(2, '0')} / {String(SHOTS.length).padStart(2, '0')}
-        </span>
+        <span>Kuala Lumpur, Malaysia</span>
+        <span className={styles.clock}>{time} MYT</span>
       </div>
 
       <div className={styles.count} aria-hidden="true">

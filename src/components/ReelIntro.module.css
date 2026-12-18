@@ -1,15 +1,11 @@
 .reel { position: absolute; inset: 0; overflow: hidden; background: #07080d; --mx: 0px; --my: 0px; }
 
-.layer { position: absolute; inset: 0; display: flex; }
-.strip { position: relative; height: 100%; overflow: hidden; animation: sweep .75s cubic-bezier(.77, 0, .18, 1) both; }
-.strip.first { animation: none; }
-.pic {
-  position: absolute; top: 0; height: 100%; background-size: cover;
-  filter: contrast(1.1) brightness(1.3) saturate(1.1);
-  transform: translate3d(var(--mx), var(--my), 0) scale(1.06);
-  animation: drift 2.6s ease-out both;
+.video {
+  position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover;
+  filter: contrast(1.08) saturate(1.12) brightness(1.05);
+  transform: translate3d(var(--mx), var(--my), 0) scale(1.04);
+  animation: push 14s ease-out both;
 }
-.flash { position: absolute; inset: 0; z-index: 90; background: #fff; opacity: 0; pointer-events: none; animation: flash .35s ease-out; }
 .shade {
   position: absolute; inset: 0; z-index: 91; pointer-events: none;
   background: linear-gradient(0deg, rgba(7, 8, 13, .82) 0%, rgba(7, 8, 13, 0) 48%), linear-gradient(180deg, rgba(7, 8, 13, .5) 0%, transparent 18%);
@@ -49,9 +45,7 @@
 .enter svg { transition: transform .25s ease; }
 .enter:hover svg { transform: translateX(4px); }
 
-@keyframes sweep { from { transform: translateY(100%); } to { transform: translateY(0); } }
-@keyframes drift { from { transform: translate3d(var(--mx), var(--my), 0) scale(1.14); } to { transform: translate3d(var(--mx), var(--my), 0) scale(1.04); } }
-@keyframes flash { 0% { opacity: .55; } 100% { opacity: 0; } }
+@keyframes push { from { scale: 1; } to { scale: 1.08; } }
 @keyframes rise { to { transform: translateY(0); } }
 
 @media (max-width: 700px) {
@@ -60,4 +54,6 @@
   .cta { left: 20px; bottom: calc(7vh + 13vw + 20px); }
   .count { right: 20px; bottom: 20vh; }
 }
-@media (prefers-reduced-motion: reduce) { .strip, .pic, .flash, .letter { animation: none; } .letter { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .video, .letter { animation: none; } .letter { transform: none; } }
+
+.clock { font-variant-numeric: tabular-nums; }
