@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import styles from './ExperienceFan.module.css';
+import styles from './ExperienceLedger.module.css';
 
 const experiences = [
   {
@@ -77,70 +77,73 @@ const photos: Record<string, string> = {
 
 export default function Experience() {
   const [active, setActive] = useState(0);
-  const sectionRef = useRef<HTMLElement>(null);
-  const paused = useRef(false);
-  const visible = useRef(false);
-  const n = experiences.length;
+  const [near, setNear] = useState(false);
+  const listRef = useRef<HTMLOListElement>(null);
+  const floatRef = useRef<HTMLDivElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>();
   const year = (d: string) => (d.match(/\d{4}/g) || []).slice(-1)[0];
-  const cur = experiences[active];
 
-  // it deals through the cards by itself while on screen, and stops when you touch it
+  // the photo for the row under the cursor trails the pointer, a little behind it
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => { visible.current = e.isIntersecting; }, { threshold: 0.4 });
-    io.observe(el);
-    const t = setInterval(() => {
-      if (visible.current && !paused.current) setActive((a) => (a + 1) % n);
-    }, 4200);
-    return () => { io.disconnect(); clearInterval(t); };
-  }, [n]);
+    const el = floatRef.current;
+    const list = listRef.current;
+    if (!el || !list || !window.matchMedia('(pointer: fine)').matches) return;
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0, inside = false;
+    const loop = () => {
+      x += (tx - x) * 0.14; y += (ty - y) * 0.14;
+      el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${(tx - x) * 0.02}deg)`;
+      raf = inside || Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5 ? requestAnimationFrame(loop) : 0;
+    };
+    const move = (e: PointerEvent) => {
+      tx = e.clientX + 32; ty = e.clientY - 150;
+      if (!inside) { inside = true; x = tx; y = ty; setNear(true); }
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+    const leave = () => { inside = false; setNear(false); };
+    list.addEventListener('pointermove', move);
+    list.addEventListener('pointerleave', leave);
+    return () => { cancelAnimationFrame(raf); list.removeEventListener('pointermove', move); list.removeEventListener('pointerleave', leave); };
+  }, []);
+
+  const pick = (i: number) => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setActive(i), 70);
+  };
 
   return (
-    <section id="experience" ref={sectionRef} className={styles.experience}>
+    <section id="experience" className={styles.experience}>
       <div className={styles.wrap}>
         <h2 className={styles.title}>Experience & Work</h2>
 
-        <div className={styles.grid}>
-          <div className={styles.detail} aria-live="polite">
-            <span className={styles.when} key={`w${active}`}>{cur.date}</span>
-            <h3 className={styles.role} key={`r${active}`}>{cur.title}</h3>
-            <p className={styles.org} key={`o${active}`}>{cur.company} · {cur.team} · {cur.location}</p>
-            <p className={styles.desc} key={`d${active}`}>{cur.description}</p>
-          </div>
-
-          <div
-            className={styles.fan}
-            onPointerEnter={() => { paused.current = true; }}
-            onPointerLeave={() => { paused.current = false; }}
-          >
-            {experiences.map((exp, i) => {
-              const t = i - (n - 1) / 2;
-              const on = i === active;
-              return (
-                <button
-                  key={exp.id}
-                  className={`${styles.card} ${on ? styles.cardOn : ''}`}
-                  style={{
-                    ['--x' as string]: t,
-                    ['--r' as string]: t,
-                    zIndex: on ? 20 : 10 - Math.abs(Math.round(t)),
-                    backgroundImage: `url("${photos[exp.company]}")`,
-                  }}
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  onClick={() => setActive(i)}
-                  aria-pressed={on}
-                  aria-label={`${exp.title}, ${exp.company}, ${exp.date}`}
-                >
-                  <span className={styles.shade} />
-                  <span className={styles.cardYear}>{year(exp.date)}</span>
-                  <span className={styles.cardOrg}>{exp.company}</span>
+        <ol className={styles.list} ref={listRef}>
+          {experiences.map((exp, i) => {
+            const on = i === active;
+            return (
+              <li key={exp.id} className={`${styles.row} ${on ? styles.rowOn : ''}`} onMouseEnter={() => pick(i)}>
+                <button className={styles.head} onClick={() => setActive(i)} onFocus={() => setActive(i)} aria-expanded={on}>
+                  <span className={styles.company}>{exp.company}</span>
+                  <span className={styles.role}>{exp.title}</span>
+                  <span className={styles.tag}>{year(exp.date)}</span>
                 </button>
-              );
-            })}
-          </div>
-        </div>
+                <div className={styles.more}>
+                  <div className={styles.moreInner}>
+                    <div className={styles.thumb} style={{ backgroundImage: `url("${photos[exp.company]}")` }} role="img" aria-label={`${exp.company}`} />
+                    <div>
+                      <p className={styles.meta}>{exp.date} · {exp.team} · {exp.location}</p>
+                      <p className={styles.desc}>{exp.description}</p>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      <div ref={floatRef} className={`${styles.float} ${near ? styles.floatOn : ''}`} aria-hidden="true">
+        {experiences.map((exp, i) => (
+          <div key={exp.id} className={`${styles.floatImg} ${i === active ? styles.floatImgOn : ''}`} style={{ backgroundImage: `url("${photos[exp.company]}")` }} />
+        ))}
       </div>
     </section>
   );
