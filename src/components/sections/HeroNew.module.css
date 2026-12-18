@@ -1,0 +1,441 @@
+/* ===== HERO SECTION - DYMAS ALFIN STYLE ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 24px;
+  background: var(--bg-dark);
+  overflow: hidden;
+}
+
+/* Background Effects */
+.bgGradient {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 30% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(236, 72, 153, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.bgGrid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* Massive Outlined Name Text - Behind Portrait */
+.nameTextOverlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.outlineText {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(6rem, 15vw, 14rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.15);
+  -webkit-text-fill-color: transparent;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* 3-Column Grid Layout */
+.container {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 60px;
+  max-width: 1600px;
+  width: 100%;
+  align-items: center;
+}
+
+/* Left Column - Intro & CTA */
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: left;
+}
+
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.greetingLine {
+  width: 40px;
+  height: 1px;
+  background: var(--gradient-primary);
+}
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+
+.namePrimary {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  color: var(--text-light);
+  line-height: 1.1;
+}
+
+.nameSecondary {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+
+.roleContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.1rem;
+}
+
+.roleLabel {
+  color: var(--text-muted);
+}
+
+.roleWrapper {
+  position: relative;
+  height: 1.5em;
+  overflow: hidden;
+}
+
+.role {
+  display: block;
+  color: var(--primary-light);
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: all 0.4s ease;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.role.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.description {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 400px;
+}
+
+.ctaGroup {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.ctaPrimary {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 32px;
+  background: var(--gradient-primary);
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-md);
+}
+
+.ctaPrimary:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.ctaSecondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-3px);
+}
+
+/* Center Column - Portrait */
+.centerColumn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.portraitContainer {
+  position: relative;
+  width: 350px;
+  height: 450px;
+  opacity: 0;
+}
+
+.portraitFrame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 200px 200px 20px 20px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5);
+}
+
+.portrait {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.portraitGlow {
+  position: absolute;
+  inset: -20px;
+  background: var(--gradient-primary);
+  border-radius: 220px 220px 40px 40px;
+  filter: blur(60px);
+  opacity: 0.15;
+  z-index: -1;
+}
+
+/* Right Column - Social Links */
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.socialLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.socialLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.socialLink:hover {
+  background: var(--gradient-primary);
+  border-color: transparent;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.verticalLine {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, var(--primary-color), transparent);
+}
+
+/* Scroll Indicator */
+.scrollIndicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 3;
+}
+
+.scrollIndicator:hover {
+  color: var(--primary-light);
+}
+
+.scrollArrow {
+  animation: bounce 2s infinite;
+  font-size: 1rem;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(10px);
+  }
+  60% {
+    transform: translateY(5px);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .container {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .centerColumn {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .portraitContainer {
+    width: 280px;
+    height: 360px;
+  }
+
+  .rightColumn {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    grid-column: 1 / -1;
+  }
+
+  .socialLabel {
+    writing-mode: horizontal-tb;
+  }
+
+  .socialLinks {
+    flex-direction: row;
+  }
+
+  .verticalLine {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, var(--primary-color), transparent);
+  }
+
+  .outlineText {
+    font-size: clamp(4rem, 12vw, 8rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 100px 20px;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .leftColumn {
+    text-align: center;
+    align-items: center;
+  }
+
+  .greeting {
+    justify-content: center;
+  }
+
+  .description {
+    max-width: 100%;
+  }
+
+  .ctaGroup {
+    flex-direction: column;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .ctaPrimary,
+  .ctaSecondary {
+    justify-content: center;
+  }
+
+  .rightColumn {
+    justify-content: center;
+  }
+
+  .outlineText {
+    font-size: clamp(3rem, 15vw, 6rem);
+  }
+
+  .nameTextOverlay {
+    opacity: 0.3 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .portraitContainer {
+    width: 240px;
+    height: 300px;
+  }
+
+  .portraitFrame {
+    border-radius: 150px 150px 16px 16px;
+  }
+}

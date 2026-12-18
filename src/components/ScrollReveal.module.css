@@ -1,0 +1,65 @@
+.reveal {
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  will-change: opacity, transform;
+  contain: layout style;
+}
+
+.slideUp {
+  transform: translate3d(0, 30px, 0);
+}
+
+.slideDown {
+  transform: translate3d(0, -30px, 0);
+}
+
+.slideLeft {
+  transform: translate3d(30px, 0, 0);
+}
+
+.slideRight {
+  transform: translate3d(-30px, 0, 0);
+}
+
+.revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Stagger animation for lists */
+.staggerContainer > * {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.staggerContainer.revealed > *:nth-child(1) { transition-delay: 0ms; opacity: 1; transform: translate3d(0, 0, 0); }
+.staggerContainer.revealed > *:nth-child(2) { transition-delay: 80ms; opacity: 1; transform: translate3d(0, 0, 0); }
+.staggerContainer.revealed > *:nth-child(3) { transition-delay: 160ms; opacity: 1; transform: translate3d(0, 0, 0); }
+.staggerContainer.revealed > *:nth-child(4) { transition-delay: 240ms; opacity: 1; transform: translate3d(0, 0, 0); }
+.staggerContainer.revealed > *:nth-child(5) { transition-delay: 320ms; opacity: 1; transform: translate3d(0, 0, 0); }
+.staggerContainer.revealed > *:nth-child(6) { transition-delay: 400ms; opacity: 1; transform: translate3d(0, 0, 0); }
+.staggerContainer.revealed > *:nth-child(7) { transition-delay: 480ms; opacity: 1; transform: translate3d(0, 0, 0); }
+.staggerContainer.revealed > *:nth-child(8) { transition-delay: 560ms; opacity: 1; transform: translate3d(0, 0, 0); }
+
+/* Scale animation */
+.scaleReveal {
+  opacity: 0;
+  transform: scale3d(0.95, 0.95, 1);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.scaleReveal.revealed {
+  opacity: 1;
+  transform: scale3d(1, 1, 1);
+}
+
+/* Fade animation */
+.fadeReveal {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.fadeReveal.revealed {
+  opacity: 1;
+}

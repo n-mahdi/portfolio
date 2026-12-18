@@ -1,0 +1,446 @@
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--bg-dark);
+}
+
+/* ===== VIDEO BACKGROUND ===== */
+.videoBackground {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.backgroundVideo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Dark overlay for text readability */
+.videoOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 15, 0.65);
+  z-index: 1;
+}
+
+/* Gradient overlays for depth and text readability */
+.gradientOverlayLeft {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(10, 10, 15, 0.95) 0%,
+    rgba(10, 10, 15, 0.7) 40%,
+    transparent 70%
+  );
+  z-index: 2;
+}
+
+.gradientOverlayBottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 15, 0.9) 0%,
+    transparent 40%
+  );
+  z-index: 2;
+}
+
+
+
+/* ===== CONTENT ===== */
+.content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 120px 40px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 100vh;
+}
+
+/* ===== TEXT SECTION ===== */
+.textSection {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--primary-light);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+
+.greeting.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.greetingLine {
+  width: 60px;
+  height: 2px;
+  background: var(--gradient-primary);
+}
+
+.greetingLine:first-child {
+  background: linear-gradient(to left, var(--primary-color), transparent);
+}
+
+.greetingLine:last-child {
+  background: linear-gradient(to right, var(--primary-color), transparent);
+}
+
+.name {
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin-bottom: 24px;
+}
+
+.nameLine {
+  display: block;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.name.visible .nameLine:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.1s;
+}
+
+.name.visible .nameLine:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.accentDot {
+  color: var(--accent-color);
+}
+
+/* ===== ROLES / TYPEWRITER TEXT ===== */
+.roles {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+  font-size: 1.5rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease 0.3s;
+  min-height: 2.5rem;
+}
+
+.roles.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.roleLabel {
+  font-weight: 400;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.roleWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 220px;
+}
+
+.roleText {
+  font-weight: 700;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline;
+  white-space: nowrap;
+  position: relative;
+}
+
+/* Cursor Styles */
+.cursor {
+  color: var(--accent-color);
+  font-weight: 300;
+  font-size: 1.6rem;
+  line-height: 1;
+  margin-left: 2px;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+.cursorVisible {
+  opacity: 1;
+}
+
+.cursorDeleting {
+  color: #f43f5e;
+  animation: cursorShake 0.3s ease-in-out;
+}
+
+@keyframes cursorShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+/* Typing indicator - subtle glow effect */
+.roleWrapper::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  opacity: 0;
+  box-shadow: 0 0 10px var(--accent-color);
+  transition: opacity 0.3s ease;
+}
+
+.description {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+  max-width: 540px;
+  margin-bottom: 40px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease 0.4s;
+}
+
+.description.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 48px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease 0.5s;
+}
+
+.cta.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.socials {
+  display: flex;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease 0.6s;
+}
+
+.socials.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.socialLink {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-light);
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.socialLink:hover {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+}
+
+/* Mobile video adjustments */
+@media (max-width: 768px) {
+  .backgroundVideo {
+    object-position: center top;
+  }
+  
+  .gradientOverlayLeft {
+    background: linear-gradient(
+      to right,
+      rgba(10, 10, 15, 0.95) 0%,
+      rgba(10, 10, 15, 0.8) 50%,
+      rgba(10, 10, 15, 0.5) 100%
+    );
+  }
+}
+
+/* ===== SCROLL INDICATOR ===== */
+.scrollIndicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: all 0.6s ease 0.8s;
+}
+
+.scrollIndicator.visible {
+  opacity: 1;
+}
+
+.scrollButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.scrollButton:hover {
+  color: var(--text-light);
+}
+
+.scrollArrow {
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+/* ===== BACKGROUND TEXT ===== */
+.bgText {
+  position: absolute;
+  bottom: -5%;
+  right: -5%;
+  font-size: clamp(10rem, 25vw, 20rem);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .content {
+    padding: 100px 30px 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 100px 24px 80px;
+  }
+
+  .name {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+  }
+
+  .roles {
+    font-size: 1.2rem;
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .roleWrapper {
+    min-width: unset;
+    justify-content: center;
+  }
+
+  .cta {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .bgText {
+    display: none;
+  }
+  
+  .gradientOverlayLeft {
+    background: linear-gradient(
+      to right,
+      rgba(10, 10, 15, 0.98) 0%,
+      rgba(10, 10, 15, 0.85) 50%,
+      rgba(10, 10, 15, 0.6) 100%
+    );
+  }
+}
+
+@media (max-width: 480px) {
+  .content {
+    padding: 100px 20px 80px;
+  }
+
+  .socialLink {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+  
+  .greetingLine {
+    width: 30px;
+  }
+}

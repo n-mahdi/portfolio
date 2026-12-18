@@ -1,0 +1,240 @@
+/* ===== FOOTER ===== */
+.footer {
+  position: relative;
+  padding: 50px 0 30px;
+  background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-dark-secondary) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Glowing top line */
+.glowLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(99, 102, 241, 0.3) 20%, 
+    rgba(244, 63, 94, 0.3) 50%, 
+    rgba(99, 102, 241, 0.3) 80%, 
+    transparent 100%
+  );
+}
+
+/* Main Content */
+.mainContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+}
+
+.logoLetter {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: #fff;
+  text-shadow: 
+    2px 2px 0 rgba(99, 102, 241, 0.4),
+    3px 3px 0 rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  line-height: 1;
+}
+
+/* Each letter with slight rotation */
+.logoLetter:nth-child(1) { 
+  display: inline-block;
+  transform: rotate(-4deg);
+  margin-right: -2px;
+}
+.logoLetter:nth-child(2) { 
+  display: inline-block;
+  transform: rotate(2deg);
+  margin-right: -3px;
+  font-size: 1.55rem;
+}
+.logoLetter:nth-child(3) { 
+  display: inline-block;
+  transform: rotate(-3deg);
+}
+
+.logo:hover .logoLetter {
+  text-shadow: 
+    3px 3px 0 rgba(99, 102, 241, 0.5),
+    5px 5px 0 rgba(0, 0, 0, 0.4);
+}
+
+.logo:hover .logoLetter:nth-child(1) {
+  transform: rotate(-6deg) translateY(-1px);
+}
+.logo:hover .logoLetter:nth-child(2) {
+  transform: rotate(4deg) translateY(-1px);
+}
+.logo:hover .logoLetter:nth-child(3) {
+  transform: rotate(-5deg) translateY(-2px);
+}
+
+/* Messy dot - paint splatter style */
+.logoDot {
+  width: 8px;
+  height: 8px;
+  background: #f43f5e;
+  border-radius: 40% 60% 50% 50% / 60% 40% 60% 40%;
+  margin-left: 3px;
+  margin-bottom: 8px;
+  transform: rotate(25deg);
+  box-shadow: 
+    1px 1px 0 rgba(0, 0, 0, 0.3),
+    0 0 10px rgba(244, 63, 94, 0.4);
+  animation: splatterWobble 2s ease-in-out infinite;
+}
+
+@keyframes splatterWobble {
+  0%, 100% { 
+    border-radius: 40% 60% 50% 50% / 60% 40% 60% 40%;
+    transform: rotate(25deg) scale(1);
+  }
+  25% { 
+    border-radius: 50% 40% 60% 50% / 40% 60% 40% 60%;
+    transform: rotate(30deg) scale(1.05);
+  }
+  50% { 
+    border-radius: 60% 50% 40% 60% / 50% 40% 60% 40%;
+    transform: rotate(20deg) scale(0.95);
+  }
+  75% { 
+    border-radius: 45% 55% 55% 45% / 55% 45% 55% 45%;
+    transform: rotate(28deg) scale(1.02);
+  }
+}
+
+.tagline {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* Social Links */
+.socials {
+  display: flex;
+  gap: 12px;
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.socialLink:hover {
+  background: var(--gradient-primary);
+  border-color: transparent;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px -10px rgba(99, 102, 241, 0.4);
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+  margin-bottom: 24px;
+}
+
+/* Bottom Section */
+.bottomSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.copyright {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.madeWith {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer {
+    padding: 40px 0 24px;
+  }
+
+  .mainContent {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+  .socials {
+    gap: 16px;
+  }
+
+  .bottomSection {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .copyright {
+    order: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .logoLetter {
+    font-size: 1.5rem;
+  }
+  
+  .logoLetter:nth-child(2) {
+    font-size: 1.35rem;
+  }
+
+  .tagline {
+    font-size: 0.8rem;
+  }
+
+  .socialLink {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .copyright,
+  .madeWith {
+    font-size: 0.75rem;
+  }
+}

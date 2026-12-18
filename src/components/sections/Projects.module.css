@@ -1,0 +1,570 @@
+.projects {
+  position: relative;
+  padding: 8rem 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0a0a0f 0%, #0d0d14 50%, #12121a 100%);
+}
+
+/* Ambient background */
+.bgAmbient {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 60% 40% at 30% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 70% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 60%);
+}
+
+/* Dot pattern */
+.bgDots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: linear-gradient(180deg, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff 0%, #93c5fd 50%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 1rem 0 0.5rem;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.1rem;
+}
+
+/* Layout */
+.content {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Project selector */
+.selector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.projectBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.projectBtn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.projectBtn.active {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--project-color);
+  color: #fff;
+}
+
+.projectIcon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  font-size: 1.25rem;
+  transition: all 0.3s ease;
+}
+
+.projectBtn.active .projectIcon {
+  background: var(--project-color);
+  color: #fff !important;
+}
+
+.projectInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.projectName {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.projectCategory {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.projectIndicator {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 32px;
+  border-radius: 4px 0 0 4px;
+}
+
+/* Display area */
+.display {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.card {
+  position: relative;
+  padding: 2.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+.animateIn {
+  animation: fadeInUp 0.25s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.cardGlow {
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, var(--project-color) 0%, transparent 70%);
+  opacity: 0.05;
+  pointer-events: none;
+  contain: strict;
+}
+
+/* ===== WDC PRODUCT DESIGN CARD WITH BACKGROUND ===== */
+.wdcCard {
+  position: relative;
+  background: none;
+  overflow: hidden;
+}
+
+.wdcCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/projects/wdc-background.JPEG');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.6;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+  will-change: opacity;
+}
+
+.wdcCard:hover::before {
+  opacity: 0.75;
+}
+
+.wdcCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 10, 15, 0.65) 0%,
+    rgba(10, 10, 15, 0.4) 50%,
+    rgba(10, 10, 15, 0.65) 100%
+  );
+  z-index: 0;
+}
+
+.wdcCard .cardHeader,
+.wdcCard .description,
+.wdcCard .highlights,
+.wdcCard .techStack,
+.wdcCard .links {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== COMMUTESMART CARD WITH BACKGROUND ===== */
+.commuteSmartCard {
+  position: relative;
+  background: none;
+  overflow: hidden;
+}
+
+.commuteSmartCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/projects/CommuteSmart_Project.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.4;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+  will-change: opacity;
+}
+
+.commuteSmartCard:hover::before {
+  opacity: 0.55;
+}
+
+.commuteSmartCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 10, 15, 0.75) 0%,
+    rgba(10, 10, 15, 0.5) 50%,
+    rgba(10, 10, 15, 0.75) 100%
+  );
+  z-index: 0;
+}
+
+.commuteSmartCard .cardHeader,
+.commuteSmartCard .description,
+.commuteSmartCard .highlights,
+.commuteSmartCard .techStack,
+.commuteSmartCard .links {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== UTP REACH IMPACT ALLIANCE CARD WITH BACKGROUND ===== */
+.utpCard {
+  position: relative;
+  background: none;
+  overflow: hidden;
+}
+
+.utpCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/projects/spca-background.JPEG');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.4;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+  will-change: opacity;
+}
+
+.utpCard:hover::before {
+  opacity: 0.55;
+}
+
+.utpCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 10, 15, 0.75) 0%,
+    rgba(10, 10, 15, 0.5) 50%,
+    rgba(10, 10, 15, 0.75) 100%
+  );
+  z-index: 0;
+}
+
+.utpCard .cardHeader,
+.utpCard .description,
+.utpCard .highlights,
+.utpCard .techStack,
+.utpCard .links {
+  position: relative;
+  z-index: 1;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.cardIcon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid;
+  border-radius: 16px;
+  font-size: 1.5rem;
+}
+
+.cardTitle h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+}
+
+.description {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+/* Highlights */
+.highlights h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+.highlightGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.highlightItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  animation: scaleIn 0.3s ease forwards;
+  opacity: 0;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.highlightItem span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Tech stack */
+.techStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.techTag {
+  padding: 0.4rem 0.875rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Links */
+.links {
+  display: flex;
+  gap: 1rem;
+}
+
+.primaryLink {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  transition: all 0.2s ease;
+}
+
+.primaryLink:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -10px var(--project-color);
+}
+
+.secondaryLink {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.2s ease;
+}
+
+.secondaryLink:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Video section - Full width centered */
+.videoSection {
+  width: 100%;
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+}
+
+.videoSection h4 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.videoSection h4 svg {
+  color: #ef4444;
+}
+
+.videoWrapper {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  aspect-ratio: 16/9;
+}
+
+.videoWrapper video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+  
+  .selector {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  
+  .projectBtn {
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .projectIndicator {
+    display: none;
+  }
+  
+  .highlightGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .projects {
+    padding: 5rem 0;
+  }
+  
+  .card {
+    padding: 1.5rem;
+  }
+  
+  .links {
+    flex-direction: column;
+  }
+}
+
+/* Mobile Background Optimizations */
+@media (max-width: 768px) {
+  .bgAmbient {
+    opacity: 0.6;
+  }
+
+  .bgDots {
+    background-size: 20px 20px;
+  }
+
+  .wdcCard::before,
+  .utpCard::before,
+  .commuteSmartCard::before {
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 480px) {
+  .bgDots {
+    background-size: 15px 15px;
+  }
+}

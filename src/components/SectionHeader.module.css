@@ -1,0 +1,124 @@
+/* ===== SECTION HEADER - DYMAS ALFIN STYLE ===== */
+.header {
+  position: relative;
+  margin-bottom: 80px;
+  z-index: 1;
+}
+
+/* Alignment Variants */
+.header.center {
+  text-align: center;
+}
+
+.header.left {
+  text-align: left;
+}
+
+.header.right {
+  text-align: right;
+}
+
+/* Watermark Text */
+.watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(6rem, 15vw, 14rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+.header.left .watermark {
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.header.right .watermark {
+  left: auto;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+/* Content */
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary-light);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 16px;
+}
+
+.label::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gradient-primary);
+}
+
+.header.center .label {
+  justify-content: center;
+}
+
+.header.center .label::before,
+.header.center .label::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gradient-primary);
+}
+
+.title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-light);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.slash {
+  color: var(--primary-light);
+  margin-right: 12px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header {
+    margin-bottom: 60px;
+  }
+
+  .watermark {
+    font-size: clamp(4rem, 12vw, 8rem);
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 480px) {
+  .watermark {
+    font-size: clamp(3rem, 10vw, 5rem);
+  }
+
+  .label::before,
+  .header.center .label::before,
+  .header.center .label::after {
+    width: 24px;
+  }
+}

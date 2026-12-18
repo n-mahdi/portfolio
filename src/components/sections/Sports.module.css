@@ -1,0 +1,458 @@
+.sports {
+  position: relative;
+  padding: 8rem 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0d0d14 0%, #12121a 50%, #0a0a0f 100%);
+}
+
+/* Ambient glow */
+.bgGlow {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 50% 30% at 70% 30%, rgba(16, 185, 129, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 30% 70%, rgba(245, 158, 11, 0.08) 0%, transparent 60%);
+}
+
+/* Diagonal lines */
+.bgLines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 100px,
+    rgba(255, 255, 255, 0.02) 100px,
+    rgba(255, 255, 255, 0.02) 101px
+  );
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff 0%, #6ee7b7 50%, #34d399 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 1rem 0 0.5rem;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.1rem;
+}
+
+/* Layout */
+.content {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Sport selector */
+.selector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sportBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.sportBtn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.sportBtn.active {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #fff;
+}
+
+.sportIcon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.3s ease;
+}
+
+.sportBtn.active .sportIcon {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+}
+
+.sportInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sportName {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.sportYears {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.sportBtn.active .sportYears {
+  color: rgba(52, 211, 153, 0.8);
+}
+
+.sportIndicator {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 32px;
+  background: linear-gradient(180deg, #34d399, #10b981);
+  border-radius: 4px 0 0 4px;
+}
+
+/* Display card */
+.display {
+  position: relative;
+}
+
+.card {
+  padding: 2.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Card with background image */
+.card.hasBgImage {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 500px;
+}
+
+.card.hasBgImage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(13, 13, 20, 0.85) 0%,
+    rgba(13, 13, 20, 0.60) 40%,
+    rgba(13, 13, 20, 0.70) 100%
+  );
+  z-index: 0;
+}
+
+.card.hasBgImage > * {
+  position: relative;
+  z-index: 1;
+}
+
+.animateIn {
+  animation: slideIn 0.3s ease forwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.cardIcon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(52, 211, 153, 0.1));
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 16px;
+  font-size: 1.5rem;
+  color: #34d399;
+}
+
+.cardTitle h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.25rem;
+}
+
+.cardTitle span {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.description {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Stats */
+.stats {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.statValue {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #34d399, #10b981);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.statLabel {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Achievements */
+.achievements h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 1rem;
+}
+
+.achievements h4 svg {
+  color: #fbbf24;
+}
+
+.achievements ul {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.achievements li,
+.animateItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.2s ease;
+  animation: fadeInLeft 0.3s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.achievements li:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateX(4px);
+}
+
+.achievementDot {
+  width: 6px;
+  height: 6px;
+  background: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+  
+  .selector {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  
+  .sportBtn {
+    flex: 1;
+    min-width: 140px;
+  }
+  
+  .sportIndicator {
+    display: none;
+  }
+  
+  .stats {
+    justify-content: center;
+  }
+}
+
+/* Other Sports Section */
+.otherSportsSection {
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.otherSportsTitle {
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.otherSportsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.otherSportItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  will-change: transform;
+}
+
+.otherSportItem:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translate3d(0, -2px, 0);
+}
+
+.otherSportIcon {
+  font-size: 1.25rem;
+  color: #34d399;
+}
+
+.otherSportName {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 600px) {
+  .sports {
+    padding: 5rem 0;
+  }
+  
+  .card {
+    padding: 1.5rem;
+  }
+  
+  .achievements li {
+    font-size: 0.9rem;
+  }
+  
+  .otherSportsGrid {
+    gap: 0.75rem;
+  }
+  
+  .otherSportItem {
+    padding: 0.75rem 1rem;
+  }
+  
+  .otherSportName {
+    font-size: 0.875rem;
+  }
+}
+
+/* Mobile Background Optimizations */
+@media (max-width: 768px) {
+  .bgGlow {
+    opacity: 0.5;
+  }
+
+  .bgLines {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 60px,
+      rgba(255, 255, 255, 0.015) 60px,
+      rgba(255, 255, 255, 0.015) 61px
+    );
+  }
+}
+
+@media (max-width: 480px) {
+  .bgGlow {
+    background: 
+      radial-gradient(ellipse 40% 25% at 70% 30%, rgba(16, 185, 129, 0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 30% at 30% 70%, rgba(245, 158, 11, 0.1) 0%, transparent 60%);
+  }
+
+  .bgLines {
+    display: none;
+  }
+}
