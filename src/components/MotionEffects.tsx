@@ -68,7 +68,7 @@ export default function MotionEffects({ ready }: { ready: boolean }) {
           v: target,
           duration: 1.6,
           ease: 'power2.out',
-          scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+          scrollTrigger: { trigger: el, start: 'top bottom', once: true },
           onUpdate: () => {
             el.textContent = `${m[1]}${Math.round(counter.v)}${m[3]}`;
           },
@@ -113,6 +113,66 @@ export default function MotionEffects({ ready }: { ready: boolean }) {
         window.removeEventListener('mousemove', move);
         glow.remove();
       });
+    }
+
+    // 5. Scroll progress bar along the top edge
+    const bar = document.createElement('div');
+    bar.setAttribute('aria-hidden', 'true');
+    Object.assign(bar.style, {
+      position: 'fixed', left: '0', top: '0', height: '3px', width: '100%',
+      transformOrigin: '0 50%', transform: 'scaleX(0)', zIndex: '9998', pointerEvents: 'none',
+      background: 'linear-gradient(90deg, #6366f1, #f43f5e)',
+    } as Partial<CSSStyleDeclaration>);
+    document.body.appendChild(bar);
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    cleanups.push(() => {
+      window.removeEventListener('scroll', onScroll);
+      bar.remove();
+    });
+
+    // 6. Hero portrait: slow settle on load, follows the pointer a little, drifts on scroll
+    const portrait = document.querySelector<HTMLElement>('[class*="HeroFusion_portrait"]');
+    if (portrait) {
+      portrait.style.transformOrigin = '100% 40%';
+      portrait.style.willChange = 'transform';
+      gsap.fromTo(portrait, { scale: 1.14 }, { scale: 1.06, duration: 2.6, ease: 'power3.out' });
+      if (fine) {
+        const px = gsap.quickTo(portrait, 'x', { duration: 1.2, ease: 'power3' });
+        const py = gsap.quickTo(portrait, 'y', { duration: 1.2, ease: 'power3' });
+        const follow = (e: MouseEvent) => {
+          px(-(e.clientX / window.innerWidth - 0.5) * 22);
+          py(-(e.clientY / window.innerHeight - 0.5) * 14);
+        };
+        window.addEventListener('mousemove', follow);
+        cleanups.push(() => window.removeEventListener('mousemove', follow));
+      }
+    }
+
+    // 7. Magnetic hero buttons (desktop only)
+    if (fine) {
+      document
+        .querySelectorAll<HTMLElement>('[class*="HeroFusion_ctaPrimary"], [class*="HeroFusion_ctaSecondary"]')
+        .forEach((btn) => {
+          const mx = gsap.quickTo(btn, 'x', { duration: 0.5, ease: 'power3' });
+          const my = gsap.quickTo(btn, 'y', { duration: 0.5, ease: 'power3' });
+          const move = (e: MouseEvent) => {
+            const r = btn.getBoundingClientRect();
+            mx((e.clientX - (r.left + r.width / 2)) * 0.25);
+            my((e.clientY - (r.top + r.height / 2)) * 0.35);
+          };
+          const leave = () => { mx(0); my(0); };
+          btn.addEventListener('mousemove', move);
+          btn.addEventListener('mouseleave', leave);
+          cleanups.push(() => {
+            btn.removeEventListener('mousemove', move);
+            btn.removeEventListener('mouseleave', leave);
+          });
+        });
     }
 
     const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 300);
