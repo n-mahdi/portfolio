@@ -63,36 +63,45 @@ export default function MotionEffects({ ready }: { ready: boolean }) {
         const target = parseInt(m[2], 10);
         if (target >= 1000 || target === 0) return;
         const counter = { v: 0 };
-        el.textContent = `${m[1]}0${m[3]}`;
-        gsap.to(counter, {
-          v: target,
-          duration: 1.6,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: el, start: 'top bottom', once: true },
-          onUpdate: () => {
-            el.textContent = `${m[1]}${Math.round(counter.v)}${m[3]}`;
-          },
-          onComplete: () => {
-            el.textContent = original;
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top bottom',
+          once: true,
+          onEnter: () => {
+            el.textContent = `${m[1]}0${m[3]}`;
+            gsap.to(counter, {
+              v: target,
+              duration: 1.6,
+              ease: 'power2.out',
+              onUpdate: () => {
+                el.textContent = `${m[1]}${Math.round(counter.v)}${m[3]}`;
+              },
+              onComplete: () => {
+                el.textContent = original;
+              },
+            });
           },
         });
       });
       // 3b. Photography: each photo is unveiled like a curtain as it enters view
       const shots = gsap.utils.toArray<HTMLElement>('[class*="Photography_card__"]');
       if (shots.length) {
-        gsap.set(shots, { clipPath: 'inset(0 0 100% 0)', y: 40 });
         ScrollTrigger.batch(shots, {
           start: 'top 90%',
           once: true,
           onEnter: (batch) =>
-            gsap.to(batch, {
-              clipPath: 'inset(0 0 0% 0)',
-              y: 0,
-              duration: 1.1,
-              ease: 'power3.out',
-              stagger: 0.12,
-              onComplete: () => { gsap.set(batch, { clearProps: 'clipPath,transform' }); },
-            }),
+            gsap.fromTo(
+              batch,
+              { clipPath: 'inset(0 0 100% 0)', y: 40 },
+              {
+                clipPath: 'inset(0 0 0% 0)',
+                y: 0,
+                duration: 1.1,
+                ease: 'power3.out',
+                stagger: 0.12,
+                onComplete: () => { gsap.set(batch, { clearProps: 'clipPath,transform' }); },
+              }
+            ),
         });
       }
 
