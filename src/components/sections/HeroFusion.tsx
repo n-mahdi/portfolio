@@ -191,7 +191,7 @@ export default function HeroFusion({ ready = true }: { ready?: boolean }) {
 
           {/* Description */}
           <p className={`${styles.description} ${styles.animateItem}`}>
-            {site.tagline} Former Business Analyst &amp; Product Engineer intern at{' '}
+            {site.tagline} Former Product Management intern at{' '}
             <strong>YTL Communications</strong>.
           </p>
 

@@ -8,12 +8,12 @@ import styles from './Experience.module.css';
 const experiences = [
   {
     id: 1,
-    date: 'Jan - Sep 2026',
-    title: 'Intern / Business Analyst / Product Engineer',
+    date: 'Feb - Sep 2026',
+    title: 'Product Management Intern',
     company: 'YTL Communications',
     team: 'Digital Product Team',
     location: 'Malaysia',
-    description: 'Worked with the Digital Product Team on digital transformation and product development, alongside people from different teams. Used Android Studio and Google Analytics to capture and analyse how people use our digital products.',
+    description: 'Worked with the Digital Product Team on digital transformation and product development, alongside people from different teams. Supported AI product work, including moving the Yes AI customer support chatbot to a new platform. Used Android Studio and Google Analytics to capture and analyse how people use our digital products.',
     type: 'Past',
   },
   {
@@ -48,7 +48,7 @@ const experiences = [
   },
   {
     id: 5,
-    date: '2020',
+    date: '2021',
     title: 'Floor Manager',
     company: 'Nexus Bangsar South',
     team: 'Events & Operations',
@@ -59,7 +59,7 @@ const experiences = [
   {
     id: 6,
     date: '2019',
-    title: 'Shop Manager',
+    title: 'Assistant Shop Manager',
     company: 'Hot & Rolls',
     team: 'F&B Operations',
     location: 'Malaysia',

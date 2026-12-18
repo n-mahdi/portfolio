@@ -8,7 +8,7 @@
 export const site = {
   name: 'Nur Al Mahdi',
   shortName: 'NAM',
-  headline: 'Business Analyst & Product Engineer',
+  headline: 'Product & Business Analyst',
   tagline:
     'Final-year Computer Engineering student majoring in Advanced Next Generation Communications, with a product mindset and an athlete’s discipline.',
   // Optional availability badge on the hero. Leave '' to hide it.
@@ -19,7 +19,7 @@ export const site = {
   whatsappHref: 'https://wa.me/601130652335',
   // Optional: a form service URL (e.g. Formspree). When set, the contact form sends
   // straight to your inbox from the site. When empty it falls back to opening the visitor's email app.
-  formEndpoint: '',
+  formEndpoint: 'https://formspree.io/f/mbgyazdp',
   location: 'Kuala Lumpur, Malaysia',
   resume: '/Nur_Al_Mahdi_Resume.pdf',
   resumeDownloadName: 'Nur_Al_Mahdi_Resume.pdf',

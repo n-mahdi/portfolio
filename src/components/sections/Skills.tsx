@@ -47,7 +47,7 @@ const skillsData: Record<string, { name: string; level: string; icon?: React.Rea
   languages: [
     { name: 'English', level: 'Fluent' },
     { name: 'Malay', level: 'Fluent' },
-    { name: 'Bangla', level: 'Conversational' },
+    { name: 'Bangla', level: 'Native' },
     { name: 'Hindi', level: 'Conversational' },
     { name: 'French', level: 'Basic' },
   ],
