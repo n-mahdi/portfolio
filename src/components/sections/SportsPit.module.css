@@ -1,0 +1,38 @@
+.sports { position: relative; padding: 96px 0 80px; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+.head { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end; margin-bottom: 28px; }
+.title { margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.4rem, 5vw, 4.4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: #fff; }
+.sub { margin: 0 0 12px; color: #f5c542; font-size: 1.05rem; }
+.desc { margin: 0; max-width: 36em; color: rgba(255,255,255,.82); font-size: 1.05rem; line-height: 1.6; }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: .95rem; color: rgba(255,255,255,.8); }
+.legend li { display: flex; align-items: center; gap: 10px; }
+.legend i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.legend b { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; min-width: 1.2em; text-align: right; color: #fff; }
+
+.pit {
+  position: relative; height: clamp(300px, 46vh, 420px); border-radius: 22px; overflow: hidden;
+  background: linear-gradient(180deg, #0a0c13 0%, #10131d 70%, #181c2b 100%); border: 1px solid rgba(255,255,255,.12);
+}
+.pit::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(245,197,66,.25); pointer-events: none; }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: default; }
+.hint { position: absolute; left: 20px; top: 16px; margin: 0; color: rgba(255,255,255,.5); font-size: .88rem; pointer-events: none; }
+.tip {
+  position: absolute; left: 0; top: 0; z-index: 3; display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 10px;
+  background: rgba(8,10,16,.92); border: 1px solid rgba(255,255,255,.2); font-size: .85rem; color: rgba(255,255,255,.85);
+  white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s ease;
+}
+.tipPlace { font-weight: 600; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; padding: 0; list-style: none; }
+
+.also { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 22px; }
+.alsoLabel { font-size: .85rem; color: rgba(255,255,255,.5); }
+.also ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.also li { padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.7); font-size: .82rem; }
+
+@media (max-width: 800px) {
+  .wrap { padding: 0 20px; }
+  .head { grid-template-columns: 1fr; }
+  .legend { grid-template-columns: 1fr 1fr; }
+  .pit { height: 380px; }
+}
+@media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
