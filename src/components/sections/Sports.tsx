@@ -26,7 +26,7 @@ const dodgeball = {
   club: 'Wyvern Dodgeball Club',
   description:
     'Center Cannon for Wyvern Dodgeball Club, representing Perak state and competing in national tournaments and university championships.',
-  bgImage: '/images/dodgeball.JPEG',
+  bgImage: '/images/sports/match-aerial.jpg',
   honours: [
     {
       heading: 'UTP Super Sport',

@@ -159,7 +159,7 @@
 /* Card with background image */
 .card.hasBgImage {
   background-size: cover;
-  background-position: center;
+  background-position: 70% center;
   background-repeat: no-repeat;
   min-height: 500px;
 }
@@ -169,10 +169,10 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    135deg,
-    rgba(13, 13, 20, 0.85) 0%,
-    rgba(13, 13, 20, 0.60) 40%,
-    rgba(13, 13, 20, 0.70) 100%
+    90deg,
+    rgba(13, 13, 20, 0.92) 0%,
+    rgba(13, 13, 20, 0.74) 55%,
+    rgba(13, 13, 20, 0.12) 100%
   );
   z-index: 0;
 }
