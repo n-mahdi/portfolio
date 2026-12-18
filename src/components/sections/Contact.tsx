@@ -91,7 +91,7 @@ export default function Contact() {
           </ScrollReveal>
           <ScrollReveal direction="up" delay={200}>
             <p className={styles.subtitle}>
-              Have a project in mind? Let&apos;s create something amazing together.
+              Got a project, a role or just a question? Send me a message.
             </p>
           </ScrollReveal>
         </div>
@@ -103,8 +103,8 @@ export default function Contact() {
             <div className={styles.infoCard}>
               <h3 className={styles.infoTitle}>Get in Touch</h3>
               <p className={styles.infoText}>
-                I&apos;m always open to discussing new projects, creative ideas,
-                or opportunities to be part of your vision.
+                The quickest way to reach me is email or phone. Or use the form and it
+                will open a pre-filled email to me.
               </p>
 
               <div className={styles.contactList}>
@@ -164,7 +164,7 @@ export default function Contact() {
                   <input
                     id="name"
                     type="text"
-                    placeholder="John Doe"
+                    placeholder="Your name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   />
@@ -174,7 +174,7 @@ export default function Contact() {
                   <input
                     id="email"
                     type="email"
-                    placeholder="john@example.com"
+                    placeholder="you@example.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   />
@@ -186,7 +186,7 @@ export default function Contact() {
                 <input
                   id="subject"
                   type="text"
-                  placeholder="Project Inquiry"
+                  placeholder="Hello Nur"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                 />
@@ -196,7 +196,7 @@ export default function Contact() {
                 <label htmlFor="message">Your Message</label>
                 <textarea
                   id="message"
-                  placeholder="Tell me about your project..."
+                  placeholder="What would you like to talk about?"
                   rows={5}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
