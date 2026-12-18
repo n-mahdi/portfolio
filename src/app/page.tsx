@@ -39,20 +39,20 @@ export default function Home() {
         <Experience />
         <Projects />
         <PhotoBreak
-          image="/images/signal-tower.jpg"
-          alt="A radio tower under a night sky full of stars"
+          image="/images/signal-tower-dusk.jpg"
+          alt="A communications tower silhouetted against a teal and orange sunset sky"
           kicker="Why communications"
           quote="I picked my degree because of quantum computing, and I'm still curious about it."
-          focus="50% 60%"
+          focus="50% 75%"
         />
         <Skills />
         <PhotoBreak
-          image="/images/sports/match-ball.jpg"
-          alt="Me holding a blue dodgeball during a match"
+          image="/images/sports/match-stance.jpg"
+          alt="Me in a ready stance during a match"
           kicker="On the court"
           quote="You will get hit. Forget it fast, learn from it, and play the next point."
           side="left"
-          focus="26% 40%"
+          focus="36% 40%"
         />
         <Sports />
         <Photography />
