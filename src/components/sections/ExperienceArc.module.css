@@ -1,5 +1,5 @@
-.experience { position: relative; height: calc(100vh + 5 * 55vh); text-align: center; }
-.pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: 24px; }
+.experience { position: relative; z-index: 6; background: #07080d; height: calc(100vh + 5 * 55vh); text-align: center; }
+.pin { background: #07080d; position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: 24px; }
 .title {
   margin: 0; padding: 0 clamp(20px, 4vw, 64px); text-align: left;
   font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.2rem, 4.4vw, 4rem); font-weight: 700; letter-spacing: -0.03em; color: #fff;
