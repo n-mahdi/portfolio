@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, FormEvent, useEffect, useRef } from 'react';
-import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin, FaGithub, FaInstagram, FaPaperPlane, FaArrowRight } from 'react-icons/fa';
+import { FaWhatsapp, FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin, FaGithub, FaInstagram, FaPaperPlane, FaArrowRight } from 'react-icons/fa';
 import ScrollReveal from '@/components/ScrollReveal';
 import { site, activeSocials } from '@/data/site';
 import styles from './Contact.module.css';
@@ -34,7 +34,7 @@ export default function Contact() {
     return () => observer.disconnect();
   }, []);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
     if (!formData.name || !formData.email || !formData.subject || !formData.message) {
@@ -48,7 +48,23 @@ export default function Contact() {
       return;
     }
 
-    // Create mailto link with form data
+    if (site.formEndpoint) {
+      try {
+        const res = await fetch(site.formEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(formData),
+        });
+        if (!res.ok) throw new Error('failed');
+        showNotification('Message sent. Thank you, I will reply soon.', 'success');
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      } catch {
+        showNotification('Could not send. Please email me directly.', 'error');
+      }
+      return;
+    }
+
+    // Fallback: open the visitor's email app with a pre-filled message
     const subject = encodeURIComponent(`Portfolio Contact: ${formData.subject}`);
     const body = encodeURIComponent(
       `Name: ${formData.name}\n` +
@@ -103,9 +119,17 @@ export default function Contact() {
             <div className={styles.infoCard}>
               <h3 className={styles.infoTitle}>Get in Touch</h3>
               <p className={styles.infoText}>
-                The quickest way to reach me is email or phone. Or use the form and it
-                will open a pre-filled email to me.
+                Easiest is a WhatsApp or an email. You can also use the form on the right.
               </p>
+
+              <div className={styles.quickActions}>
+                <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className={styles.quickBtn}>
+                  <FaWhatsapp /> WhatsApp me
+                </a>
+                <a href={`mailto:${site.email}`} className={styles.quickBtn}>
+                  <FaEnvelope /> Email me
+                </a>
+              </div>
 
               <div className={styles.contactList}>
                 <a href={`mailto:${site.email}`} className={styles.contactItem}>

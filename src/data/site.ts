@@ -16,6 +16,10 @@ export const site = {
   email: 'nuralmahdi2@gmail.com',
   phone: '+60 11-3065 2335',
   phoneHref: 'tel:+601130652335',
+  whatsappHref: 'https://wa.me/601130652335',
+  // Optional: a form service URL (e.g. Formspree). When set, the contact form sends
+  // straight to your inbox from the site. When empty it falls back to opening the visitor's email app.
+  formEndpoint: '',
   location: 'Kuala Lumpur, Malaysia',
   resume: '/Nur_Al_Mahdi_Resume.pdf',
   resumeDownloadName: 'Nur_Al_Mahdi_Resume.pdf',
