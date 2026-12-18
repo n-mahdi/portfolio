@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import DodgeGame from './DodgeGame';
+import ReelIntro from './ReelIntro';
 import styles from './Preloader.module.css';
 
 // Scramble text hook
@@ -115,64 +115,7 @@ export default function Preloader({ onLoadComplete }: PreloaderProps) {
 
   return (
     <div className={`${styles.preloader} ${isAnimating ? styles.exit : ''}`}>
-      {/* Intro is a small dodgeball game */}
-      <DodgeGame className={styles.videoBackground} />
-
-      {/* Dark Overlay for text readability */}
-      <div className={styles.videoOverlay} />
-
-      {/* Main Content */}
-      <div className={styles.content}>
-        {/* Logo Container */}
-        <div className={styles.logoWrapper}>
-          <div className={styles.logoContainer}>
-            <span className={styles.logoInitials}>N</span>
-            <span className={styles.logoInitials}>A</span>
-            <span className={styles.logoInitials}>M</span>
-            <span className={styles.logoDot} />
-          </div>
-        </div>
-
-        {/* Scramble Text Display */}
-        <div className={styles.textContainer}>
-          <h1 className={styles.nameText}>{nameText}</h1>
-        </div>
-
-        {/* Enter Button */}
-        <div className={`${styles.enterButtonWrapper} ${isButtonVisible ? styles.visible : ''}`}>
-          <button 
-            className={`${styles.enterButton} ${isHovering ? styles.hovering : ''}`}
-            onClick={handleEnter}
-            onMouseEnter={() => setIsHovering(true)}
-            onMouseLeave={() => setIsHovering(false)}
-          >
-            <span className={styles.enterButtonText}>ENTER MY WORLD</span>
-            <span className={styles.enterButtonLine} />
-            <div className={styles.enterButtonGlow} />
-          </button>
-          
-          {/* Decorative lines around button */}
-          <div className={styles.buttonDecoration}>
-            <span className={styles.decoLine1} />
-            <span className={styles.decoLine2} />
-            <span className={styles.decoLine3} />
-            <span className={styles.decoLine4} />
-          </div>
-        </div>
-
-        {/* Hint Text */}
-        <p className={`${styles.hintText} ${isButtonVisible ? styles.visible : ''}`}>
-          Click to explore
-        </p>
-      </div>
-
-      {/* Corner Decorations */}
-      <div className={styles.corners}>
-        <div className={`${styles.corner} ${styles.cornerTL}`} />
-        <div className={`${styles.corner} ${styles.cornerTR}`} />
-        <div className={`${styles.corner} ${styles.cornerBL}`} />
-        <div className={`${styles.corner} ${styles.cornerBR}`} />
-      </div>
+      <ReelIntro buttonVisible={isButtonVisible} exiting={isAnimating} onEnter={handleEnter} />
 
       {/* Smooth Fade Exit Overlay */}
       <div className={styles.exitOverlay} />
