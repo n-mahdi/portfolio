@@ -116,9 +116,15 @@ export default function Sports() {
         <div className={styles.content}>
           <div className={styles.display}>
             <div
-              className={`${styles.card} ${styles.animateIn} ${styles.hasBgImage}`}
-              style={{ backgroundImage: `url(${current.bgImage})` }}
+              className={`${styles.card} ${styles.animateIn}`}
             >
+              {/* Match photo as a banner, shown whole instead of dimmed behind the text */}
+              <div
+                className={styles.banner}
+                role="img"
+                aria-label="A dodgeball match from above, me on the right"
+                style={{ backgroundImage: `url(${current.bgImage})` }}
+              />
               {/* Card header */}
               <div className={styles.cardHeader}>
                 <div className={styles.cardIcon}>

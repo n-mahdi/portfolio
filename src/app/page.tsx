@@ -47,12 +47,12 @@ export default function Home() {
         />
         <Skills />
         <PhotoBreak
-          image="/images/dodgeball.JPEG"
-          alt="A friend holding a ball in each hand at NDC 2023, photo taken by me"
+          image="/images/sports/match-ball.jpg"
+          alt="Me holding a blue dodgeball during a match"
           kicker="On the court"
           quote="You will get hit. Forget it fast, learn from it, and play the next point."
           side="left"
-          focus="8% 30%"
+          focus="26% 40%"
         />
         <Sports />
         <Photography />

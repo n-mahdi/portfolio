@@ -159,7 +159,7 @@
 /* Card with background image */
 .card.hasBgImage {
   background-size: cover;
-  background-position: 70% center;
+  background-position: 10% center;
   background-repeat: no-repeat;
   min-height: 500px;
 }
@@ -169,10 +169,10 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    90deg,
-    rgba(13, 13, 20, 0.92) 0%,
-    rgba(13, 13, 20, 0.74) 55%,
-    rgba(13, 13, 20, 0.12) 100%
+    180deg,
+    rgba(13, 13, 20, 0.86) 0%,
+    rgba(13, 13, 20, 0.72) 35%,
+    rgba(13, 13, 20, 0.9) 100%
   );
   z-index: 0;
 }
@@ -537,4 +537,18 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .tickerTrack { animation: none; }
+}
+
+
+/* Match photo banner at the top of the career card */
+.banner {
+  height: 340px;
+  margin: -2.5rem -2.5rem 28px;
+  background-size: cover;
+  background-position: center 10%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+@media (max-width: 640px) {
+  .banner { height: 220px; margin: -1.5rem -1.5rem 20px; }
 }
