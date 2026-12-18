@@ -675,3 +675,6 @@ html {
 #contact::before { background-image: url('/images/kl-night.jpg'); background-position: center 70%; opacity: 0.28; }
 #experience::before { background-image: url('/images/journey-bg.jpg'); opacity: 0.16; }
 
+
+/* tighter vertical rhythm so the page doesn't drag */
+#about, #sports, #photography, #blog, #contact { padding-top: 88px !important; padding-bottom: 88px !important; }

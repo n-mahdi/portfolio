@@ -64,3 +64,5 @@
   .quote { max-width: 22ch; }
   .frame::after, .photoLeft .frame::after { background: linear-gradient(to bottom, #08080d 0%, transparent 30%); }
 }
+
+.break { min-height: 58vh; }

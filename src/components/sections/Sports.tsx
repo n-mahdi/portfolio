@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { LuVolleyball as FaFutbol, LuVolleyball as FaTableTennis, LuVolleyball as FaVolleyballBall, LuVolleyball as FaRunning, LuMedal as FaMedal, LuVolleyball as FaGolfBall, LuVolleyball as FaBowlingBall, LuVolleyball as FaBasketballBall, LuTrophy as FaTrophy, LuVolleyball as GiCricketBat, LuVolleyball as GiTennisBall } from 'react-icons/lu';
 import ScrollReveal from '@/components/ScrollReveal';
 import styles from './Sports.module.css';
@@ -83,6 +84,7 @@ const ticker = dodgeball.honours.flatMap((g) =>
 
 export default function Sports() {
   const current = dodgeball;
+  const [allHonours, setAllHonours] = useState(false);
 
   return (
     <section id="sports" className={styles.sports}>
@@ -153,7 +155,7 @@ export default function Sports() {
                   <FaMedal /> Honours
                 </h4>
                 <div className={styles.honoursGrid}>
-                  {current.honours.map((group) => (
+                  {current.honours.filter((g, i) => allHonours || i === 0).map((group) => (
                     <div
                       key={group.heading}
                       className={`${styles.honourGroup} ${group.highlight ? styles.honourFeatured : ''} ${group.heading === 'Open Tournaments' ? styles.honourTall : ''}`}
@@ -172,6 +174,9 @@ export default function Sports() {
                     </div>
                   ))}
                 </div>
+                <button type="button" className={styles.honoursToggle} onClick={() => setAllHonours((v) => !v)}>
+                  {allHonours ? 'Show fewer results' : 'See every result'}
+                </button>
               </div>
             </div>
           </div>

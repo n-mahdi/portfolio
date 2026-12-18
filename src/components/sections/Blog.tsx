@@ -187,6 +187,7 @@ const blogPosts = [
 
 export default function Blog() {
   const [activeCategory, setActiveCategory] = useState('all');
+  const [showAll, setShowAll] = useState(false);
   const [selectedPost, setSelectedPost] = useState<typeof blogPosts[0] | null>(null);
   const [isMounted, setIsMounted] = useState(false);
   const [viewTransitioning, setViewTransitioning] = useState(false);
@@ -330,7 +331,7 @@ export default function Blog() {
               {/* Blog Grid */}
               {regularPosts.length > 0 ? (
                 <div className={styles.blogGrid}>
-                  {regularPosts.map((post) => (
+                  {(showAll ? regularPosts : regularPosts.slice(0, 3)).map((post) => (
                     <article 
                       key={post.id}
                       className={styles.blogCard}
@@ -355,6 +356,11 @@ export default function Blog() {
                 <div className={styles.emptyState}>
                   <p>No articles found in this category.</p>
                 </div>
+              )}
+              {regularPosts.length > 3 && (
+                <button className={styles.moreBtn} onClick={() => setShowAll((v) => !v)}>
+                  {showAll ? 'Show fewer' : `Show all ${regularPosts.length + 1} posts`}
+                </button>
               )}
             </>
           ) : (

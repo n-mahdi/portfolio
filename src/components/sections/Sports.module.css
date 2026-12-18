@@ -545,3 +545,9 @@
 @media (max-width: 640px) {
   .banner { height: 220px; margin: -1.5rem -1.5rem 20px; }
 }
+
+.honoursToggle {
+  display: block; margin: 22px auto 0; padding: 11px 24px; border-radius: 999px; cursor: pointer;
+  background: none; border: 1px solid rgba(255,255,255,.25); color: #fff; font-weight: 600; transition: border-color .25s, color .25s;
+}
+.honoursToggle:hover { border-color: #f5c542; color: #f5c542; }

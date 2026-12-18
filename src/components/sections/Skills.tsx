@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { LuBriefcase as FaBriefcase, LuCode as FaCode, LuLanguages as FaLanguage, LuAtom as FaAtom, LuCpu as FaMicrochip, LuSparkles as SiClaude, LuBrain as GiArtificialIntelligence } from 'react-icons/lu';
-import styles from './SkillsWall.module.css';
+import styles from './SkillsBoard.module.css';
 
 const categories = [
   { id: 'professional', label: 'Professional', icon: FaBriefcase },
@@ -62,78 +62,102 @@ const softSkills = [
   'Quick Learner', 'Critical Thinking', 'Creative', 'Detail-Oriented'
 ];
 
-export default function Skills() {
-  const [open, setOpen] = useState('professional');
-  const loop = [...softSkills, ...softSkills];
-  const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const hovering = useRef(false);
-  const hoverTimer = useRef<ReturnType<typeof setTimeout>>();
+const levelOf = (l: string) =>
+  ({ Native: 5, Fluent: 5, Expert: 5, Advanced: 4, Intermediate: 3, Conversational: 3, Practitioner: 3, Studying: 3, Student: 3, Enthusiast: 3, Learning: 2, Basic: 1 } as Record<string, number>)[l] ?? 3;
 
-  // As you scroll, the row crossing the middle of the screen opens by itself
+export default function Skills() {
+  const [open, setOpen] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLUListElement>(null);
+  const paused = useRef(false);
+  const visible = useRef(false);
+  const loop = [...softSkills, ...softSkills];
+  const cat = categories[open];
+  const items = skillsData[cat.id];
+
+  // it cycles by itself while on screen, and stops the moment you touch it
   useEffect(() => {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (hovering.current) return;
-        entries.forEach((e) => {
-          if (e.isIntersecting) setOpen((e.target as HTMLElement).dataset.id || '');
-        });
-      },
-      { rootMargin: '-42% 0px -48% 0px' }
-    );
-    rowRefs.current.forEach((el) => el && obs.observe(el));
-    return () => obs.disconnect();
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { visible.current = e.isIntersecting; }, { threshold: 0.4 });
+    io.observe(el);
+    const t = setInterval(() => {
+      if (visible.current && !paused.current) setOpen((o) => (o + 1) % categories.length);
+    }, 4200);
+    return () => { io.disconnect(); clearInterval(t); };
   }, []);
 
-  // Hovering a row opens it after a short pause, so moving the mouse across does not flicker
-  const onEnter = (id: string) => {
-    hovering.current = true;
-    clearTimeout(hoverTimer.current);
-    hoverTimer.current = setTimeout(() => setOpen(id), 140);
-  };
-  const onLeave = () => {
-    clearTimeout(hoverTimer.current);
-    setTimeout(() => { hovering.current = false; }, 600);
-  };
+  // fisheye: chips grow as the cursor gets close
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || !window.matchMedia('(pointer: fine)').matches) return;
+    let raf = 0;
+    let mx = -9999, my = -9999;
+    const apply = () => {
+      raf = 0;
+      stage.querySelectorAll<HTMLElement>('li').forEach((li) => {
+        const r = li.getBoundingClientRect();
+        const d = Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2));
+        li.style.setProperty('--s', String(1 + 0.28 * Math.max(0, 1 - d / 170)));
+      });
+    };
+    const move = (e: PointerEvent) => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(apply); };
+    const leave = () => { mx = my = -9999; if (!raf) raf = requestAnimationFrame(apply); };
+    stage.addEventListener('pointermove', move);
+    stage.addEventListener('pointerleave', leave);
+    return () => { stage.removeEventListener('pointermove', move); stage.removeEventListener('pointerleave', leave); cancelAnimationFrame(raf); };
+  }, []);
 
   return (
-    <section id="skills" className={styles.skills}>
+    <section
+      id="skills"
+      ref={sectionRef}
+      className={styles.skills}
+      onPointerEnter={() => { paused.current = true; }}
+      onPointerLeave={() => { paused.current = false; }}
+    >
       <div className={styles.wrap}>
         <h2 className={styles.title}>Skills & Expertise</h2>
 
-        <div className={styles.rows}>
-          {categories.map((cat, ci) => {
-            const isOpen = open === cat.id;
-            const items = skillsData[cat.id];
-            return (
-              <div
-                key={cat.id}
-                data-id={cat.id}
-                ref={(el) => { rowRefs.current[ci] = el; }}
-                className={`${styles.row} ${isOpen ? styles.open : ''}`}
-                onMouseEnter={() => onEnter(cat.id)}
-                onMouseLeave={onLeave}
-              >
+        <div className={styles.board}>
+          <ul className={styles.cats} role="tablist" aria-label="Skill groups">
+            {categories.map((c, i) => (
+              <li key={c.id}>
                 <button
-                  className={styles.rowHead}
-                  onClick={() => setOpen(isOpen ? '' : cat.id)}
-                  aria-expanded={isOpen}
+                  role="tab"
+                  aria-selected={i === open}
+                  className={`${styles.cat} ${i === open ? styles.catOn : ''}`}
+                  onMouseEnter={() => setOpen(i)}
+                  onFocus={() => setOpen(i)}
+                  onClick={() => setOpen(i)}
                 >
-                  <span className={styles.rowName}>{cat.label}</span>
-                  <span className={styles.rowCount}>{items.length}</span>
+                  <span>{c.label}</span>
+                  <em>{skillsData[c.id].length}</em>
                 </button>
-                <div className={styles.panel}>
-                  <ul className={styles.list}>
-                    {items.map((skill) => (
-                      <li key={skill.name} className={styles.item}>
-                        <span className={styles.itemName}>{skill.name}</span>
-                        <span className={styles.itemLevel}>{skill.level}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            );
-          })}
+              </li>
+            ))}
+          </ul>
+
+          <ul className={styles.stage} ref={stageRef} key={cat.id}>
+            {items.map((sk, i) => {
+              const lv = levelOf(sk.level);
+              return (
+                <li
+                  key={sk.name}
+                  className={styles.chip}
+                  style={{ animationDelay: `${i * 55}ms`, ['--lv' as string]: lv }}
+                >
+                  <span className={styles.chipName} style={{ fontSize: `${0.95 + lv * 0.11}rem` }}>{sk.name}</span>
+                  <span className={styles.chipLevel}>
+                    <span className={styles.dots} aria-hidden="true">
+                      {[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= lv ? styles.on : ''} />)}
+                    </span>
+                    {sk.level}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
 
