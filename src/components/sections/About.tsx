@@ -83,7 +83,7 @@ export default function About() {
                 </p>
                 <p>
                   I finished my internship with the Digital Product Team at YTL Communications
-                  in September 2026, where I worked on digital products as a business analyst and product engineer. Beyond tech, I&apos;m a 
+                  from January to September 2026, where I worked on digital products as a business analyst and product engineer. Beyond tech, I&apos;m a 
                   state-level dodgeball athlete and two-time UTP Super Sport champion.
                 </p>
                 <p>

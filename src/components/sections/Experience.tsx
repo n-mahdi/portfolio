@@ -8,12 +8,12 @@ import styles from './Experience.module.css';
 const experiences = [
   {
     id: 1,
-    date: 'Until Sep 2026',
+    date: 'Jan - Sep 2026',
     title: 'Intern / Business Analyst / Product Engineer',
     company: 'YTL Communications',
     team: 'Digital Product Team',
     location: 'Malaysia',
-    description: 'Worked on digital transformation and product development. Collaborated with cross-functional teams to deliver digital solutions that improved user experience and operational efficiency.',
+    description: 'Worked on digital transformation and product development. Collaborated with cross-functional teams to deliver digital solutions that improved user experience and operational efficiency. Used Android Studio and Google Analytics to capture and analyse how people use our digital products.',
     type: 'Past',
   },
   {

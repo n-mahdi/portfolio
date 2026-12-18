@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { FaBriefcase, FaCode, FaLanguage, FaAtom } from 'react-icons/fa';
+import { FaBriefcase, FaCode, FaLanguage, FaAtom, FaMicrochip } from 'react-icons/fa';
 import { SiClaude } from 'react-icons/si';
 import { GiArtificialIntelligence } from 'react-icons/gi';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -10,6 +10,7 @@ import styles from './Skills.module.css';
 const categories = [
   { id: 'professional', label: 'Professional', icon: FaBriefcase },
   { id: 'technical', label: 'Technical', icon: FaCode },
+  { id: 'embedded', label: 'Embedded', icon: FaMicrochip },
   { id: 'languages', label: 'Languages', icon: FaLanguage },
   { id: 'interests', label: 'Interests', icon: FaAtom },
 ];
@@ -32,6 +33,16 @@ const skillsData: Record<string, { name: string; level: string; icon?: React.Rea
     { name: 'MATLAB', level: 'Intermediate' },
     { name: 'Microsoft Office', level: 'Expert' },
     { name: 'Google Workspace', level: 'Advanced' },
+    { name: 'Android Studio', level: 'Practitioner' },
+    { name: 'Google Analytics', level: 'Practitioner' },
+  ],
+  embedded: [
+    { name: 'STM32 Nucleo', level: 'Learning' },
+    { name: 'Arduino', level: 'Learning' },
+    { name: 'Mbed', level: 'Learning' },
+    { name: 'Keil', level: 'Learning' },
+    { name: 'C Programming', level: 'Learning' },
+    { name: 'ARM Assembly', level: 'Learning' },
   ],
   languages: [
     { name: 'English', level: 'Fluent' },
