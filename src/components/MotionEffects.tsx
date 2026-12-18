@@ -95,6 +95,35 @@ export default function MotionEffects({ ready }: { ready: boolean }) {
             }),
         });
       }
+
+      // 3c. About background drifts slower than the page, which gives the section depth
+      const about = document.querySelector<HTMLElement>('#about');
+      if (about) {
+        ScrollTrigger.create({
+          trigger: about,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+          onUpdate: (self) => about.style.setProperty('--py', `${((self.progress - 0.5) * -140).toFixed(1)}px`),
+        });
+      }
+
+      // 3d. A thin line draws across the top of every section as you arrive
+      gsap.utils.toArray<HTMLElement>('main section:not(#home)').forEach((sec) => {
+        const line = document.createElement('div');
+        line.setAttribute('aria-hidden', 'true');
+        Object.assign(line.style, {
+          position: 'absolute', left: '0', top: '0', height: '1px', width: '100%', zIndex: '4',
+          transformOrigin: '0 50%', pointerEvents: 'none',
+          background: 'linear-gradient(90deg, transparent, rgba(129,140,248,0.7), rgba(244,63,94,0.5), transparent)',
+        } as Partial<CSSStyleDeclaration>);
+        if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
+        sec.appendChild(line);
+        gsap.fromTo(line, { scaleX: 0 }, {
+          scaleX: 1, duration: 1.4, ease: 'power3.out',
+          scrollTrigger: { trigger: sec, start: 'top 85%', once: true },
+        });
+      });
     });
     cleanups.push(() => ctx.revert());
 

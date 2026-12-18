@@ -9,7 +9,8 @@
 .about::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: -90px 0;
+  transform: translate3d(0, var(--py, 0px), 0);
   background-image: url('/images/blankcanvas.png');
   background-size: cover;
   background-position: center;
