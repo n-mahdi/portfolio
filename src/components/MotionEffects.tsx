@@ -34,25 +34,6 @@ export default function MotionEffects({ ready }: { ready: boolean }) {
     }
 
     const ctx = gsap.context(() => {
-      // 2. Section headings: blur + clip + tracking reveal
-      gsap.utils.toArray<HTMLElement>('main section:not(#home) h2').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 46, opacity: 0, filter: 'blur(10px)', clipPath: 'inset(0 0 100% 0)', letterSpacing: '0.06em' },
-          {
-            y: 0,
-            opacity: 1,
-            filter: 'blur(0px)',
-            clipPath: 'inset(0 0 -20% 0)',
-            letterSpacing: 'normal',
-            duration: 1.1,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-            onComplete: () => { gsap.set(el, { clearProps: 'filter,clipPath,letterSpacing,transform' }); },
-          }
-        );
-      });
-
       // 3. Count-up stats (numbers under 1000 only, so years stay as they are)
       const statSelector =
         '[class*="statNumber"], [class*="summaryNumber"], [class*="statValue"], [class*="proof"] strong';
@@ -143,6 +124,68 @@ export default function MotionEffects({ ready }: { ready: boolean }) {
         gsap.fromTo(line, { scaleX: 0 }, {
           scaleX: 1, duration: 1.4, ease: 'power3.out',
           scrollTrigger: { trigger: sec, start: 'top 85%', once: true },
+        });
+      });
+
+      // 9. Words light up one by one as you scroll through a quote (scrubbed)
+      gsap.utils.toArray<HTMLElement>('[class*="PhotoBreak_quote"]').forEach((q) => {
+        const words = (q.textContent ?? '').trim().split(/\s+/);
+        q.setAttribute('aria-label', words.join(' '));
+        q.innerHTML = words.map((w) => `<span aria-hidden="true" style="display:inline-block;margin-right:.28em;opacity:.16">${w}</span>`).join('');
+        const spans = Array.from(q.children) as HTMLElement[];
+        gsap.to(spans, {
+          opacity: 1, stagger: 0.12, ease: 'none',
+          scrollTrigger: { trigger: q, start: 'top 85%', end: 'bottom 45%', scrub: 0.4 },
+        });
+      });
+
+      // 10. Experience: cards swing in from their own side, outlined years drift against the scroll
+      gsap.utils.toArray<HTMLElement>('[class*="Experience_bigYear"]').forEach((y) => {
+        gsap.fromTo(y, { yPercent: 25 }, {
+          yPercent: -25, ease: 'none',
+          scrollTrigger: { trigger: y.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
+        });
+      });
+
+      // 11. Scroll speed bends the photos: a quick flick skews them, easing back when you stop
+      const bendTargets = gsap.utils.toArray<HTMLElement>('[class*="Photography_card__"], [class*="PhotoBreak_frame"], [class*="Sports_banner"]');
+      if (bendTargets.length) {
+        const skew = gsap.quickTo(bendTargets, 'skewY', { duration: 0.5, ease: 'power3.out' });
+        ScrollTrigger.create({
+          onUpdate: (self) => skew(gsap.utils.clamp(-5, 5, self.getVelocity() / -450)),
+        });
+      }
+
+      // 12. Section titles split into words that rise out of a mask, one after another
+      gsap.utils.toArray<HTMLElement>('main section:not(#home) h2').forEach((h) => {
+        if (h.dataset.split) return;
+        h.dataset.split = '1';
+        const walk = (node: Node) => {
+          Array.from(node.childNodes).forEach((n) => {
+            if (n.nodeType === 3 && n.textContent && n.textContent.trim()) {
+              const frag = document.createDocumentFragment();
+              n.textContent.split(/(\s+)/).forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+                const mask = document.createElement('span');
+                mask.style.cssText = 'display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em';
+                const inner = document.createElement('span');
+                inner.className = 'w-in';
+                inner.style.cssText = 'display:inline-block;will-change:transform';
+                inner.textContent = part;
+                mask.appendChild(inner);
+                frag.appendChild(mask);
+              });
+              n.parentNode?.replaceChild(frag, n);
+            } else if (n.nodeType === 1) walk(n);
+          });
+        };
+        walk(h);
+        const inners = h.querySelectorAll<HTMLElement>('.w-in');
+        gsap.set(inners, { yPercent: 115, rotate: 6 });
+        ScrollTrigger.create({
+          trigger: h, start: 'top 90%', once: true,
+          onEnter: () => gsap.to(inners, { yPercent: 0, rotate: 0, duration: 1, ease: 'expo.out', stagger: 0.09 }),
         });
       });
     });

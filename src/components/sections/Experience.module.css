@@ -839,3 +839,6 @@
 .left .bigYear { left: calc(100% + 80px); }
 .right .bigYear { right: calc(100% + 80px); }
 @media (max-width: 900px) { .bigYear { display: none; } }
+
+.timelineItem.left:not(.visible) { transform: translate(-80px, 40px) rotate(-1.5deg); }
+.timelineItem.right:not(.visible) { transform: translate(80px, 40px) rotate(1.5deg); }

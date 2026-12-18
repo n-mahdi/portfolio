@@ -341,3 +341,5 @@
 }
 
 .gridPattern { display: none; }
+
+.quoteText { color: var(--text-light); }
