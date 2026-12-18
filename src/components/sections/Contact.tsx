@@ -3,6 +3,7 @@
 import { useState, FormEvent, useEffect, useRef } from 'react';
 import { LuMessageCircle as FaWhatsapp, LuMail as FaEnvelope, LuPhone as FaPhone, LuMapPin as FaMapMarkerAlt, LuLinkedin as FaLinkedin, LuGithub as FaGithub, LuInstagram as FaInstagram, LuSend as FaPaperPlane, LuArrowRight as FaArrowRight } from 'react-icons/lu';
 import ScrollReveal from '@/components/ScrollReveal';
+import GrainSphere from '@/components/GrainSphere';
 import { site, activeSocials } from '@/data/site';
 import styles from './Contact.module.css';
 
@@ -89,8 +90,7 @@ export default function Contact() {
     <section id="contact" ref={sectionRef} className={styles.contact}>
       {/* Background */}
       <div className={styles.background}>
-        <div className={styles.gradientOrb1} />
-        <div className={styles.gradientOrb2} />
+        <GrainSphere className={styles.grain} />
       </div>
 
       <div className="container-wide">
