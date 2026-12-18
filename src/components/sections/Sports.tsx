@@ -26,7 +26,6 @@ const dodgeball = {
   club: 'Wyvern Dodgeball Club',
   description:
     'Center Cannon for Wyvern Dodgeball Club, representing Perak state and competing in national tournaments and university championships.',
-  stats: { since: '2023', 'UTP titles': '2', position: 'Center Cannon' },
   bgImage: '/images/dodgeball.JPEG',
   honours: [
     {
@@ -44,18 +43,18 @@ const dodgeball = {
       items: [
         { year: '2026', result: '2nd Runner-up' },
         { year: '2025', result: '4th Place' },
-        { year: '2024', result: '2nd Place' },
-        { year: '2023', result: '3rd Place (Perak State Team)' },
+        { year: '2024', result: '1st Runner-up' },
+        { year: '2023', result: '2nd Runner-up (Perak State Team)' },
       ],
     },
     {
       heading: 'Open Tournaments',
       items: [
-        { year: '2025', result: "Taylor's Open - 2nd Place" },
-        { year: '2025', result: 'Sunway Open - 3rd Place' },
-        { year: '2025', result: 'Nottingham Open - 2nd Place' },
+        { year: '2025', result: "Taylor's Open - 1st Runner-up" },
+        { year: '2025', result: 'Sunway Open - 2nd Runner-up' },
+        { year: '2025', result: 'Nottingham Open - 1st Runner-up' },
         { year: '2024', result: 'Sunway Open - 4th Place' },
-        { year: '2024', result: 'Kedah Open - 2nd Place' },
+        { year: '2024', result: 'Kedah Open - 1st Runner-up' },
       ],
     },
     {
@@ -63,6 +62,15 @@ const dodgeball = {
       items: [{ year: '2026', result: '2nd Runner-up' }],
     },
   ],
+};
+
+const allResults = dodgeball.honours.flatMap((g) => g.items.map((i) => i.result));
+const tally = (label: string) => allResults.filter((r) => r.includes(label)).length;
+const stats = {
+  since: '2023',
+  Champions: tally('Champions'),
+  '1st Runner-up': tally('1st Runner-up'),
+  '2nd Runner-up': tally('2nd Runner-up'),
 };
 
 export default function Sports() {
@@ -104,7 +112,7 @@ export default function Sports() {
 
               {/* Stats */}
               <div className={styles.stats}>
-                {Object.entries(current.stats).map(([key, value]) => (
+                {Object.entries(stats).map(([key, value]) => (
                   <div key={key} className={styles.stat}>
                     <span className={styles.statValue}>{value}</span>
                     <span className={styles.statLabel}>{key}</span>
