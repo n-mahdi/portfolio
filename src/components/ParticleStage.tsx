@@ -230,8 +230,19 @@ export default function ParticleStage({ entered, settled }: Props) {
           const z = (p.d / 60) * 150 * (s / 0.8) + (p.lum - 0.5) * 30;
           aPortrait[i * 3] = x; aPortrait[i * 3 + 1] = y; aPortrait[i * 3 + 2] = z;
         }
-        const R = Math.min(vw, vh) * (mobile ? 0.3 : 0.28);
-        const cy = vh * 0.07;
+        let R = Math.min(vw, vh) * (mobile ? 0.3 : 0.28);
+        let cy = vh * 0.07;
+        // before entering, keep the whole sphere above the big name so they never overlap
+        const nameEl = document.querySelector('[data-intro-name]');
+        if (nameEl && !propsRef.current.entered) {
+          const nameTop = nameEl.getBoundingClientRect().top;
+          const top = vh * 0.09;
+          const bottom = nameTop - vh * 0.04;
+          if (bottom - top > 80) {
+            R = Math.min(R, (bottom - top) / 2);
+            cy = vh / 2 - (top + R); // world y is up, so this is how far above the middle the centre sits
+          }
+        }
         // lit grain: more points on the side facing the light
         const L = new THREE.Vector3(0.55, 0.6, 0.6).normalize();
         for (let i = 0; i < N; i++) {

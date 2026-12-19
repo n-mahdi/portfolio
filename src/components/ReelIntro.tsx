@@ -35,7 +35,7 @@ export default function ReelIntro({ buttonVisible, exiting, onEnter }: Props) {
 
       <p className={styles.tagline}>Quantum curious. Signal obsessed.</p>
 
-      <h1 className={styles.name} aria-label="Nur Al Mahdi">
+      <h1 className={styles.name} data-intro-name aria-label="Nur Al Mahdi">
         <span className={styles.nameLine}>{line('NUR AL MAHDI', 0.2)}</span>
       </h1>
     </div>
