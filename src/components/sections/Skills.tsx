@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { LuBriefcase as FaBriefcase, LuCode as FaCode, LuLanguages as FaLanguage, LuAtom as FaAtom, LuCpu as FaMicrochip, LuSparkles as SiClaude, LuBrain as GiArtificialIntelligence } from 'react-icons/lu';
 import styles from './SkillsTerminal.module.css';
 
@@ -73,7 +73,7 @@ const wrap = (t: string) => {
   t.split(' ').forEach((w) => { const last = out[out.length - 1]; if (last && (last + ' ' + w).length <= 13) out[out.length - 1] = last + ' ' + w; else out.push(w); });
   return out;
 };
-function Radar({ id }: { id: string }) {
+const Radar = memo(function Radar({ id }: { id: string }) {
   const items = skillsData[id];
   const n = items.length;
   const pt = (i: number, f: number) => {
@@ -106,7 +106,7 @@ function Radar({ id }: { id: string }) {
       })}
     </svg>
   );
-}
+});
 
 const helpLines: Line[] = [
   { kind: 'text', text: 'commands' },

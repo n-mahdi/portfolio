@@ -53,7 +53,7 @@
 @media (prefers-reduced-motion: reduce) { .row, .head, .text { animation: none; } .caret { animation: none; } }
 
 .radarWrap { display: flex; flex-direction: column; align-items: center; padding: 4px 0 10px; animation: line .3s ease-out both; }
-.radar { width: min(100%, 640px); height: auto; overflow: visible; background: radial-gradient(circle at 50% 50%, rgba(245,197,66,.1), transparent 62%); }
+.radar { width: min(100%, 640px); height: calc(clamp(480px, 64vh, 580px) - 112px); /* fits the box, so the wheel never gets trapped by a few pixels of inner scroll */ overflow: visible; background: radial-gradient(circle at 50% 50%, rgba(245,197,66,.1), transparent 62%); }
 .ring { fill: none; stroke: rgba(255,255,255,.09); stroke-width: 1; }
 .spoke { stroke: rgba(255,255,255,.12); stroke-width: 1; }
 .shape { animation: grow .9s cubic-bezier(.2,.9,.2,1) both; }
