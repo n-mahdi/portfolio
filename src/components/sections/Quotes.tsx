@@ -56,7 +56,6 @@ export default function Quotes() {
       </div>
 
       <div className={styles.inner}>
-        <p className={styles.label}>Words that inspire</p>
         <blockquote className={styles.quote} key={active} aria-live="polite">{sayings[active].quote}</blockquote>
       </div>
 

@@ -5,7 +5,6 @@
 .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,8,13,.82) 0%, rgba(7,8,13,.5) 45%, rgba(7,8,13,.7) 100%), linear-gradient(0deg, rgba(7,8,13,.75) 0%, transparent 55%); }
 
 .inner { position: relative; z-index: 1; max-width: min(24em, 100%); align-self: end; }
-.label { margin: 0 0 22px; font-size: .95rem; letter-spacing: .02em; color: #f5c542; }
 .quote { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.9rem, 3.5vw, 3.3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; color: #fff; animation: rise .8s cubic-bezier(.2,.9,.2,1) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
