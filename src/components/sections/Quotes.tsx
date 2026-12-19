@@ -7,7 +7,7 @@ import styles from './Quotes.module.css';
 const sayings = [
   { topic: 'Philosophy', quote: 'A blank canvas ready to create.', image: '/images/quotes/philosophy-studio.jpg', focus: '50% 55%' },
   { topic: 'On the court', quote: 'You will get hit. Forget it fast, learn from it, and play the next point.', image: '/images/sports/match-stance.jpg', focus: '36% 40%' },
-  { topic: 'On work', quote: 'I went from running shops to building products. It was all the same job: look after the people in front of you.', image: '/images/quotes/work-counter.jpg', focus: '30% 50%' },
+  { topic: 'On work', quote: 'I went from running shops to building products. It was all the same job: look after the people in front of you.', image: '/images/quotes/work-counter.jpg', focus: '50% 50%' },
   { topic: 'Why communications', quote: "I picked my degree because of quantum computing, and I'm still curious about it.", image: '/images/signal-tower-dusk.jpg', focus: '50% 75%' },
 ];
 
