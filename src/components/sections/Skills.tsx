@@ -219,7 +219,7 @@ export default function Skills() {
             </div>
           </div>
 
-          <div className={`${styles.body} ${group === 'all' ? styles.bodyAll : ''}`} ref={bodyRef} aria-live="polite">
+          <div className={`${styles.body} ${group === 'all' ? styles.bodyAll : ''}`} ref={bodyRef} aria-live="polite" data-lenis-prevent>
             {(cmd || typing) && (
               <p className={styles.cmdLine}>
                 <span className={styles.prompt}>{PROMPT}</span> {cmd}
