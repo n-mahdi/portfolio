@@ -68,7 +68,7 @@ export default function MotionEffects({ ready }: { ready: boolean }) {
       });
       // 3b. Photography: each photo is unveiled like a curtain as it enters view
       const shots = gsap.utils.toArray<HTMLElement>('[class*="Photography_card__"]');
-      if (shots.length) {
+      if (shots.length && fine) {
         ScrollTrigger.batch(shots, {
           start: 'top 90%',
           once: true,
@@ -151,7 +151,7 @@ export default function MotionEffects({ ready }: { ready: boolean }) {
 
       // 11. Scroll speed bends the photos: a quick flick skews them, easing back when you stop
       const bendTargets = gsap.utils.toArray<HTMLElement>('[class*="Photography_card__"], [class*="PhotoBreak_frame"], [class*="Sports_banner"]');
-      if (bendTargets.length) {
+      if (bendTargets.length && fine) { // touch screens scroll natively, so no skew there
         const skew = gsap.quickTo(bendTargets, 'skewY', { duration: 0.5, ease: 'power3.out' });
         ScrollTrigger.create({
           onUpdate: (self) => skew(gsap.utils.clamp(-5, 5, self.getVelocity() / -450)),

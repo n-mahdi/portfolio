@@ -683,4 +683,4 @@ html[data-menu-open] .particle-stage { visibility: hidden; }
 
 /* wording that depends on the input device */
 .only-touch { display: none; }
-@media (hover: none) { .only-hover { display: none; } .only-touch { display: inline; } }
+@media (hover: none), (max-width: 768px) { .only-hover { display: none; } .only-touch { display: inline; } }

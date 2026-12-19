@@ -75,7 +75,7 @@ export default function Photography() {
           </ScrollReveal>
           <ScrollReveal direction="up" delay={200}>
             <p className={styles.subtitle}>
-              Five shots I took. <span className="only-hover">Hover over one</span><span className="only-touch">Tap one</span> to open it up.
+              Five shots I took. <span className="only-hover">Hover over one to open it up.</span><span className="only-touch">Swipe to see them all.</span>
             </p>
           </ScrollReveal>
         </div>
@@ -92,7 +92,6 @@ export default function Photography() {
               className={`${styles.card} ${activeIndex === index ? styles.expanded : ''}`}
               onMouseEnter={() => !isMobile && handleCardActivate(index)}
               onClick={() => handleCardActivate(index)}
-              style={{ willChange: 'transform, width' }}
             >
               {/* Image */}
               <div className={styles.imageWrapper}>
@@ -101,7 +100,7 @@ export default function Photography() {
                   alt={image.title}
                   fill
                   className={styles.image}
-                  sizes="(max-width: 768px) 100vw, 350px"
+                  sizes="(max-width: 768px) 78vw, 350px"
                   loading="lazy"
                 />
               </div>
@@ -118,8 +117,6 @@ export default function Photography() {
           ))}
         </div>
 
-        {/* Mobile Instruction */}
-        {isMobile && <p className={styles.mobileHint}>Tap a card to expand</p>}
       </div>
 
 
