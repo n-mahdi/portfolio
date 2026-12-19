@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { LuArrowRight as FaArrowRight, LuArrowLeft as FaArrowLeft, LuClock as FaClock, LuCode as FaCode, LuRadioTower as FaBroadcastTower, LuAtom as GiAtom, LuVolleyball as MdSports, LuLightbulb as BsLightbulb } from 'react-icons/lu';
+import { LuClock as FaClock, LuCode as FaCode, LuRadioTower as FaBroadcastTower, LuAtom as GiAtom, LuVolleyball as MdSports, LuLightbulb as BsLightbulb } from 'react-icons/lu';
 import styles from './BlogBooks.module.css';
 
 const blogPosts = [
@@ -256,6 +256,28 @@ export default function Blog() {
     return () => { window.removeEventListener('resize', onResize); cancelAnimationFrame(st.current.raf); st.current.raf = 0; };
   }, [isMounted, selectedPost, layout]);
 
+  // wheel cycles the covers first; once you're at either end the page scrolls on as normal
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || selectedPost) return;
+    let idle = 0;
+    const wheel = (e: WheelEvent) => {
+      const s = st.current;
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (!d) return;
+      const atEnd = (d > 0 && s.target >= n - 1) || (d < 0 && s.target <= 0);
+      if (atEnd) return;
+      e.preventDefault();
+      e.stopPropagation();
+      s.target = Math.max(0, Math.min(n - 1, s.target + d / 280));
+      kick();
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => goTo(Math.round(st.current.target)), 140);
+    };
+    stage.addEventListener('wheel', wheel, { passive: false });
+    return () => { stage.removeEventListener('wheel', wheel); window.clearTimeout(idle); };
+  }, [isMounted, selectedPost, n, kick, goTo]);
+
   const onDown = (e: React.PointerEvent) => {
     const s = st.current;
     s.dragging = true; s.startX = e.clientX; s.startPos = s.target; s.moved = 0;
@@ -308,8 +330,6 @@ export default function Blog() {
     );
   }
 
-  const cur = blogPosts[index];
-
   return (
     <section id="blog" className={styles.blog}>
       <div className={styles.wrap}>
@@ -353,15 +373,6 @@ export default function Blog() {
               })}
             </div>
 
-            <div className={styles.caption} key={cur.id}>
-              <p className={styles.excerpt}>{cur.excerpt}</p>
-              <div className={styles.controls}>
-                <button className={styles.arrow} onClick={() => goTo(index - 1)} aria-label="Previous post" disabled={index === 0}><FaArrowLeft /></button>
-                <span className={styles.count}>{index + 1} / {n}</span>
-                <button className={styles.arrow} onClick={() => goTo(index + 1)} aria-label="Next post" disabled={index === n - 1}><FaArrowRight /></button>
-                <button className={styles.read} onClick={() => open(cur)}>Read article <FaArrowRight /></button>
-              </div>
-            </div>
           </>
         ) : (
           <article className={styles.article}>
