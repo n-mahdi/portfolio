@@ -24,6 +24,7 @@ const VERT = /* glsl */ `
   uniform float uPx;
   uniform float uScroll;
   uniform float uFade;
+  uniform float uIntro;   // 0 to 1 on first load: the sphere gathers out of dust
   uniform float uH;
   uniform vec2 uFadeY;
   varying vec3 vColor;
@@ -38,6 +39,8 @@ const VERT = /* glsl */ `
     // sphere: turns slowly, breathes a little
     vec3 sp = rotY(uTime*0.14) * rotX(0.35) * aSphere;
     sp *= 1.0 + 0.012*sin(uTime*1.3 + aRand.x*40.0);
+    float born = smoothstep(aRand.x*0.55, aRand.x*0.55 + 0.45, uIntro);
+    sp *= mix(0.6, 1.0, smoothstep(0.0, 1.0, uIntro)) + (1.0 - born)*0.08;
 
     // portrait: user rotation, a little idle sway
     vec3 pp = rotY(uRot.y + sin(uTime*0.5)*0.05) * rotX(uRot.x) * aPortrait;
@@ -65,7 +68,7 @@ const VERT = /* glsl */ `
 
     vColor = aColor;
     // portrait fades out toward the bottom of the first screen so the stats stay readable
-    vAlpha = uFade * mix(0.9, 1.0, aRand.y) * mix(1.0, bf, e);
+    vAlpha = uFade * born * mix(0.9, 1.0, aRand.y) * mix(1.0, bf, e);
   }
 `;
 
@@ -128,6 +131,7 @@ export default function ParticleStage({ entered, settled }: Props) {
       uPx: { value: dpr },
       uScroll: { value: 0 },
       uFade: { value: 1 },
+      uIntro: { value: 1 },
       uH: { value: 800 },
       uFadeY: { value: new THREE.Vector2(-0.47, -0.14) },
     };
@@ -358,7 +362,16 @@ export default function ParticleStage({ entered, settled }: Props) {
     };
 
     resize();
-    build().then(() => { if (!disposed) { resize(); start(); } });
+    build().then(() => {
+      if (disposed) return;
+      resize();
+      // first load: the sphere gathers itself out of scattered dust instead of popping in
+      if (!propsRef.current.entered && !reduced) {
+        uniforms.uIntro.value = 0;
+        gsap.to(uniforms.uIntro, { value: 1, duration: 3.6, ease: 'power2.inOut', delay: 0.3 });
+      }
+      start();
+    });
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerdown', onDown);
@@ -373,6 +386,7 @@ export default function ParticleStage({ entered, settled }: Props) {
       running = false;
       cancelAnimationFrame(raf);
       gsap.killTweensOf(uniforms.uMorph);
+      gsap.killTweensOf(uniforms.uIntro);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onDown);
