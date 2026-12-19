@@ -57,7 +57,11 @@
 
 @media (max-width: 900px) {
   .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; padding: 0 20px; grid-template-areas: "head" "map" "panel" "dock"; }
-  .map { min-height: 320px; max-height: 360px; }
+  .map { min-height: 280px; max-height: 320px; }
+  .dockItem { width: 40px; height: 40px; }
+  .dock { height: 56px; gap: 8px; flex-wrap: wrap; }
+  .lab { font-size: .8rem; }
+  .event { font-size: .85rem; }
   .panel { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .intro, .detail, .chip { animation: none; } .pulse { animation: none; opacity: .5; } .dockItem, .state { transition: none; } }

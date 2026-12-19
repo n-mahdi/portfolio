@@ -680,3 +680,7 @@ html {
 
 /* the full-screen menu covers the page, so the particle portrait steps aside */
 html[data-menu-open] .particle-stage { visibility: hidden; }
+
+/* wording that depends on the input device */
+.only-touch { display: none; }
+@media (hover: none) { .only-hover { display: none; } .only-touch { display: inline; } }

@@ -17,7 +17,8 @@
 
 @media (max-width: 760px) {
   .quotes { grid-template-columns: 1fr; padding: 72px 20px 40px; height: auto; min-height: 640px; }
-  .topics { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 4px 16px; }
+  .topics { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 0 20px; }
+  .topic { min-height: 48px; padding: 0; align-items: center; font-size: 1.05rem; color: rgba(255,255,255,.7); }
   .quote { font-size: clamp(1.8rem, 7.6vw, 2.4rem); }
 }
 @media (prefers-reduced-motion: reduce) { .photo { transition: none; transform: none; } .quote { animation: none; } }

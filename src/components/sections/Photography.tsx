@@ -75,7 +75,7 @@ export default function Photography() {
           </ScrollReveal>
           <ScrollReveal direction="up" delay={200}>
             <p className={styles.subtitle}>
-              Five shots I took. Hover over one to open it up.
+              Five shots I took. <span className="only-hover">Hover over one</span><span className="only-touch">Tap one</span> to open it up.
             </p>
           </ScrollReveal>
         </div>
