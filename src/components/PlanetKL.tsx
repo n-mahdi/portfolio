@@ -25,8 +25,7 @@ export default function PlanetKL({ className }: { className?: string }) {
     const stars = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), a: 0.15 + Math.random() * 0.5, p: Math.random() * 6 }));
 
     const size = () => {
-      const r = canvas.getBoundingClientRect();
-      w = r.width; h = r.height;
+      w = canvas.clientWidth; h = canvas.clientHeight; // layout size, unaffected by transforms
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
@@ -118,9 +117,11 @@ export default function PlanetKL({ className }: { className?: string }) {
       if (!e.isIntersecting) { running = false; cancelAnimationFrame(raf); }
     });
     io.observe(canvas);
-    const ro = new ResizeObserver(() => { size(); if (reduced && pts.length) draw(t0 + 1500); });
+    const redraw = () => { size(); if (pts.length) draw(reduced ? t0 + 1500 : performance.now()); };
+    const ro = new ResizeObserver(redraw);
     ro.observe(canvas);
-    return () => { dead = true; running = false; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };
+    window.addEventListener('resize', redraw);
+    return () => { window.removeEventListener('resize', redraw); dead = true; running = false; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };
   }, []);
 
   return <canvas ref={ref} className={className} aria-hidden="true" />;
