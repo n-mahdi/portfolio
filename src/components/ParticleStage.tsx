@@ -17,6 +17,8 @@ const VERT = /* glsl */ `
   attribute vec3 aPortrait;
   attribute vec3 aColor;
   attribute vec2 aRand; // x: delay, y: size jitter
+  attribute float aFeat; // 0 grain, 1 ring, 2 and 3 axes, 4 state arrow, 5 arrow tip
+  uniform float uSphereY;
   uniform float uMorph;
   uniform float uTime;
   uniform vec2 uRot;      // portrait rotation (x tilt, y turn)
@@ -29,6 +31,7 @@ const VERT = /* glsl */ `
   uniform vec2 uFadeY;
   varying vec3 vColor;
   varying float vAlpha;
+  varying float vFeat;
 
   mat3 rotY(float a){ float c=cos(a), s=sin(a); return mat3(c,0.,-s, 0.,1.,0., s,0.,c); }
   mat3 rotX(float a){ float c=cos(a), s=sin(a); return mat3(1.,0.,0., 0.,c,s, 0.,-s,c); }
@@ -41,6 +44,7 @@ const VERT = /* glsl */ `
     sp *= 1.0 + 0.012*sin(uTime*1.3 + aRand.x*40.0);
     float born = smoothstep(aRand.x*0.55, aRand.x*0.55 + 0.45, uIntro);
     sp *= mix(0.6, 1.0, smoothstep(0.0, 1.0, uIntro)) + (1.0 - born)*0.08;
+    sp.y += uSphereY;
 
     // portrait: user rotation, a little idle sway
     vec3 pp = rotY(uRot.y + sin(uTime*0.5)*0.05) * rotX(uRot.x) * aPortrait;
@@ -64,7 +68,10 @@ const VERT = /* glsl */ `
     gl_Position = projectionMatrix * mv;
 
     float sizeBase = mix(2.0, 2.9, aRand.y);
-    gl_PointSize = sizeBase * uPx * (1.0 + (1.0-e)*0.2 + push*0.8);
+    float feat = (1.0 - e) * step(0.5, aFeat);
+    float tipBoost = step(4.5, aFeat) * (1.0 - e);
+    gl_PointSize = sizeBase * uPx * (1.0 + (1.0-e)*0.2 + push*0.8 + feat*0.25 + tipBoost*1.6);
+    vFeat = aFeat * (1.0 - e);
 
     vColor = aColor;
     // portrait fades out toward the bottom of the first screen so the stats stay readable
@@ -75,11 +82,15 @@ const VERT = /* glsl */ `
 const FRAG = /* glsl */ `
   varying vec3 vColor;
   varying float vAlpha;
+  varying float vFeat;
   void main(){
     vec2 c = gl_PointCoord - 0.5;
     float r = length(c);
     float a = smoothstep(0.5, 0.18, r);
-    gl_FragColor = vec4(vColor, a * vAlpha);
+    vec3 col = vColor;
+    if (vFeat > 0.5 && vFeat < 3.5) col = mix(col, vec3(0.55, 0.72, 1.0), 0.85);   // ring and axes: cool blue
+    else if (vFeat >= 3.5) col = mix(col, vec3(1.0, 0.8, 0.3), 0.95);               // state arrow: gold
+    gl_FragColor = vec4(col, a * vAlpha);
   }
 `;
 
@@ -132,6 +143,7 @@ export default function ParticleStage({ entered, settled }: Props) {
       uScroll: { value: 0 },
       uFade: { value: 1 },
       uIntro: { value: 1 },
+      uSphereY: { value: 0 },
       uH: { value: 800 },
       uFadeY: { value: new THREE.Vector2(-0.47, -0.14) },
     };
@@ -214,6 +226,7 @@ export default function ParticleStage({ entered, settled }: Props) {
       const aPortrait = new Float32Array(N * 3);
       const aColor = new Float32Array(N * 3);
       const aRand = new Float32Array(N * 2);
+      const aFeat = new Float32Array(N);
       const pos = new Float32Array(N * 3);
 
       const layout = () => {
@@ -239,21 +252,38 @@ export default function ParticleStage({ entered, settled }: Props) {
           const top = vh * 0.09;
           const bottom = nameTop - vh * 0.04;
           if (bottom - top > 80) {
-            R = Math.min(R, (bottom - top) / 2);
-            cy = vh / 2 - (top + R); // world y is up, so this is how far above the middle the centre sits
+            R = Math.min(R, (bottom - top) / 2.6); // room for the axes that stick out past the poles
+            cy = vh / 2 - (top + R * 1.3); // world y is up, so this is how far above the middle the centre sits
           }
         }
-        // lit grain: more points on the side facing the light
+        uniforms.uSphereY.value = cy;
         const L = new THREE.Vector3(0.55, 0.6, 0.6).normalize();
+        const arrow = new THREE.Vector3(0.55, 0.62, 0.56).normalize();
         for (let i = 0; i < N; i++) {
-          let v: THREE.Vector3, tries = 0;
-          do {
-            const u = Math.random() * 2 - 1, t = Math.random() * Math.PI * 2, q = Math.sqrt(1 - u * u);
-            v = new THREE.Vector3(q * Math.cos(t), u, q * Math.sin(t));
-            tries++;
-          } while (Math.random() > 0.12 + 0.88 * Math.pow(Math.max(0, v.dot(L)) * 0.5 + 0.5, 2.2) && tries < 12);
-          const rr = R * (1 + (Math.random() - 0.5) * 0.035);
-          aSphere[i * 3] = v.x * rr; aSphere[i * 3 + 1] = v.y * rr + cy; aSphere[i * 3 + 2] = v.z * rr;
+          let x = 0, y = 0, z = 0;
+          const f = aFeat[i];
+          if (f === 0) {
+            let v: THREE.Vector3, tries = 0;
+            do {
+              const u = Math.random() * 2 - 1, t = Math.random() * Math.PI * 2, q = Math.sqrt(1 - u * u);
+              v = new THREE.Vector3(q * Math.cos(t), u, q * Math.sin(t));
+              tries++;
+            } while (Math.random() > 0.12 + 0.88 * Math.pow(Math.max(0, v.dot(L)) * 0.5 + 0.5, 2.2) && tries < 12);
+            const rr = R * (1 + (Math.random() - 0.5) * 0.035);
+            x = v.x * rr; y = v.y * rr; z = v.z * rr;
+          } else if (f === 1) { // equator
+            const t = Math.random() * Math.PI * 2;
+            x = Math.cos(t) * R * 1.005; z = Math.sin(t) * R * 1.005;
+          } else if (f === 2) { // vertical axis, a little past both poles
+            y = (Math.random() * 2 - 1) * R * 1.3;
+          } else if (f === 3) { // horizontal axis
+            if (i % 2) x = (Math.random() * 2 - 1) * R * 1.3; else z = (Math.random() * 2 - 1) * R * 1.3;
+          } else { // state arrow from the centre to a point on the surface; f 5 is the bright tip
+            const k = f === 5 ? 1 : Math.random();
+            x = arrow.x * R * 1.02 * k; y = arrow.y * R * 1.02 * k; z = arrow.z * R * 1.02 * k;
+            if (f === 5) { x += (Math.random() - 0.5) * R * 0.07; y += (Math.random() - 0.5) * R * 0.07; z += (Math.random() - 0.5) * R * 0.07; }
+          }
+          aSphere[i * 3] = x; aSphere[i * 3 + 1] = y; aSphere[i * 3 + 2] = z;
         }
       };
 
@@ -271,6 +301,9 @@ export default function ParticleStage({ entered, settled }: Props) {
         aColor[i * 3 + 2] = Math.min(1.2, tint[2]) * (1 - rim) + gold[2] * rim * 0.95;
         aRand[i * 2] = Math.random();
         aRand[i * 2 + 1] = Math.random();
+        // a few points draw the Bloch sphere's equator, axes and state arrow
+        const f = Math.random();
+        aFeat[i] = f < 0.05 ? 1 : f < 0.075 ? 2 : f < 0.1 ? 3 : f < 0.122 ? 4 : f < 0.128 ? 5 : 0;
       }
       layout();
 
@@ -280,6 +313,7 @@ export default function ParticleStage({ entered, settled }: Props) {
       geometry.setAttribute('aPortrait', new THREE.BufferAttribute(aPortrait, 3));
       geometry.setAttribute('aColor', new THREE.BufferAttribute(aColor, 3));
       geometry.setAttribute('aRand', new THREE.BufferAttribute(aRand, 2));
+      geometry.setAttribute('aFeat', new THREE.BufferAttribute(aFeat, 1));
       geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e5);
       points = new THREE.Points(geometry, material);
       points.frustumCulled = false;
