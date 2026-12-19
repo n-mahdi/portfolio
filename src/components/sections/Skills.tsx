@@ -60,12 +60,53 @@ const skillsData: Record<string, { name: string; level: string; icon?: React.Rea
 const levelOf = (l: string) =>
   ({ Native: 5, Fluent: 5, Expert: 5, Advanced: 4, Intermediate: 3, Conversational: 3, Practitioner: 3, Studying: 3, Student: 3, Enthusiast: 3, Learning: 2, Basic: 1 } as Record<string, number>)[l] ?? 3;
 
-type Line = { kind: 'head' | 'row' | 'text' | 'gap'; text?: string; level?: string; lv?: number };
+type Line = { kind: 'head' | 'row' | 'text' | 'gap' | 'radar'; text?: string; level?: string; lv?: number; group?: string };
 
 const PROMPT = 'nur@portfolio:~$';
 
-const rowsFor = (id: string): Line[] =>
-  skillsData[id].map((sk) => ({ kind: 'row', text: sk.name, level: sk.level, lv: levelOf(sk.level) }));
+const rowsFor = (id: string): Line[] => [{ kind: 'radar', group: id }];
+
+// one radar per group: each skill is a spoke, the shape shows how far out the level reaches
+const CX = 270, CY = 232, R = 150;
+const wrap = (t: string) => {
+  const out: string[] = [];
+  t.split(' ').forEach((w) => { const last = out[out.length - 1]; if (last && (last + ' ' + w).length <= 13) out[out.length - 1] = last + ' ' + w; else out.push(w); });
+  return out;
+};
+function Radar({ id }: { id: string }) {
+  const items = skillsData[id];
+  const n = items.length;
+  const pt = (i: number, f: number) => {
+    const a = (-90 + (i * 360) / n) * (Math.PI / 180);
+    return [CX + Math.cos(a) * R * f, CY + Math.sin(a) * R * f] as const;
+  };
+  const poly = (f: (i: number) => number) => items.map((_, i) => pt(i, f(i)).join(',')).join(' ');
+  return (
+    <svg className={styles.radar} viewBox="0 0 540 470" role="img" aria-label={items.map((k) => `${k.name}: ${k.level}`).join(', ')}>
+      {[0.2, 0.4, 0.6, 0.8, 1].map((f) => <polygon key={f} points={poly(() => f)} className={styles.ring} />)}
+      {items.map((_, i) => <line key={i} x1={CX} y1={CY} x2={pt(i, 1)[0]} y2={pt(i, 1)[1]} className={styles.spoke} />)}
+      <g className={styles.shape} style={{ transformOrigin: `${CX}px ${CY}px` }}>
+        <polygon points={poly((i) => levelOf(items[i].level) / 5)} className={styles.area} />
+        {items.map((sk, i) => { const [x, y] = pt(i, levelOf(sk.level) / 5); return <circle key={i} cx={x} cy={y} r="4.5" className={styles.node} />; })}
+      </g>
+      {items.map((sk, i) => {
+        const [x, y] = pt(i, 1.0);
+        const a = (-90 + (i * 360) / n) * (Math.PI / 180);
+        const cx = Math.cos(a), cy = Math.sin(a);
+        const lx = x + cx * 16, ly = y + cy * 16;
+        const anchor = cx > 0.3 ? 'start' : cx < -0.3 ? 'end' : 'middle';
+        const lines = wrap(sk.name);
+        const top = ly - (lines.length * 14 + 12) / 2 + 11 + (cy < -0.5 ? -6 : cy > 0.5 ? 6 : 0);
+        return (
+          <text key={i} x={lx} y={top} textAnchor={anchor} className={styles.lab}>
+            {lines.map((t, k) => <tspan key={k} x={lx} dy={k ? 14 : 0} className={styles.labName}>{t}</tspan>)}
+            <tspan x={lx} dy="13" className={styles.labLevel}>{sk.level.toLowerCase()}</tspan>
+          </text>
+        );
+      })}
+    </svg>
+  );
+}
 
 const helpLines: Line[] = [
   { kind: 'text', text: 'commands' },
@@ -120,10 +161,7 @@ export default function Skills() {
 
   const showAll = useCallback(() => {
     const out: Line[] = [];
-    categories.forEach((c, k) => {
-      if (k) out.push({ kind: 'gap' });
-      out.push({ kind: 'head', text: c.label.toLowerCase() }, ...rowsFor(c.id));
-    });
+    categories.forEach((c) => out.push({ kind: 'radar', group: c.id, text: c.label.toLowerCase() }));
     run('skills --all', out, 'all');
   }, [run]);
 
@@ -198,7 +236,7 @@ export default function Skills() {
             </div>
           </div>
 
-          <div className={styles.body} ref={bodyRef} aria-live="polite">
+          <div className={`${styles.body} ${group === 'all' ? styles.bodyAll : ''}`} ref={bodyRef} aria-live="polite">
             {(cmd || typing) && (
               <p className={styles.cmdLine}>
                 <span className={styles.prompt}>{PROMPT}</span> {cmd}
@@ -209,13 +247,8 @@ export default function Skills() {
               if (ln.kind === 'gap') return <div key={k} className={styles.gap} />;
               if (ln.kind === 'head') return <p key={k} className={styles.head}># {ln.text}</p>;
               if (ln.kind === 'text') return <p key={k} className={styles.text}>{ln.text}</p>;
-              return (
-                <div key={k} className={styles.row}>
-                  <span className={styles.name}>{ln.text}</span>
-                  <span className={styles.meter} aria-hidden="true">{[1, 2, 3, 4, 5].map((q) => <i key={q} className={q <= (ln.lv ?? 3) ? styles.on : ''} />)}</span>
-                  <span className={styles.level}>{ln.level?.toLowerCase()}</span>
-                </div>
-              );
+              if (ln.kind === 'radar') return <div key={k} className={styles.radarWrap}>{ln.text && <p className={styles.head}># {ln.text}</p>}<Radar id={ln.group as string} /></div>;
+              return null;
             })}
           </div>
 
