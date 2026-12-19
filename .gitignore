@@ -7,3 +7,6 @@ out
 .env*
 media-originals
 .next-*
+
+.vercel
+.env*
