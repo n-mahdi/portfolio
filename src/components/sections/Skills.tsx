@@ -111,7 +111,6 @@ function Radar({ id }: { id: string }) {
 const helpLines: Line[] = [
   { kind: 'text', text: 'commands' },
   { kind: 'text', text: '  skills --group <name>   professional, technical, embedded, languages, interests' },
-  { kind: 'text', text: '  skills --all            everything, grouped' },
   { kind: 'text', text: '  clear                   wipe the screen' },
 ];
 
@@ -159,12 +158,6 @@ export default function Skills() {
     run(`skills --group ${c.id}`, rowsFor(c.id), c.id);
   }, [run]);
 
-  const showAll = useCallback(() => {
-    const out: Line[] = [];
-    categories.forEach((c) => out.push({ kind: 'radar', group: c.id, text: c.label.toLowerCase() }));
-    run('skills --all', out, 'all');
-  }, [run]);
-
   // first screen, then it walks through the groups by itself while on screen and untouched
   useEffect(() => {
     showGroup(0);
@@ -191,8 +184,6 @@ export default function Skills() {
     if (!raw) return;
     if (raw === 'clear') { token.current += 1; setCmd(''); setLines([]); setGroup(null); setTyping(false); return; }
     if (raw === 'help' || raw === '?') { run('help', helpLines, null); return; }
-    const all = /^(skills\s+)?(--all|all)$/.test(raw);
-    if (all) { showAll(); return; }
     const word = raw.replace(/^skills\s+(--group\s+)?/, '').replace(/^--group\s+/, '');
     const idx = categories.findIndex((c) => c.id.startsWith(word) && word.length > 0);
     if (idx >= 0) { showGroup(idx); return; }
@@ -225,14 +216,6 @@ export default function Skills() {
                   {c.label.toLowerCase()}
                 </button>
               ))}
-              <button
-                role="tab"
-                aria-selected={group === 'all'}
-                className={`${styles.tab} ${group === 'all' ? styles.tabOn : ''}`}
-                onClick={(e) => { e.stopPropagation(); touched.current = true; showAll(); }}
-              >
-                all
-              </button>
             </div>
           </div>
 
