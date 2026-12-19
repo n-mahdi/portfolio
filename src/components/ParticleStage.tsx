@@ -8,7 +8,7 @@ import { gsap } from 'gsap';
  * One particle system for the whole opening.
  *  - Before "Enter my world": a slowly turning grain sphere (planet, Bloch sphere).
  *  - On enter: every point flies to its place in a portrait cut out from avatar.jpg.
- *  - After: the portrait is a point cloud you can drag to turn; the cursor pushes points away.
+ *  - After: the portrait is a point cloud you can drag to turn; the cursor no longer pushes points away.
  * Idea borrowed from Keita Yamada's grain and Egor Galiy's glowing figure; the code is original.
  */
 
@@ -52,12 +52,7 @@ const VERT = /* glsl */ `
     float arc = sin(e*3.14159);
     pos += vec3(dir.y, -dir.x, dir.z*0.5) * arc * (120.0 + aRand.y*260.0);
 
-    // the cursor pushes points away
-    vec2 d = pos.xy - (uMouse.xy - vec2(0.0, uScroll));
-    float dist = length(d);
-    float push = smoothstep(uMouse.z, 0.0, dist);
-    pos.xy += normalize(d + vec2(0.0001)) * push * push * 70.0;
-    pos.z += push * 40.0;
+    float push = 0.0; // the cursor no longer pushes points away
 
     float bf = smoothstep(uH*uFadeY.x, uH*uFadeY.y, pos.y);
     pos.y += uScroll;
