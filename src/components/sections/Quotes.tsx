@@ -5,9 +5,9 @@ import styles from './Quotes.module.css';
 
 // one saying per photo; the photos are decoration, so they carry no claims of their own
 const sayings = [
-  { topic: 'Philosophy', quote: 'A blank canvas ready to create.', image: '/images/blankcanvas.png', focus: '50% 30%' },
+  { topic: 'Philosophy', quote: 'A blank canvas ready to create.', image: '/images/quotes/philosophy-studio.jpg', focus: '50% 55%' },
   { topic: 'On the court', quote: 'You will get hit. Forget it fast, learn from it, and play the next point.', image: '/images/sports/match-stance.jpg', focus: '36% 40%' },
-  { topic: 'On work', quote: 'I went from running shops to building products. It was all the same job: look after the people in front of you.', image: '/images/experience/nexus.JPEG', focus: '50% 55%' },
+  { topic: 'On work', quote: 'I went from running shops to building products. It was all the same job: look after the people in front of you.', image: '/images/quotes/work-counter.jpg', focus: '60% 40%' },
   { topic: 'Why communications', quote: "I picked my degree because of quantum computing, and I'm still curious about it.", image: '/images/signal-tower-dusk.jpg', focus: '50% 75%' },
 ];
 
@@ -17,6 +17,7 @@ export default function Quotes() {
   const visible = useRef(false);
   const touched = useRef(false);
   const hovering = useRef(false);
+  const dwell = useRef(0);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -68,7 +69,8 @@ export default function Quotes() {
             tabIndex={i === active ? 0 : -1}
             className={`${styles.topic} ${i === active ? styles.topicOn : ''}`}
             onClick={() => pick(i)}
-            onPointerEnter={(e) => { if (e.pointerType === 'mouse') pick(i); }}
+            onPointerEnter={(e) => { if (e.pointerType === 'mouse') { window.clearTimeout(dwell.current); dwell.current = window.setTimeout(() => pick(i), 140); } }}
+            onPointerLeave={() => window.clearTimeout(dwell.current)}
           >
             <span className={styles.num}>{String(i + 1).padStart(2, '0')}</span>
             <span>{s.topic}</span>
