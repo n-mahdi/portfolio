@@ -24,11 +24,13 @@ export default function MotionEffects({ ready }: { ready: boolean }) {
     if (fine) {
       const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95 });
       lenis.on('scroll', ScrollTrigger.update);
+      (window as unknown as { __lenis?: Lenis }).__lenis = lenis; // so a section can shift the scroll position without fighting the smoothing
       const tick = (time: number) => lenis.raf(time * 1000);
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
       cleanups.push(() => {
         gsap.ticker.remove(tick);
+        delete (window as unknown as { __lenis?: Lenis }).__lenis;
         lenis.destroy();
       });
     }

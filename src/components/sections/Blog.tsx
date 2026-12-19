@@ -303,7 +303,16 @@ export default function Blog() {
   useLayoutEffect(() => {
     if (selectedPost || !heightBefore.current) return;
     const sec = sectionEl.current;
-    if (sec) window.scrollBy(0, -(heightBefore.current - sec.offsetHeight));
+    if (sec) {
+      const d = heightBefore.current - sec.offsetHeight;
+      const lenis = (window as unknown as { __lenis?: { animatedScroll: number; targetScroll: number; scrollTo: (y: number, o: object) => void; isScrolling: boolean | string } }).__lenis;
+      const target = lenis ? lenis.targetScroll - d : 0;
+      const moving = !!lenis && !!lenis.isScrolling;
+      // shift the smooth scroller's current position, then aim it at the shifted target, so its momentum carries on from where it was
+      if (lenis) lenis.animatedScroll -= d;
+      window.scrollTo(0, window.scrollY - d);
+      if (lenis && moving) lenis.scrollTo(target, { lerp: 0.09, force: true });
+    }
     heightBefore.current = 0;
   }, [selectedPost]);
 
