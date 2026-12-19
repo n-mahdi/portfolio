@@ -42,7 +42,7 @@ export default function Home() {
         <HeroFusion ready={isLoaded} />
         <About />
         <Experience />
-        <Projects />
+        <Skills />
         <PhotoBreak
           image="/images/signal-tower-dusk.jpg"
           alt="A communications tower silhouetted against a teal and orange sunset sky"
@@ -50,7 +50,7 @@ export default function Home() {
           quote="I picked my degree because of quantum computing, and I'm still curious about it."
           focus="50% 75%"
         />
-        <Skills />
+        <Projects />
         <PhotoBreak
           image="/images/sports/match-stance.jpg"
           alt="Me in a ready stance during a match"
