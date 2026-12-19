@@ -69,7 +69,6 @@ export default function Projects() {
   const n = projects.length;
   const STEP = 50; // vh of scrolling per project
   const cur = projects[active];
-  const pad = (k: number) => String(k).padStart(2, '0');
 
   // while pinned, scrolling swaps the project; a thumbnail or the counter jumps to one
   useEffect(() => {
@@ -132,7 +131,6 @@ export default function Projects() {
         </div>
 
         <div className={styles.info} key={cur.id}>
-          <p className={styles.counter}>N°{pad(active + 1)} / {pad(n)}</p>
           <h3 className={styles.name}>{cur.title}</h3>
           <p className={styles.chips}><span>{cur.category}</span><span>{cur.year}</span></p>
           <p className={styles.desc}>{cur.description}</p>

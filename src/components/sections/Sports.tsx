@@ -173,7 +173,7 @@ export default function Sports() {
   useEffect(() => {
     const dock = dockRef.current;
     if (!dock || !window.matchMedia('(pointer: fine)').matches) return;
-    const items = Array.from(dock.querySelectorAll<HTMLElement>('button'));
+    const items = Array.from(dock.querySelectorAll<HTMLElement>('[data-dock]'));
     const move = (e: PointerEvent) => {
       items.forEach((it) => {
         const r = it.getBoundingClientRect();
@@ -235,18 +235,18 @@ export default function Sports() {
           <p className={styles.dockLabel}>Also play{hot ? <> &middot; <b>{hot}</b></> : null}</p>
           <div className={styles.dock} ref={dockRef}>
             {otherSports.map((sp) => (
-              <button
+              <span
                 key={sp.id}
+                data-dock
                 className={styles.dockItem}
+                role="img"
                 aria-label={sp.name}
                 onMouseEnter={() => setHot(sp.name)}
                 onMouseLeave={() => setHot('')}
-                onFocus={() => setHot(sp.name)}
-                onBlur={() => setHot('')}
-                onClick={() => setHot(sp.name)}
+                onTouchStart={() => setHot(sp.name)}
               >
                 <sp.icon />
-              </button>
+              </span>
             ))}
           </div>
         </div>
