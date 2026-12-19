@@ -281,13 +281,14 @@ export default function Blog() {
   const onDown = (e: React.PointerEvent) => {
     const s = st.current;
     s.dragging = true; s.startX = e.clientX; s.startPos = s.target; s.moved = 0;
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   };
   const onMove = (e: React.PointerEvent) => {
     const s = st.current;
     if (!s.dragging) return;
     const dx = e.clientX - s.startX;
     s.moved = Math.max(s.moved, Math.abs(dx));
+    // only grab the pointer once it is really a drag, otherwise a plain click never reaches the book
+    if (s.moved > 6 && !(e.currentTarget as HTMLElement).hasPointerCapture(e.pointerId)) (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     s.target = Math.max(0, Math.min(n - 1, s.startPos - dx / 210));
     kick();
   };
