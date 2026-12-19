@@ -1,148 +1,80 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { LuQuote as FaQuoteLeft, LuQuote as FaQuoteRight } from 'react-icons/lu';
-import ScrollReveal from '@/components/ScrollReveal';
 import styles from './Quotes.module.css';
 
-const quotes = [
-  {
-    text: "A blank canvas ready to create.",
-    author: "Personal Motto",
-    context: "Philosophy",
-  },
-  {
-    text: "You will get hit. Forget it fast, learn from it, and play the next point.",
-    author: "On Athletics",
-    context: "Sports",
-  },
-  {
-    text: "I went from running shops to building products. It was all the same job: look after the people in front of you.",
-    author: "On Work",
-    context: "Experience",
-  },
-  {
-    text: "I picked my degree because of quantum computing, and I'm still curious about it.",
-    author: "On Curiosity",
-    context: "Passion",
-  },
+// one saying per photo; the photos are decoration, so they carry no claims of their own
+const sayings = [
+  { topic: 'Philosophy', quote: 'A blank canvas ready to create.', image: '/images/blankcanvas.png', focus: '50% 30%' },
+  { topic: 'On the court', quote: 'You will get hit. Forget it fast, learn from it, and play the next point.', image: '/images/sports/match-stance.jpg', focus: '36% 40%' },
+  { topic: 'On work', quote: 'I went from running shops to building products. It was all the same job: look after the people in front of you.', image: '/images/experience/nexus.JPEG', focus: '50% 55%' },
+  { topic: 'Why communications', quote: "I picked my degree because of quantum computing, and I'm still curious about it.", image: '/images/signal-tower-dusk.jpg', focus: '50% 75%' },
 ];
 
 export default function Quotes() {
-  const [activeQuote, setActiveQuote] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
+  const [active, setActive] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
+  const visible = useRef(false);
+  const touched = useRef(false);
+  const hovering = useRef(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { visible.current = e.isIntersecting; }, { threshold: 0.4 });
+    io.observe(el);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const t = setInterval(() => {
+      if (!reduced && visible.current && !touched.current && !hovering.current) setActive((a) => (a + 1) % sayings.length);
+    }, 7000);
+    return () => { io.disconnect(); clearInterval(t); };
   }, []);
 
-  // Auto-rotate quotes
-  useEffect(() => {
-    if (!isVisible) return;
-    
-    const interval = setInterval(() => {
-      setActiveQuote((prev) => (prev + 1) % quotes.length);
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [isVisible]);
+  const pick = (i: number) => { touched.current = true; setActive(i); };
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); pick((active + 1) % sayings.length); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); pick((active + sayings.length - 1) % sayings.length); }
+  };
 
   return (
-    <section ref={sectionRef} className={styles.quotes}>
-      {/* Background Elements */}
-      <div className={styles.background}>
-        <div className={styles.gradientOrb1} />
-        <div className={styles.gradientOrb2} />
-        <div className={styles.gridPattern} />
+    <section
+      ref={sectionRef}
+      className={styles.quotes}
+      aria-label="Words that inspire"
+      onPointerEnter={() => { hovering.current = true; }}
+      onPointerLeave={() => { hovering.current = false; }}
+    >
+      <div className={styles.photos} aria-hidden="true">
+        {sayings.map((s, i) => (
+          <div
+            key={s.topic}
+            className={`${styles.photo} ${i === active ? styles.photoOn : ''}`}
+            style={{ backgroundImage: `url(${s.image})`, backgroundPosition: s.focus }}
+          />
+        ))}
+        <div className={styles.shade} />
       </div>
 
-      {/* Large Background Text */}
-      <div className={styles.bgText}>
-        <span>WORDS</span>
-        <span>THAT</span>
-        <span>INSPIRE</span>
+      <div className={styles.inner}>
+        <p className={styles.label}>Words that inspire</p>
+        <blockquote className={styles.quote} key={active} aria-live="polite">{sayings[active].quote}</blockquote>
       </div>
 
-      <div className="container-wide">
-        {/* Section Label */}
-        <ScrollReveal direction="up">
-          <div className={styles.sectionLabel}>
-            <span className="section-label">Philosophy</span>
-          </div>
-        </ScrollReveal>
-
-        {/* Quote Carousel */}
-        <div className={styles.carouselWrapper}>
-          <div 
-            className={styles.quoteTrack}
-            style={{ transform: `translateX(-${activeQuote * 100}%)` }}
+      <div className={styles.topics} role="tablist" aria-label="Sayings" onKeyDown={onKey}>
+        {sayings.map((s, i) => (
+          <button
+            key={s.topic}
+            role="tab"
+            aria-selected={i === active}
+            tabIndex={i === active ? 0 : -1}
+            className={`${styles.topic} ${i === active ? styles.topicOn : ''}`}
+            onClick={() => pick(i)}
+            onPointerEnter={(e) => { if (e.pointerType === 'mouse') pick(i); }}
           >
-            {quotes.map((quote, index) => (
-              <div
-                key={index}
-                className={styles.quote}
-              >
-                <div className={styles.quoteInner}>
-                  <div className={styles.quoteIconLeft}>
-                    <FaQuoteLeft />
-                  </div>
-                  
-                  <div className={styles.quoteContent}>
-                    <blockquote className={styles.quoteText}>
-                      {quote.text}
-                    </blockquote>
-                    
-                    <div className={styles.quoteMeta}>
-                      <span className={styles.quoteContext}>{quote.context}</span>
-                      <span className={styles.quoteAuthor}>— {quote.author}</span>
-                    </div>
-                  </div>
-
-                  <div className={styles.quoteIconRight}>
-                    <FaQuoteRight />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Navigation Dots */}
-        <div className={styles.navigation}>
-          {quotes.map((_, index) => (
-            <button
-              key={index}
-              className={`${styles.navDot} ${activeQuote === index ? styles.active : ''}`}
-              onClick={() => setActiveQuote(index)}
-              aria-label={`Go to quote ${index + 1}`}
-            />
-          ))}
-        </div>
-
-        {/* Quote Counter */}
-        <div className={styles.counter}>
-          <span className={styles.currentNumber}>
-            {String(activeQuote + 1).padStart(2, '0')}
-          </span>
-          <span className={styles.divider}>/</span>
-          <span className={styles.totalNumber}>
-            {String(quotes.length).padStart(2, '0')}
-          </span>
-        </div>
+            <span className={styles.num}>{String(i + 1).padStart(2, '0')}</span>
+            <span>{s.topic}</span>
+          </button>
+        ))}
       </div>
     </section>
   );
