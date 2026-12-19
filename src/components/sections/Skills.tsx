@@ -175,6 +175,21 @@ export default function Skills() {
     return () => { io.disconnect(); clearInterval(t); token.current += 1; };
   }, [showGroup]);
 
+  // wheel over the terminal scrolls its own content first, the page only moves once it hits the top or bottom
+  useEffect(() => {
+    const el = bodyRef.current;
+    if (!el) return;
+    const wheel = (e: WheelEvent) => {
+      const room = el.scrollHeight - el.clientHeight;
+      if (room <= 1) return;
+      const goingDown = e.deltaY > 0;
+      const canMove = goingDown ? el.scrollTop < room - 1 : el.scrollTop > 0;
+      if (canMove) e.stopPropagation();
+    };
+    el.addEventListener('wheel', wheel, { passive: true });
+    return () => el.removeEventListener('wheel', wheel);
+  }, []);
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const raw = value.trim().toLowerCase();
@@ -219,7 +234,7 @@ export default function Skills() {
             </div>
           </div>
 
-          <div className={`${styles.body} ${group === 'all' ? styles.bodyAll : ''}`} ref={bodyRef} aria-live="polite" data-lenis-prevent>
+          <div className={`${styles.body} ${group === 'all' ? styles.bodyAll : ''}`} ref={bodyRef} aria-live="polite">
             {(cmd || typing) && (
               <p className={styles.cmdLine}>
                 <span className={styles.prompt}>{PROMPT}</span> {cmd}
