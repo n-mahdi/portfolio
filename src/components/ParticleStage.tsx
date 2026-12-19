@@ -256,7 +256,8 @@ export default function ParticleStage({ entered, settled }: Props) {
           aPortrait[i * 3] = x; aPortrait[i * 3 + 1] = y; aPortrait[i * 3 + 2] = z;
         }
         // the skyline spans most of the width and stands on a ground line just above the big name
-        const S = vw * (mobile ? 0.46 : 0.45); // half width
+        let S = vw * (mobile ? 0.46 : 0.45); // half width
+        let xOff = 0; // sideways shift of the skyline's centre
         let Hs = Math.min(vh * 0.5, S * (mobile ? 1.1 : 0.7));
         let cy = vh / 2 - vh * 0.6; // world y of the ground line
         const nameEl = document.querySelector('[data-intro-name]');
@@ -265,6 +266,11 @@ export default function ParticleStage({ entered, settled }: Props) {
           const top = vh * 0.09;
           let bottom = nameTop - vh * 0.05;
           const btn = document.querySelector('[data-intro-enter]');
+          if (!mobile && btn) { // start right of the button, so the two never overlap
+            const left = btn.getBoundingClientRect().right + vw * 0.025, right = vw * 0.94;
+            S = (right - left) / 2; xOff = (left + right) / 2 - vw / 2;
+            Hs = Math.min(vh * 0.5, S * 0.7);
+          }
           if (mobile && btn) bottom = Math.min(bottom, btn.getBoundingClientRect().top - vh * 0.02); // on a phone the button sits full width, so stand on top of it
           if (bottom - top > 80) { Hs = Math.min(Hs, (bottom - top) * 0.98); cy = vh / 2 - bottom; }
         }
@@ -279,8 +285,7 @@ export default function ParticleStage({ entered, settled }: Props) {
         // soft filler buildings first, so the landmarks stand in front of them
         for (let x = -S * 1.02; x < S * 1.02; ) {
           const w = Hs * (0.035 + rnd() * 0.05), edge = Math.abs(x / S);
-          const lowLeft = !mobile && x < -S * 0.6 ? 0.18 : 1; // keep the enter button clear
-          const h = Hs * (0.1 + rnd() * 0.3) * (1 - edge * 0.35) * lowLeft;
+          const h = Hs * (0.1 + rnd() * 0.3) * (1 - edge * 0.35);
           add(x + w / 2, w / 2, 0, h, (rnd() - 0.5) * Hs * 0.5);
           x += w * (0.9 + rnd() * 0.5);
         }
@@ -334,7 +339,7 @@ export default function ParticleStage({ entered, settled }: Props) {
           } else { // ground line
             x = (Math.random() * 2 - 1) * S * 1.04; y = -Math.random() * Hs * 0.004; z = (Math.random() - 0.5) * Hs * 0.5;
           }
-          aSphere[i * 3] = x; aSphere[i * 3 + 1] = y; aSphere[i * 3 + 2] = z;
+          aSphere[i * 3] = x + xOff; aSphere[i * 3 + 1] = y; aSphere[i * 3 + 2] = z;
         }
       };
 
