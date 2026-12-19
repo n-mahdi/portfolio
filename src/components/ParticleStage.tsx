@@ -6,7 +6,7 @@ import { gsap } from 'gsap';
 
 /**
  * One particle system for the whole opening.
- *  - Before "Enter my world": a slowly turning grain sphere (planet, Bloch sphere).
+ *  - Before "Enter my world": a slowly turning signal tower of points, with pulsing signal arcs.
  *  - On enter: every point flies to its place in a portrait cut out from avatar.jpg.
  *  - After: the portrait is a point cloud you can drag to turn; the cursor no longer pushes points away.
  * Idea borrowed from Keita Yamada's grain and Egor Galiy's glowing figure; the code is original.
@@ -17,8 +17,9 @@ const VERT = /* glsl */ `
   attribute vec3 aPortrait;
   attribute vec3 aColor;
   attribute vec2 aRand; // x: delay, y: size jitter
-  attribute float aFeat; // 0 grain, 1 ring, 2 and 3 axes, 4 state arrow, 5 arrow tip
+  attribute float aFeat; // 0 tower legs and mast, 1 cross braces, 2 signal arcs, 3 beacon, 4 ground disc
   uniform float uSphereY;
+  uniform vec2 uArc;      // y of the arcs' centre, and the outer arc radius
   uniform float uMorph;
   uniform float uTime;
   uniform vec2 uRot;      // portrait rotation (x tilt, y turn)
@@ -32,6 +33,7 @@ const VERT = /* glsl */ `
   varying vec3 vColor;
   varying float vAlpha;
   varying float vFeat;
+  varying float vMixF;
 
   mat3 rotY(float a){ float c=cos(a), s=sin(a); return mat3(c,0.,-s, 0.,1.,0., s,0.,c); }
   mat3 rotX(float a){ float c=cos(a), s=sin(a); return mat3(1.,0.,0., 0.,c,s, 0.,-s,c); }
@@ -40,7 +42,7 @@ const VERT = /* glsl */ `
 
   void main(){
     // sphere: turns slowly, breathes a little
-    vec3 sp = rotY(uTime*0.14) * rotX(0.35) * aSphere;
+    vec3 sp = rotY(uTime*0.16) * rotX(0.1) * aSphere;
     sp *= 1.0 + 0.012*sin(uTime*1.3 + aRand.x*40.0);
     float born = smoothstep(aRand.x*0.55, aRand.x*0.55 + 0.45, uIntro);
     sp *= mix(0.6, 1.0, smoothstep(0.0, 1.0, uIntro)) + (1.0 - born)*0.08;
@@ -68,14 +70,20 @@ const VERT = /* glsl */ `
     gl_Position = projectionMatrix * mv;
 
     float sizeBase = mix(2.0, 2.9, aRand.y);
-    float feat = (1.0 - e) * step(0.5, aFeat);
-    float tipBoost = step(4.5, aFeat) * (1.0 - e);
-    gl_PointSize = sizeBase * uPx * (1.0 + (1.0-e)*0.2 + push*0.8 + feat*0.25 + tipBoost*1.6);
-    vFeat = aFeat * (1.0 - e);
+    float beacon = step(2.5, aFeat) * step(aFeat, 3.5) * (1.0 - e);
+    gl_PointSize = sizeBase * uPx * (1.0 + (1.0-e)*0.2 + push*0.8 + beacon*1.8);
+    vFeat = aFeat;
+    vMixF = 1.0 - e;
+    // signal arcs pulse outward from the mast
+    float pulse = 1.0;
+    if (aFeat > 1.5 && aFeat < 2.5) {
+      float rr = length(aSphere - vec3(0.0, uArc.x, 0.0)) / uArc.y;
+      pulse = 0.3 + 0.7 * pow(0.5 + 0.5 * sin(6.2832 * (rr * 1.4 - uTime * 0.45)), 2.0);
+    }
 
     vColor = aColor;
     // portrait fades out toward the bottom of the first screen so the stats stay readable
-    vAlpha = uFade * born * mix(0.9, 1.0, aRand.y) * mix(1.0, bf, e);
+    vAlpha = uFade * born * mix(0.9, 1.0, aRand.y) * mix(1.0, bf, e) * mix(1.0, pulse, 1.0 - e);
   }
 `;
 
@@ -83,13 +91,21 @@ const FRAG = /* glsl */ `
   varying vec3 vColor;
   varying float vAlpha;
   varying float vFeat;
+  varying float vMixF;
   void main(){
     vec2 c = gl_PointCoord - 0.5;
     float r = length(c);
     float a = smoothstep(0.5, 0.18, r);
     vec3 col = vColor;
-    if (vFeat > 0.5 && vFeat < 3.5) col = mix(col, vec3(0.55, 0.72, 1.0), 0.85);   // ring and axes: cool blue
-    else if (vFeat >= 3.5) col = mix(col, vec3(1.0, 0.8, 0.3), 0.95);               // state arrow: gold
+    vec3 blue = vec3(0.6, 0.76, 1.0);
+    vec3 gold = vec3(1.0, 0.8, 0.3);
+    vec3 tint = col;
+    if (vFeat < 0.5) tint = mix(col, vec3(0.92, 0.95, 1.0), 0.6);
+    else if (vFeat < 1.5) tint = blue;
+    else if (vFeat < 2.5) tint = gold;
+    else if (vFeat < 3.5) tint = vec3(1.0, 0.9, 0.55);
+    else tint = mix(col, blue, 0.6);
+    col = mix(col, tint, vMixF);
     gl_FragColor = vec4(col, a * vAlpha);
   }
 `;
@@ -144,6 +160,7 @@ export default function ParticleStage({ entered, settled }: Props) {
       uFade: { value: 1 },
       uIntro: { value: 1 },
       uSphereY: { value: 0 },
+      uArc: { value: new THREE.Vector2(0, 1) },
       uH: { value: 800 },
       uFadeY: { value: new THREE.Vector2(-0.47, -0.14) },
     };
@@ -244,7 +261,7 @@ export default function ParticleStage({ entered, settled }: Props) {
           aPortrait[i * 3] = x; aPortrait[i * 3 + 1] = y; aPortrait[i * 3 + 2] = z;
         }
         let R = Math.min(vw, vh) * (mobile ? 0.3 : 0.28);
-        let cy = vh * 0.07;
+        let cy = vh * 0.07 - R * 0.27;
         // before entering, keep the whole sphere above the big name so they never overlap
         const nameEl = document.querySelector('[data-intro-name]');
         if (nameEl && !propsRef.current.entered) {
@@ -252,36 +269,50 @@ export default function ParticleStage({ entered, settled }: Props) {
           const top = vh * 0.09;
           const bottom = nameTop - vh * 0.04;
           if (bottom - top > 80) {
-            R = Math.min(R, (bottom - top) / 2.6); // room for the axes that stick out past the poles
-            cy = vh / 2 - (top + R * 1.3); // world y is up, so this is how far above the middle the centre sits
+            R = Math.min(R, (bottom - top) / 2.6); // the tower spans about 2.6 R, top of the arcs to the ground
+            cy = vh / 2 - (top + R * 1.55); // world y is up; the origin sits at the tower's mid-height
           }
         }
         uniforms.uSphereY.value = cy;
-        const L = new THREE.Vector3(0.55, 0.6, 0.6).normalize();
-        const arrow = new THREE.Vector3(0.55, 0.62, 0.56).normalize();
+        const baseY = -1.0 * R, topY = 0.55 * R, mastTop = 1.0 * R;
+        const arcY = 0.78 * R, arcMax = 0.82 * R;
+        uniforms.uArc.value.set(arcY, arcMax);
+        const halfW = (h: number) => R * (0.34 * Math.pow(1 - h, 0.9) + 0.045); // the lattice narrows toward the top
+        const legs = [[1, 1], [-1, 1], [-1, -1], [1, -1]];
+        const levels = 9;
         for (let i = 0; i < N; i++) {
           let x = 0, y = 0, z = 0;
           const f = aFeat[i];
           if (f === 0) {
-            let v: THREE.Vector3, tries = 0;
-            do {
-              const u = Math.random() * 2 - 1, t = Math.random() * Math.PI * 2, q = Math.sqrt(1 - u * u);
-              v = new THREE.Vector3(q * Math.cos(t), u, q * Math.sin(t));
-              tries++;
-            } while (Math.random() > 0.12 + 0.88 * Math.pow(Math.max(0, v.dot(L)) * 0.5 + 0.5, 2.2) && tries < 12);
-            const rr = R * (1 + (Math.random() - 0.5) * 0.035);
-            x = v.x * rr; y = v.y * rr; z = v.z * rr;
-          } else if (f === 1) { // equator
-            const t = Math.random() * Math.PI * 2;
-            x = Math.cos(t) * R * 1.005; z = Math.sin(t) * R * 1.005;
-          } else if (f === 2) { // vertical axis, a little past both poles
-            y = (Math.random() * 2 - 1) * R * 1.3;
-          } else if (f === 3) { // horizontal axis
-            if (i % 2) x = (Math.random() * 2 - 1) * R * 1.3; else z = (Math.random() * 2 - 1) * R * 1.3;
-          } else { // state arrow from the centre to a point on the surface; f 5 is the bright tip
-            const k = f === 5 ? 1 : Math.random();
-            x = arrow.x * R * 1.02 * k; y = arrow.y * R * 1.02 * k; z = arrow.z * R * 1.02 * k;
-            if (f === 5) { x += (Math.random() - 0.5) * R * 0.07; y += (Math.random() - 0.5) * R * 0.07; z += (Math.random() - 0.5) * R * 0.07; }
+            if (Math.random() < 0.8) { // one of the four legs
+              const h = Math.random(), c = legs[Math.floor(Math.random() * 4)], w = halfW(h);
+              x = c[0] * w; z = c[1] * w; y = baseY + h * (topY - baseY);
+            } else { // the mast above the lattice
+              y = topY + Math.random() * (mastTop - topY); x = (Math.random() - 0.5) * R * 0.025; z = (Math.random() - 0.5) * R * 0.025;
+            }
+          } else if (f === 1) { // diagonals and rings between the legs
+            const k = Math.floor(Math.random() * levels), h0 = k / levels, h1 = (k + 1) / levels;
+            const side = Math.floor(Math.random() * 4), a = legs[side], b = legs[(side + 1) % 4];
+            const t = Math.random();
+            if (Math.random() < 0.35) { // horizontal ring at the level
+              const w = halfW(h0);
+              x = (a[0] + (b[0] - a[0]) * t) * w; z = (a[1] + (b[1] - a[1]) * t) * w; y = baseY + h0 * (topY - baseY);
+            } else { // diagonal, alternating direction so they make an X
+              const flip = Math.random() < 0.5;
+              const w0 = halfW(h0), w1 = halfW(h1);
+              const sa = flip ? a : b, sb = flip ? b : a;
+              x = (sa[0] * w0) * (1 - t) + (sb[0] * w1) * t; z = (sa[1] * w0) * (1 - t) + (sb[1] * w1) * t;
+              y = baseY + (h0 + (h1 - h0) * t) * (topY - baseY);
+            }
+          } else if (f === 2) { // signal arcs, rings of dots opening outward from the mast
+            const q = Math.random(), ring = q < 0.08 ? 0 : q < 0.24 ? 1 : q < 0.5 ? 2 : 3, r = arcMax * (0.32 + ring * 0.22); // outer rings get more points so density looks even
+            const az = Math.random() * Math.PI * 2, el = (Math.random() - 0.35) * 1.5;
+            x = Math.cos(az) * Math.cos(el) * r; z = Math.sin(az) * Math.cos(el) * r; y = arcY + Math.sin(el) * r * 0.9;
+          } else if (f === 3) { // beacon at the very top
+            x = (Math.random() - 0.5) * R * 0.06; y = mastTop + (Math.random() - 0.3) * R * 0.05; z = (Math.random() - 0.5) * R * 0.06;
+          } else { // ground disc
+            const t = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * R * 0.75;
+            x = Math.cos(t) * r; z = Math.sin(t) * r; y = baseY - 0.02 * R;
           }
           aSphere[i * 3] = x; aSphere[i * 3 + 1] = y; aSphere[i * 3 + 2] = z;
         }
@@ -301,9 +332,9 @@ export default function ParticleStage({ entered, settled }: Props) {
         aColor[i * 3 + 2] = Math.min(1.2, tint[2]) * (1 - rim) + gold[2] * rim * 0.95;
         aRand[i * 2] = Math.random();
         aRand[i * 2 + 1] = Math.random();
-        // a few points draw the Bloch sphere's equator, axes and state arrow
+        // each point belongs to one part of the signal tower
         const f = Math.random();
-        aFeat[i] = f < 0.05 ? 1 : f < 0.075 ? 2 : f < 0.1 ? 3 : f < 0.122 ? 4 : f < 0.128 ? 5 : 0;
+        aFeat[i] = f < 0.2 ? 0 : f < 0.42 ? 1 : f < 0.46 ? 0 : f < 0.47 ? 3 : f < 0.58 ? 4 : 2;
       }
       layout();
 
