@@ -672,7 +672,6 @@ html {
 }
 #skills::before { background-image: url('/images/kl-night.jpg'); background-position: center 30%; opacity: 0.16; }
 #blog::before { background-image: url('/images/signal-tower-dusk.jpg'); background-position: center 70%; opacity: 0.14; }
-#contact::before { background-image: url('/images/kl-night.jpg'); background-position: center 70%; opacity: 0.28; }
 #experience::before { background-image: url('/images/journey-bg.jpg'); opacity: 0.16; }
 
 
