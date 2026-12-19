@@ -21,7 +21,11 @@ export default function PlanetKL({ className }: { className?: string }) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const t0 = performance.now();
-    let pts: { lon: number; lat: number; land: boolean }[] = [];
+    let lonR = new Float32Array(0), latS = new Float32Array(0), latC = new Float32Array(0), isLand = new Uint8Array(0);
+    let bx: Float32Array[] = [];
+    const cnt = new Int32Array(9);
+    let ready = false;
+    let lastDraw = 0;
     const stars = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), a: 0.15 + Math.random() * 0.5, p: Math.random() * 6 }));
 
     const size = () => {
@@ -31,6 +35,8 @@ export default function PlanetKL({ className }: { className?: string }) {
     };
 
     const draw = (now: number) => {
+      if (running && now - lastDraw < 30) { raf = requestAnimationFrame(draw); return; }
+      lastDraw = now;
       const t = (now - t0) / 1000;
       ctx.clearRect(0, 0, w, h);
       for (const s of stars) {
@@ -58,13 +64,25 @@ export default function PlanetKL({ className }: { className?: string }) {
         const z = sp0 * sp + cp0 * cp * Math.cos(dl);
         return { x: cx + R * cp * Math.sin(dl), y: cy - R * (cp0 * sp - sp0 * cp * Math.cos(dl)), z };
       };
-      for (const p of pts) {
-        const q = proj(p.lon, p.lat);
-        if (q.z <= 0.02) continue;
-        if (q.y < -4) continue;
-        const a = Math.pow(q.z, 0.6);
-        if (p.land) { ctx.fillStyle = `rgba(104,214,205,${0.3 + a * 0.7})`; ctx.fillRect(q.x, q.y, 2.4, 2.4); }
-        else { ctx.fillStyle = `rgba(120,160,200,${0.05 + a * 0.12})`; ctx.fillRect(q.x, q.y, 1.4, 1.4); }
+      // project every dot into a few brightness buckets, then draw each bucket with one fill style
+      const n = lonR.length, LB = 6, OB = 3;
+      cnt.fill(0);
+      for (let i = 0; i < n; i++) {
+        const dl = lonR[i] - l0, cd = Math.cos(dl);
+        const z = sp0 * latS[i] + cp0 * latC[i] * cd;
+        if (z <= 0.02) continue;
+        const y = cy - R * (cp0 * latS[i] - sp0 * latC[i] * cd);
+        if (y < -4) continue;
+        const x = cx + R * latC[i] * Math.sin(dl);
+        const a = Math.sqrt(z);
+        const bk = isLand[i] ? Math.min(LB - 1, (a * LB) | 0) : LB + Math.min(OB - 1, (a * OB) | 0);
+        const c = cnt[bk]; bx[bk][c * 2] = x; bx[bk][c * 2 + 1] = y; cnt[bk] = c + 1;
+      }
+      for (let bk = 0; bk < LB + OB; bk++) {
+        const land = bk < LB, lvl = land ? bk : bk - LB, steps = land ? LB : OB, f = (lvl + 0.5) / steps;
+        ctx.fillStyle = land ? `rgba(104,214,205,${0.3 + f * 0.7})` : `rgba(120,160,200,${0.05 + f * 0.12})`;
+        const sz = land ? 2.4 : 1.4, arr = bx[bk];
+        for (let j = 0, m = cnt[bk]; j < m; j++) ctx.fillRect(arr[j * 2], arr[j * 2 + 1], sz, sz);
       }
 
       // the pin
@@ -96,7 +114,7 @@ export default function PlanetKL({ className }: { className?: string }) {
       oc.fillStyle = '#fff'; oc.beginPath(); geoPath(proj, oc)(land as never); oc.fill();
       const px = oc.getImageData(0, 0, mw, mh).data;
       const N = window.innerWidth < 760 ? 12000 : 24000, gold = Math.PI * (3 - Math.sqrt(5));
-      pts = [];
+      const lons: number[] = [], lats: number[] = [], lflags: number[] = [];
       for (let i = 0; i < N; i++) {
         const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = gold * i;
         const lat = (Math.asin(y) * 180) / Math.PI;
@@ -104,8 +122,14 @@ export default function PlanetKL({ className }: { className?: string }) {
         lon = ((lon + 540) % 360) - 180;
         const mx = Math.min(mw - 1, Math.max(0, Math.floor(((lon + 180) / 360) * mw)));
         const my = Math.min(mh - 1, Math.max(0, Math.floor(((90 - lat) / 180) * mh)));
-        pts.push({ lon, lat, land: px[(my * mw + mx) * 4 + 3] > 128 });
+        const isL = px[(my * mw + mx) * 4 + 3] > 128;
+        if (!isL && i % 3 !== 0) continue; // ocean dots are faint, a third of them is plenty
+        lons.push((lon * Math.PI) / 180); lats.push((lat * Math.PI) / 180); lflags.push(isL ? 1 : 0);
       }
+      lonR = Float32Array.from(lons); latS = Float32Array.from(lats, (v) => Math.sin(v)); latC = Float32Array.from(lats, (v) => Math.cos(v));
+      isLand = Uint8Array.from(lflags);
+      bx = Array.from({ length: 9 }, () => new Float32Array(lons.length * 2));
+      ready = true;
       if (reduced) draw(t0 + 1500);
     };
 
@@ -117,7 +141,7 @@ export default function PlanetKL({ className }: { className?: string }) {
       if (!e.isIntersecting) { running = false; cancelAnimationFrame(raf); }
     });
     io.observe(canvas);
-    const redraw = () => { size(); if (pts.length) draw(reduced ? t0 + 1500 : performance.now()); };
+    const redraw = () => { size(); if (ready) draw(reduced ? t0 + 1500 : performance.now()); };
     const ro = new ResizeObserver(redraw);
     ro.observe(canvas);
     window.addEventListener('resize', redraw);

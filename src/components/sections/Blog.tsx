@@ -311,7 +311,7 @@ export default function Blog() {
       // shift the smooth scroller's current position, then aim it at the shifted target, so its momentum carries on from where it was
       if (lenis) lenis.animatedScroll -= d;
       window.scrollTo(0, window.scrollY - d);
-      if (lenis && moving) lenis.scrollTo(target, { lerp: 0.09, force: true });
+      if (lenis && moving) lenis.scrollTo(target, { lerp: 0.13, force: true });
     }
     heightBefore.current = 0;
   }, [selectedPost]);

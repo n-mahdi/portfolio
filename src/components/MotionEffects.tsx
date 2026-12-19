@@ -22,7 +22,7 @@ export default function MotionEffects({ ready }: { ready: boolean }) {
 
     // 1. Smooth scroll, wired into ScrollTrigger
     if (fine) {
-      const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95 });
+      const lenis = new Lenis({ lerp: 0.13, wheelMultiplier: 1 });
       lenis.on('scroll', ScrollTrigger.update);
       (window as unknown as { __lenis?: Lenis }).__lenis = lenis; // so a section can shift the scroll position without fighting the smoothing
       const tick = (time: number) => lenis.raf(time * 1000);

@@ -24,6 +24,9 @@ export default function NightCity({ className }: { className?: string }) {
     let seed = 7;
     const rnd = () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     const stars = Array.from({ length: 110 }, () => ({ x: rnd(), y: rnd() * 0.62, a: 0.2 + rnd() * 0.6, p: rnd() * 6 }));
+    const wcnt = new Int32Array(6);
+    let wbuf: Float32Array[] = [];
+    let lastDraw = 0;
     let rects: Rect[] = [], masts: { x: number; y0: number; y1: number }[] = [], wins: { x: number; y: number; p: number; s: number; on: boolean }[] = [];
 
     const build = () => {
@@ -62,6 +65,7 @@ export default function NightCity({ className }: { className?: string }) {
           for (let y = r.y0 + chei * 0.6; y < r.y1 - chei * 0.8; y += chei * 1.6)
             wins.push({ x, y, p: rnd() * 6.28, s: 0.5 + rnd() * 1.4, on: rnd() > 0.45 });
       }
+      wbuf = Array.from({ length: 6 }, () => new Float32Array(wins.length * 2));
     };
 
     const size = () => {
@@ -72,6 +76,8 @@ export default function NightCity({ className }: { className?: string }) {
     };
 
     const draw = (now: number) => {
+      if (running && now - lastDraw < 30) { raf = requestAnimationFrame(draw); return; }
+      lastDraw = now;
       const t = (now - t0) / 1000;
       ctx.clearRect(0, 0, w, h);
       const sky = ctx.createLinearGradient(0, 0, 0, h * 0.9);
@@ -91,14 +97,19 @@ export default function NightCity({ className }: { className?: string }) {
       for (const m of masts) { ctx.beginPath(); ctx.moveTo(m.x, m.y0); ctx.lineTo(m.x, m.y1); ctx.stroke(); }
       const blink = 0.5 + 0.5 * Math.sin(t * 2.2);
       for (const m of masts) { ctx.fillStyle = `rgba(255,120,110,${0.4 + 0.6 * blink})`; ctx.beginPath(); ctx.arc(m.x, m.y1, 2.2, 0, 7); ctx.fill(); }
-      // windows
+      // windows: group by brightness so each level is one fill style
+      const ww = Math.max(2, h * 0.008), wh = Math.max(3, h * 0.012), LV = 6;
+      wcnt.fill(0);
       for (const k of wins) {
-        const on = k.on ? 1 : 0.0;
         const tw = k.on ? 0.65 + 0.35 * Math.sin(t * k.s + k.p) : (Math.sin(t * 0.15 * k.s + k.p) > 0.97 ? 0.8 : 0);
-        const a = Math.max(on * tw, tw);
-        if (a < 0.05) continue;
-        ctx.fillStyle = `rgba(255,205,90,${a * 0.9})`;
-        ctx.fillRect(k.x, k.y, Math.max(2, h * 0.008), Math.max(3, h * 0.012));
+        if (tw < 0.05) continue;
+        const lv = Math.min(LV - 1, (tw * LV) | 0);
+        const c = wcnt[lv]; if (c * 2 + 1 >= wbuf[lv].length) continue;
+        wbuf[lv][c * 2] = k.x; wbuf[lv][c * 2 + 1] = k.y; wcnt[lv] = c + 1;
+      }
+      for (let lv = 0; lv < LV; lv++) {
+        ctx.fillStyle = `rgba(255,205,90,${((lv + 0.5) / LV) * 0.9})`;
+        for (let j = 0, m = wcnt[lv]; j < m; j++) ctx.fillRect(wbuf[lv][j * 2], wbuf[lv][j * 2 + 1], ww, wh);
       }
       // the ground, with a faint reflection
       const g = ctx.createLinearGradient(0, h * 0.9, 0, h);
