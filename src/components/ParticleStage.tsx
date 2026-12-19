@@ -299,9 +299,14 @@ export default function ParticleStage({ entered, settled }: Props) {
         }
         add(pc, tw * 0.7, Hs * 0.40, Hs * 0.43, 0);
         // Merdeka 118: the tallest, tapering to a long spire
-        const mx = S * 0.5, mH = Hs * 0.86;
+        const mx = S * 0.62, mH = Hs * 0.86;
         for (let k = 0; k < 10; k++) add(mx, Hs * 0.044 * (1 - 0.8 * (k / 10)), (mH * k) / 10, (mH * (k + 1)) / 10, 0);
         spires.push({ x: mx, y0: mH, y1: Hs, z: 0 });
+        // Exchange 106 (TRX): a broad slab shaft with a stepped, pointed crown
+        const ex = S * 0.27, eH = Hs * 0.6, ew = Hs * 0.05;
+        add(ex, ew, 0, eH, 0);
+        for (let k = 0; k < 4; k++) add(ex, ew * (1 - 0.22 * (k + 1)), eH + (Hs * 0.035 * k), eH + Hs * 0.035 * (k + 1), 0);
+        spires.push({ x: ex, y0: eH + Hs * 0.14, y1: eH + Hs * 0.2, z: 0 });
         // KL Tower: thin shaft, a pod and an antenna
         const kx = -S * 0.5;
         add(kx, Hs * 0.007, 0, Hs * 0.52, 0);
