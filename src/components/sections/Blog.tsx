@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { LuClock as FaClock, LuCode as FaCode, LuRadioTower as FaBroadcastTower, LuAtom as GiAtom, LuVolleyball as MdSports, LuLightbulb as BsLightbulb } from 'react-icons/lu';
 import styles from './BlogBooks.module.css';
 
@@ -198,6 +198,9 @@ export default function Blog() {
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
   const [isMounted, setIsMounted] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
+  const sectionEl = useRef<HTMLElement>(null);
+  const closingRef = useRef<HTMLParagraphElement>(null);
+  const heightBefore = useRef(0); // section height just before the article closes by scrolling past it
   const bookRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const st = useRef({ pos: 0, target: 0, dragging: false, startX: 0, startPos: 0, moved: 0, raf: 0 });
   const n = blogPosts.length;
@@ -278,6 +281,32 @@ export default function Blog() {
     return () => { stage.removeEventListener('wheel', wheel); window.clearTimeout(idle); };
   }, [isMounted, selectedPost, n, kick, goTo]);
 
+  // once the reader has scrolled past the end of the article, it closes and the covers come back
+  useEffect(() => {
+    if (!selectedPost) return;
+    let armed = false;
+    const arm = window.setTimeout(() => { armed = true; }, 900); // ignore the smooth scroll that opens it
+    const onScroll = () => {
+      const end = closingRef.current;
+      const sec = sectionEl.current;
+      if (!armed || !end || !sec) return;
+      if (end.getBoundingClientRect().bottom < -40) {
+        heightBefore.current = sec.offsetHeight;
+        setSelectedPost(null);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.clearTimeout(arm); window.removeEventListener('scroll', onScroll); };
+  }, [selectedPost]);
+
+  // closing shortens the section, so pull the scroll position up by the same amount: the page below doesn't jump
+  useLayoutEffect(() => {
+    if (selectedPost || !heightBefore.current) return;
+    const sec = sectionEl.current;
+    if (sec) window.scrollBy(0, -(heightBefore.current - sec.offsetHeight));
+    heightBefore.current = 0;
+  }, [selectedPost]);
+
   const onDown = (e: React.PointerEvent) => {
     const s = st.current;
     s.dragging = true; s.startX = e.clientX; s.startPos = s.target; s.moved = 0;
@@ -332,7 +361,7 @@ export default function Blog() {
   }
 
   return (
-    <section id="blog" className={styles.blog}>
+    <section id="blog" ref={sectionEl} className={styles.blog}>
       <div className={styles.wrap}>
         {!selectedPost ? (
           <>
@@ -391,7 +420,7 @@ export default function Blog() {
                 </div>
               ))}
             </div>
-            <p className={styles.closing}>
+            <p className={styles.closing} ref={closingRef}>
               Thanks for reading. Want to talk about this? <a href="#contact">Let&apos;s connect.</a>
             </p>
           </article>
