@@ -511,6 +511,7 @@ export default function ParticleStage({ entered, settled }: Props) {
   return (
     <div
       ref={wrapRef}
+      className="particle-stage"
       aria-hidden="true"
       style={{
         position: 'fixed', inset: 0, pointerEvents: 'none',

@@ -58,6 +58,12 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [lastScrollY]);
 
+  // while the full-screen menu is open, hide the particle portrait behind it so the links stay readable
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-menu-open', isOpen);
+    return () => document.documentElement.removeAttribute('data-menu-open');
+  }, [isOpen]);
+
   const handleLinkClick = (href: string) => {
     setIsOpen(false);
     const element = document.querySelector(href);

@@ -678,3 +678,6 @@ html {
 
 /* tighter vertical rhythm so the page doesn't drag */
 #about, #sports, #photography, #blog, #contact { padding-top: 88px !important; padding-bottom: 88px !important; }
+
+/* the full-screen menu covers the page, so the particle portrait steps aside */
+html[data-menu-open] .particle-stage { visibility: hidden; }
