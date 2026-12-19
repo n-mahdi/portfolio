@@ -6,7 +6,7 @@ import { gsap } from 'gsap';
 
 /**
  * One particle system for the whole opening.
- *  - Before "Enter my world": a slowly turning signal tower of points, with pulsing signal arcs.
+ *  - Before "Enter my world": the KL skyline in points, with twinkling windows.
  *  - On enter: every point flies to its place in a portrait cut out from avatar.jpg.
  *  - After: the portrait is a point cloud you can drag to turn; the cursor no longer pushes points away.
  * Idea borrowed from Keita Yamada's grain and Egor Galiy's glowing figure; the code is original.
@@ -17,9 +17,8 @@ const VERT = /* glsl */ `
   attribute vec3 aPortrait;
   attribute vec3 aColor;
   attribute vec2 aRand; // x: delay, y: size jitter
-  attribute float aFeat; // 0 tower legs and mast, 1 cross braces, 2 signal arcs, 3 beacon, 4 ground disc
+  attribute float aFeat; // 0 building outline, 1 lit windows, 2 spires and beacons, 3 ground line
   uniform float uSphereY;
-  uniform vec2 uArc;      // y of the arcs' centre, and the outer arc radius
   uniform float uMorph;
   uniform float uTime;
   uniform vec2 uRot;      // portrait rotation (x tilt, y turn)
@@ -42,7 +41,7 @@ const VERT = /* glsl */ `
 
   void main(){
     // sphere: turns slowly, breathes a little
-    vec3 sp = rotY(uTime*0.16) * rotX(0.1) * aSphere;
+    vec3 sp = rotY(sin(uTime*0.3)*0.16) * rotX(0.03) * aSphere;
     sp *= 1.0 + 0.012*sin(uTime*1.3 + aRand.x*40.0);
     float born = smoothstep(aRand.x*0.55, aRand.x*0.55 + 0.45, uIntro);
     sp *= mix(0.6, 1.0, smoothstep(0.0, 1.0, uIntro)) + (1.0 - born)*0.08;
@@ -70,16 +69,14 @@ const VERT = /* glsl */ `
     gl_Position = projectionMatrix * mv;
 
     float sizeBase = mix(2.0, 2.9, aRand.y);
-    float beacon = step(2.5, aFeat) * step(aFeat, 3.5) * (1.0 - e);
-    gl_PointSize = sizeBase * uPx * (1.0 + (1.0-e)*0.2 + push*0.8 + beacon*1.8);
+    float beacon = step(1.5, aFeat) * step(aFeat, 2.5) * (1.0 - e);
+    gl_PointSize = sizeBase * uPx * (1.0 + (1.0-e)*0.2 + push*0.8 + beacon*0.7);
     vFeat = aFeat;
     vMixF = 1.0 - e;
-    // signal arcs pulse outward from the mast
+    // windows twinkle, the spire beacons breathe
     float pulse = 1.0;
-    if (aFeat > 1.5 && aFeat < 2.5) {
-      float rr = length(aSphere - vec3(0.0, uArc.x, 0.0)) / uArc.y;
-      pulse = 0.3 + 0.7 * pow(0.5 + 0.5 * sin(6.2832 * (rr * 1.4 - uTime * 0.45)), 2.0);
-    }
+    if (aFeat > 0.5 && aFeat < 1.5) pulse = 0.3 + 0.7 * smoothstep(-0.3, 0.7, sin(uTime * (0.5 + aRand.y * 1.5) + aRand.x * 60.0));
+    else if (aFeat > 1.5 && aFeat < 2.5) pulse = 0.65 + 0.35 * sin(uTime * 1.6 + aRand.x * 6.0);
 
     vColor = aColor;
     // portrait fades out toward the bottom of the first screen so the stats stay readable
@@ -100,11 +97,10 @@ const FRAG = /* glsl */ `
     vec3 blue = vec3(0.6, 0.76, 1.0);
     vec3 gold = vec3(1.0, 0.8, 0.3);
     vec3 tint = col;
-    if (vFeat < 0.5) tint = mix(col, vec3(0.92, 0.95, 1.0), 0.6);
-    else if (vFeat < 1.5) tint = blue;
-    else if (vFeat < 2.5) tint = gold;
-    else if (vFeat < 3.5) tint = vec3(1.0, 0.9, 0.55);
-    else tint = mix(col, blue, 0.6);
+    if (vFeat < 0.5) tint = mix(col, blue, 0.7);
+    else if (vFeat < 1.5) tint = vec3(1.0, 0.82, 0.42);
+    else if (vFeat < 2.5) tint = vec3(1.0, 0.92, 0.6);
+    else tint = mix(col, blue, 0.5);
     col = mix(col, tint, vMixF);
     gl_FragColor = vec4(col, a * vAlpha);
   }
@@ -160,7 +156,6 @@ export default function ParticleStage({ entered, settled }: Props) {
       uFade: { value: 1 },
       uIntro: { value: 1 },
       uSphereY: { value: 0 },
-      uArc: { value: new THREE.Vector2(0, 1) },
       uH: { value: 800 },
       uFadeY: { value: new THREE.Vector2(-0.47, -0.14) },
     };
@@ -260,59 +255,84 @@ export default function ParticleStage({ entered, settled }: Props) {
           const z = (p.d / 60) * 150 * (s / 0.8) + (p.lum - 0.5) * 30;
           aPortrait[i * 3] = x; aPortrait[i * 3 + 1] = y; aPortrait[i * 3 + 2] = z;
         }
-        let R = Math.min(vw, vh) * (mobile ? 0.3 : 0.28);
-        let cy = vh * 0.07 - R * 0.27;
-        // before entering, keep the whole sphere above the big name so they never overlap
+        // the skyline spans most of the width and stands on a ground line just above the big name
+        const S = vw * (mobile ? 0.46 : 0.45); // half width
+        let Hs = Math.min(vh * 0.5, S * (mobile ? 1.1 : 0.7));
+        let cy = vh / 2 - vh * 0.6; // world y of the ground line
         const nameEl = document.querySelector('[data-intro-name]');
         if (nameEl && !propsRef.current.entered) {
           const nameTop = nameEl.getBoundingClientRect().top;
           const top = vh * 0.09;
-          const bottom = nameTop - vh * 0.04;
-          if (bottom - top > 80) {
-            R = Math.min(R, (bottom - top) / 2.6); // the tower spans about 2.6 R, top of the arcs to the ground
-            cy = vh / 2 - (top + R * 1.55); // world y is up; the origin sits at the tower's mid-height
-          }
+          let bottom = nameTop - vh * 0.05;
+          const btn = document.querySelector('[data-intro-enter]');
+          if (mobile && btn) bottom = Math.min(bottom, btn.getBoundingClientRect().top - vh * 0.02); // on a phone the button sits full width, so stand on top of it
+          if (bottom - top > 80) { Hs = Math.min(Hs, (bottom - top) * 0.98); cy = vh / 2 - bottom; }
         }
         uniforms.uSphereY.value = cy;
-        const baseY = -1.0 * R, topY = 0.55 * R, mastTop = 1.0 * R;
-        const arcY = 0.78 * R, arcMax = 0.82 * R;
-        uniforms.uArc.value.set(arcY, arcMax);
-        const halfW = (h: number) => R * (0.34 * Math.pow(1 - h, 0.9) + 0.045); // the lattice narrows toward the top
-        const legs = [[1, 1], [-1, 1], [-1, -1], [1, -1]];
-        const levels = 9;
+        // seeded, so a resize gives the same skyline
+        let seed = 20260;
+        const rnd = () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+        type Rect = { x0: number; x1: number; y0: number; y1: number; z: number };
+        const rects: Rect[] = [];
+        const spires: { x: number; y0: number; y1: number; z: number }[] = [];
+        const add = (cx: number, hw: number, y0: number, y1: number, z: number) => rects.push({ x0: cx - hw, x1: cx + hw, y0, y1, z });
+        // soft filler buildings first, so the landmarks stand in front of them
+        for (let x = -S * 1.02; x < S * 1.02; ) {
+          const w = Hs * (0.035 + rnd() * 0.05), edge = Math.abs(x / S);
+          const lowLeft = !mobile && x < -S * 0.6 ? 0.18 : 1; // keep the enter button clear
+          const h = Hs * (0.1 + rnd() * 0.3) * (1 - edge * 0.35) * lowLeft;
+          add(x + w / 2, w / 2, 0, h, (rnd() - 0.5) * Hs * 0.5);
+          x += w * (0.9 + rnd() * 0.5);
+        }
+        // Petronas Twin Towers: stepped shafts, a sky bridge and a spire on each
+        const pc = -S * 0.06, tw = Hs * 0.062, pH = Hs * 0.68;
+        for (const sx of [-1, 1]) {
+          const cx = pc + sx * tw * 1.15;
+          for (let k = 0; k < 6; k++) add(cx, tw * (1 - 0.085 * k), (pH * k) / 6, (pH * (k + 1)) / 6, 0);
+          add(cx, tw * 0.28, pH, pH + Hs * 0.04, 0);
+          spires.push({ x: cx, y0: pH + Hs * 0.04, y1: pH + Hs * 0.13, z: 0 });
+        }
+        add(pc, tw * 0.7, Hs * 0.40, Hs * 0.43, 0);
+        // Merdeka 118: the tallest, tapering to a long spire
+        const mx = S * 0.5, mH = Hs * 0.86;
+        for (let k = 0; k < 10; k++) add(mx, Hs * 0.044 * (1 - 0.8 * (k / 10)), (mH * k) / 10, (mH * (k + 1)) / 10, 0);
+        spires.push({ x: mx, y0: mH, y1: Hs, z: 0 });
+        // KL Tower: thin shaft, a pod and an antenna
+        const kx = -S * 0.5;
+        add(kx, Hs * 0.007, 0, Hs * 0.52, 0);
+        add(kx, Hs * 0.03, Hs * 0.5, Hs * 0.57, 0);
+        spires.push({ x: kx, y0: Hs * 0.57, y1: Hs * 0.8, z: 0 });
+        const perim = rects.map((r) => 2 * (r.y1 - r.y0) + (r.x1 - r.x0));
+        const area = rects.map((r) => (r.x1 - r.x0) * (r.y1 - r.y0));
+        const pick = (w: number[], tot: number) => { let t = Math.random() * tot, k = 0; while (k < w.length - 1 && t > w[k]) { t -= w[k]; k++; } return k; };
+        const pTot = perim.reduce((a, b) => a + b, 0), aTot = area.reduce((a, b) => a + b, 0);
+        const sLen = spires.map((q) => q.y1 - q.y0), sTot = sLen.reduce((a, b) => a + b, 0);
+        const cw = Hs * 0.012, ch = Hs * 0.02;
+        const hash2 = (a: number, b: number, c: number) => { const v = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return v - Math.floor(v); };
         for (let i = 0; i < N; i++) {
           let x = 0, y = 0, z = 0;
           const f = aFeat[i];
-          if (f === 0) {
-            if (Math.random() < 0.8) { // one of the four legs
-              const h = Math.random(), c = legs[Math.floor(Math.random() * 4)], w = halfW(h);
-              x = c[0] * w; z = c[1] * w; y = baseY + h * (topY - baseY);
-            } else { // the mast above the lattice
-              y = topY + Math.random() * (mastTop - topY); x = (Math.random() - 0.5) * R * 0.025; z = (Math.random() - 0.5) * R * 0.025;
+          if (f === 0) { // outline: both sides and the roof, never the bottom
+            const k = pick(perim, pTot), r = rects[k], h = r.y1 - r.y0, w = r.x1 - r.x0;
+            let t = Math.random() * (2 * h + w);
+            if (t < h) { x = r.x0; y = r.y0 + t; } else if (t < 2 * h) { x = r.x1; y = r.y0 + (t - h); } else { x = r.x0 + (t - 2 * h); y = r.y1; }
+            z = r.z + (Math.random() - 0.5) * Hs * 0.02;
+          } else if (f === 1) { // lit windows on a grid, about half of them on
+            let k = 0, r = rects[0], col = 0, row = 0;
+            for (let tries = 0; tries < 6; tries++) {
+              k = pick(area, aTot); r = rects[k];
+              col = Math.floor(Math.random() * Math.max(1, (r.x1 - r.x0) / cw)); row = Math.floor(Math.random() * Math.max(1, (r.y1 - r.y0) / ch));
+              if (hash2(col, row, k) > 0.42) break;
             }
-          } else if (f === 1) { // diagonals and rings between the legs
-            const k = Math.floor(Math.random() * levels), h0 = k / levels, h1 = (k + 1) / levels;
-            const side = Math.floor(Math.random() * 4), a = legs[side], b = legs[(side + 1) % 4];
-            const t = Math.random();
-            if (Math.random() < 0.35) { // horizontal ring at the level
-              const w = halfW(h0);
-              x = (a[0] + (b[0] - a[0]) * t) * w; z = (a[1] + (b[1] - a[1]) * t) * w; y = baseY + h0 * (topY - baseY);
-            } else { // diagonal, alternating direction so they make an X
-              const flip = Math.random() < 0.5;
-              const w0 = halfW(h0), w1 = halfW(h1);
-              const sa = flip ? a : b, sb = flip ? b : a;
-              x = (sa[0] * w0) * (1 - t) + (sb[0] * w1) * t; z = (sa[1] * w0) * (1 - t) + (sb[1] * w1) * t;
-              y = baseY + (h0 + (h1 - h0) * t) * (topY - baseY);
-            }
-          } else if (f === 2) { // signal arcs, rings of dots opening outward from the mast
-            const q = Math.random(), ring = q < 0.08 ? 0 : q < 0.24 ? 1 : q < 0.5 ? 2 : 3, r = arcMax * (0.32 + ring * 0.22); // outer rings get more points so density looks even
-            const az = Math.random() * Math.PI * 2, el = (Math.random() - 0.35) * 1.5;
-            x = Math.cos(az) * Math.cos(el) * r; z = Math.sin(az) * Math.cos(el) * r; y = arcY + Math.sin(el) * r * 0.9;
-          } else if (f === 3) { // beacon at the very top
-            x = (Math.random() - 0.5) * R * 0.06; y = mastTop + (Math.random() - 0.3) * R * 0.05; z = (Math.random() - 0.5) * R * 0.06;
-          } else { // ground disc
-            const t = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * R * 0.75;
-            x = Math.cos(t) * r; z = Math.sin(t) * r; y = baseY - 0.02 * R;
+            x = r.x0 + (col + 0.5) * cw + (Math.random() - 0.5) * cw * 0.35; y = r.y0 + (row + 0.5) * ch + (Math.random() - 0.5) * ch * 0.35;
+            x = Math.min(r.x1, x); y = Math.min(r.y1, y);
+            z = r.z + (Math.random() - 0.5) * Hs * 0.02;
+          } else if (f === 2) { // spires, with a bright cluster at each tip
+            const k = pick(sLen, sTot), q = spires[k];
+            const t = Math.random() < 0.12 ? 1 : Math.random();
+            x = q.x + (Math.random() - 0.5) * Hs * 0.003; y = q.y0 + t * (q.y1 - q.y0) + (t === 1 ? (Math.random() - 0.5) * Hs * 0.012 : 0); z = q.z;
+          } else { // ground line
+            x = (Math.random() * 2 - 1) * S * 1.04; y = -Math.random() * Hs * 0.004; z = (Math.random() - 0.5) * Hs * 0.5;
           }
           aSphere[i * 3] = x; aSphere[i * 3 + 1] = y; aSphere[i * 3 + 2] = z;
         }
@@ -332,9 +352,9 @@ export default function ParticleStage({ entered, settled }: Props) {
         aColor[i * 3 + 2] = Math.min(1.2, tint[2]) * (1 - rim) + gold[2] * rim * 0.95;
         aRand[i * 2] = Math.random();
         aRand[i * 2 + 1] = Math.random();
-        // each point belongs to one part of the signal tower
+        // each point belongs to one part of the KL skyline
         const f = Math.random();
-        aFeat[i] = f < 0.2 ? 0 : f < 0.42 ? 1 : f < 0.46 ? 0 : f < 0.47 ? 3 : f < 0.58 ? 4 : 2;
+        aFeat[i] = f < 0.3 ? 0 : f < 0.8 ? 1 : f < 0.86 ? 2 : 3;
       }
       layout();
 
